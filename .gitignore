@@ -24,4 +24,43 @@ dist-ssr
 *.sw?
 
 .granite
-private/unity-project/*
+
+# Unity Project Directory
+# private/unity-project/ 폴더에 대한 Git 무시 규칙
+
+# 📁 Unity 빌드 캐시 및 임시 파일
+private/unity-project/Library/
+private/unity-project/Temp/
+private/unity-project/obj/
+private/unity-project/Builds/
+
+# 📁 Unity 로그 파일
+private/unity-project/Logs/
+
+# 🔐 사용자 설정 (로컬 환경)
+private/unity-project/UserSettings/
+
+# 📊 Visual Studio 캐시
+private/unity-project/.vs/
+private/unity-project/.vscode/
+
+# 🎮 Rider IDE 설정
+private/unity-project/.idea/
+private/unity-project/Rider IDE 설정/
+
+# 📱 플랫폼별 빌드 폴더
+private/unity-project/Build/
+private/unity-project/Builds/
+private/unity-project/BuildPlayer.prefs
+
+# 🔗 OS 파일
+private/unity-project/.DS_Store
+private/unity-project/Thumbs.db
+
+# 💾 개별 C# 프로젝트 파일 (자동 생성)
+private/unity-project/*.csproj
+private/unity-project/*.sln.DotSettings.user
+
+# 🎯 Rider IDE 임시 파일
+private/unity-project/Assets/Plugins/
+private/unity-project/.idea_modules/

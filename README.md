@@ -193,7 +193,7 @@ apps-in-toss-unity-webgl/
 - **용도**: Unity 프로젝트 파일 (에셋, 씬, 스크립트 등)
 - **관리**: main 브랜치에 업로드되지 않음
 - **접근**: game 브랜치에서만 관리
-- **상세**: [`private/unity-project/README.md`](./private/unity-project/README.md) 참고
+- **상세**: [`private/unity-project/README.md`](https://github.com/Bonobo0/apps-in-toss-unity-webgl/blob/game/private/unity-project/README.md) 참고
 
 ---
 
