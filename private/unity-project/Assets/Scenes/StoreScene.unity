@@ -386,8 +386,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 7.2304, y: -34.2492}
-  m_SizeDelta: {x: 214.4608, y: 268.4984}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 200, y: 200}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &194548193
 MonoBehaviour:
@@ -471,7 +471,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SkinManager
   skinDataList:
   - skinType: 0
-    skinSprite: {fileID: -7786572796681122966, guid: 313b1409f57a8cf47b8907709436c69f, type: 3}
+    skinSprite: {fileID: -6427586970088725918, guid: cb4abfeeb17b148b09c47d036680e535, type: 3}
   currentSkin: 0
 --- !u!224 &500401273 stripped
 RectTransform:
@@ -1008,7 +1008,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 1026176339}
   m_Direction: 2
   m_Value: 1
-  m_Size: 0.63714457
+  m_Size: 0.5667159
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -1387,6 +1387,7 @@ GameObject:
   - component: {fileID: 2078362510}
   - component: {fileID: 2078362509}
   - component: {fileID: 2078362508}
+  - component: {fileID: 2078362511}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -1523,7 +1524,7 @@ PrefabInstance:
     - target: {fileID: 5160721345712091372, guid: 1c1798a1a0290af4f9c1cb83242c9a4c, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: -7786572796681122966, guid: 313b1409f57a8cf47b8907709436c69f, type: 3}
+      objectReference: {fileID: -6427586970088725918, guid: cb4abfeeb17b148b09c47d036680e535, type: 3}
     - target: {fileID: 5911989176427224723, guid: 1c1798a1a0290af4f9c1cb83242c9a4c, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -1622,3 +1623,7 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 2078362510}
+  - {fileID: 152792877}
+  - {fileID: 904075271}
+  - {fileID: 64691388}
+  - {fileID: 852265818}
