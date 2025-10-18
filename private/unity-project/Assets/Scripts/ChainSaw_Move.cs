@@ -12,7 +12,7 @@ public class ChainSaw_Move : MonoBehaviour
     public float moveSpeed = 7f;
 
     [Header("공격 설정")]
-    public float damagePerTick = 1f;
+    public float damage = 25f;
     public float damageInterval = 0.5f;
     private float damageTimer = 0f;
 
@@ -21,17 +21,19 @@ public class ChainSaw_Move : MonoBehaviour
     private Tree_ currentTarget = null;
 
     [Header("오버히트 설정")]
-    public float overheat = 0f;
-    public float overheatRate = 5f;
-    public float maxOverheat = 100f;
+    public float overhit = 0f;
+    public float overhitRate = 5f;
+    public float maxOverhit = 20f;
     public float coolTime = 5f;
     private float coolTimer = 0f;
-    private bool isOverheated = false;
+    private bool isOverhited = false;
 
     [Header("킥백 설정")]
-    public float kickbackForce = 3f;      
-    public float gameOverDelay = 1.5f;    
-    private bool isGameOver = false;     
+    [Range(0f, 100f)]
+    public float kickback = 100f;         // 💥 게임오버 발생 확률 (기본 100%)
+    public float kickbackForce = 3f;      // 밀려나는 거리
+    public float gameOverDelay = 1.5f;    // 게임오버까지 딜레이
+    private bool isGameOver = false;
 
     void Start()
     {
@@ -43,16 +45,16 @@ public class ChainSaw_Move : MonoBehaviour
         if (isGameOver)
             return;
 
-        if (isOverheated)
+        if (isOverhited)
         {
             transform.position = Vector3.MoveTowards(transform.position, originPos, moveSpeed * Time.deltaTime);
 
             coolTimer += Time.deltaTime;
             if (coolTimer >= coolTime)
             {
-                isOverheated = false;
+                isOverhited = false;
                 coolTimer = 0f;
-                overheat = 0f;
+                overhit = 0f;
                 Debug.Log("다시 작동 시작");
             }
             return;
@@ -78,20 +80,20 @@ public class ChainSaw_Move : MonoBehaviour
 
         if (holding)
         {
-            overheat += overheatRate * Time.deltaTime * 2f;
-            overheat = Mathf.Min(overheat, maxOverheat);
+            overhit += overhitRate * Time.deltaTime * 2f;
+            overhit = Mathf.Min(overhit, maxOverhit);
 
-            if (overheat >= maxOverheat)
+            if (overhit >= maxOverhit)
             {
-                isOverheated = true;
+                isOverhited = true;
                 Debug.Log("오버히트로 3초간 정지!");
                 return;
             }
         }
         else
         {
-            overheat -= overheatRate * Time.deltaTime * 1.5f;
-            overheat = Mathf.Max(overheat, 0f);
+            overhit -= overhitRate * Time.deltaTime * 1.5f;
+            overhit = Mathf.Max(overhit, 0f);
         }
 
         Vector3 target = holding ? (goRight ? right : left) : originPos;
@@ -110,7 +112,7 @@ public class ChainSaw_Move : MonoBehaviour
             damageTimer += Time.deltaTime;
             if (damageTimer >= damageInterval)
             {
-                currentTarget.ApplyChainsawDamage(damagePerTick);
+                currentTarget.ApplyChainsawDamage(damage);
                 damageTimer = 0f;
             }
         }
@@ -132,9 +134,7 @@ public class ChainSaw_Move : MonoBehaviour
         }
 
         Debug.Log("GAME OVER");
-
         yield return new WaitForSeconds(gameOverDelay);
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
     void OnTriggerEnter2D(Collider2D other)
@@ -145,9 +145,20 @@ public class ChainSaw_Move : MonoBehaviour
 
         if (other.CompareTag("Rock") && !isGameOver)
         {
-            Debug.Log("Rock과 충돌!");
-            Vector3 kickDir = (transform.position - other.transform.position).normalized;
-            StartCoroutine(DoKickbackAndGameOver(kickDir));
+            Debug.Log("Rock과 충돌");
+
+            float roll = Random.Range(0f, 100f);
+
+            if (roll <= kickback)
+            {
+                Debug.Log("킥백 발동");
+                Vector3 kickDir = (transform.position - other.transform.position).normalized;
+                StartCoroutine(DoKickbackAndGameOver(kickDir));
+            }
+            else
+            {
+                Debug.Log("킥백 회피 성공");
+            }
         }
     }
 

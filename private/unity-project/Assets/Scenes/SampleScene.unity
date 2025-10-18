@@ -1261,12 +1261,13 @@ MonoBehaviour:
   left: {x: -1, y: -1.5, z: 0}
   right: {x: 1, y: -1.5, z: 0}
   moveSpeed: 35
-  damagePerTick: 1
+  damage: 25
   damageInterval: 0.5
-  overheat: 0
-  overheatRate: 5
-  maxOverheat: 100
+  overhit: 0
+  overhitRate: 5
+  maxOverhit: 200
   coolTime: 3
+  kickback: 100
   kickbackForce: 3
   gameOverDelay: 1.5
 --- !u!50 &2133172749
@@ -1326,7 +1327,7 @@ CapsuleCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0

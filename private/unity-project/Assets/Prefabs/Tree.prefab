@@ -105,9 +105,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0d31a2d2cd9fe44559a0560615106a8a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tree_
-  maxHealth: 3
+  maxHealth: 100
   releaseDelay: 0
-  healthBar: {fileID: 9039492014847297536}
+  healthBar: {fileID: 0}
   healthBarWidth: 30
   minLaunchDistance: 2
   maxLaunchDistance: 4
@@ -160,7 +160,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0

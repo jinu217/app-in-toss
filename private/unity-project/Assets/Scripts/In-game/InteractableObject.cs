@@ -4,7 +4,7 @@ using UnityEngine;
 public abstract class InteractableObject : MonoBehaviour
 {
     [SerializeField]
-    protected float maxHealth = 3f;
+    protected float maxHealth = 100f;
 
     [SerializeField]
     protected float releaseDelay = 0f;
