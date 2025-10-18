@@ -7,25 +7,10 @@ using UnityEngine.UI;
 [System.Serializable]
 public struct SkinData
 {
-    public SkinType skinType;
+    public int skinType;
     public Sprite skinSprite;
 }
-[System.Serializable]
- public enum SkinType//임시로 15개
-{
-    Default,
-    Ninja,
-    Pirate,
-    Robot,
-    Alien,
-    Knight,
-    Samurai,
-    Cowboy,
-    Vampire,
-    Zombie,
-    Fairy,
-    Wizard,
-}
+
 public class SkinManager : MonoBehaviour
 {
 
@@ -33,9 +18,22 @@ public class SkinManager : MonoBehaviour
     //버튼 리스트
     [SerializeField] List<Button> skinButtonList;
 
-    [SerializeField] SkinType currentSkin = SkinType.Default;
+    [SerializeField] int currentSkin = 0;
 
     void Awake()
+    {
+        for (int i = 0; i < skinButtonList.Count; i++)
+        {
+            int index = i; // 로컬 복사본 생성
+            skinButtonList[i].GetComponent<UnityEngine.UI.Button>().onClick.AddListener(() =>
+            {
+                SetCurrentSkin(index);
+            });
+        }
+        SkinInventoryRefresh();
+    }
+
+    public void SkinInventoryRefresh()
     {
         for (int i = 0; i < skinButtonList.Count; i++)
         {
@@ -48,11 +46,6 @@ public class SkinManager : MonoBehaviour
             {
                 skinButtonList[i].interactable = true;
             }
-            int index = i; // 로컬 복사본 생성
-            skinButtonList[i].GetComponent<UnityEngine.UI.Button>().onClick.AddListener(() =>
-            {
-                SetCurrentSkin(index);
-            });
         }
     }
 
@@ -63,7 +56,7 @@ public class SkinManager : MonoBehaviour
 
     public void SetCurrentSkin(int skinName)
     {
-        currentSkin = (SkinType)skinName;
+        currentSkin = skinName;
         //임시로 간단하게 입력과 동시에 게임매니저에 전달
         GameManager.Instance.SetCurrentSkin(GetCurrentSkin());
     }
