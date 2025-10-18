@@ -56,6 +56,16 @@ public class TreeGenerator : MonoBehaviour
     [SerializeField]
     private AnimationCurve depthScaleCurve = AnimationCurve.Linear(0f, 1f, 2f, 0.7f);
 
+    [SerializeField]
+    private float frontOvershootDistance = 0.5f;
+
+    [SerializeField]
+    private AnimationCurve frontOvershootCurve = new AnimationCurve(
+        new Keyframe(0f, 0f),
+        new Keyframe(0.7f, 1f),
+        new Keyframe(1f, 0f)
+    );
+
     private readonly List<TreeSlot> activeSlots = new();
 
     private ObjectPoolManager poolManager;
@@ -67,6 +77,7 @@ public class TreeGenerator : MonoBehaviour
     private bool isPulling;
     private float pullProgress;
     private float currentPullOffset;
+    private float currentFrontOvershoot;
 
     private void Awake()
     {
@@ -106,6 +117,14 @@ public class TreeGenerator : MonoBehaviour
         }
 
         currentPullOffset = isPulling ? pullCurve.Evaluate(Mathf.Clamp01(pullProgress)) : 0f;
+        currentFrontOvershoot = 0f;
+
+        if (isPulling && frontOvershootDistance > 0f && frontOvershootCurve != null && frontOvershootCurve.length > 0)
+        {
+            float curveValue = Mathf.Max(0f, frontOvershootCurve.Evaluate(Mathf.Clamp01(pullProgress)));
+            currentFrontOvershoot = curveValue * frontOvershootDistance;
+        }
+
         UpdateTreeVisuals();
     }
 
@@ -138,6 +157,7 @@ public class TreeGenerator : MonoBehaviour
         isPulling = false;
         pullProgress = 0f;
         currentPullOffset = 0f;
+        currentFrontOvershoot = 0f;
         currentSegmentIndex++;
     }
 
@@ -292,6 +312,13 @@ public class TreeGenerator : MonoBehaviour
         Transform parent = spawnRoot != null ? spawnRoot : transform;
 
         float depthIndex = (segmentIndex - currentSegmentIndex) - pullOffset;
+
+        if (isPulling && segmentIndex == currentSegmentIndex + 1 && currentFrontOvershoot > 0f)
+        {
+            float normalizedOvershoot = currentFrontOvershoot / Mathf.Max(0.0001f, forwardSpacing);
+            depthIndex -= normalizedOvershoot;
+        }
+
         Vector3 baseOffset = forwardNormalized * (depthIndex * forwardSpacing);
         Vector3 lateralOffset = horizontalNormalized * (isLeft ? -horizontalOffset : horizontalOffset);
 

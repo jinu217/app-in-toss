@@ -7,7 +7,7 @@ public abstract class InteractableObject : MonoBehaviour
     protected float maxHealth = 3f;
 
     [SerializeField]
-    private float releaseDelay = 0f;
+    protected float releaseDelay = 0f;
 
     protected float currentHealth;
     protected bool isAlive;
