@@ -37,7 +37,7 @@ public class Tree_ : InteractableObject
 
     [SerializeField]
     private Ease shrinkEase = Ease.InBack;
-
+    private int gold;
     private float cachedReleaseDelay;
     private Vector2 healthBarInitialSize;
     private Color healthBarInitialColor;
@@ -87,6 +87,7 @@ public class Tree_ : InteractableObject
             maxHealth = treeSO.health;
             grade = treeSO.grade;
             GetComponent<SpriteRenderer>().sprite = treeSO.treeSprite;
+            gold = treeSO.gold;
         }
     }
 
@@ -150,6 +151,7 @@ public class Tree_ : InteractableObject
 
         releaseDelay = Mathf.Max(releaseDelay, duration);
         GameManager.Instance.AddScore(1);
+        GameManager.Instance.AddCoin(gold);
         base.OnFelled();
     }
 
