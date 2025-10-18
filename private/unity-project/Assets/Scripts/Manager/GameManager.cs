@@ -1,3 +1,4 @@
+
 using System;
 using UnityEngine;
 using UnityEngine.SocialPlatforms;
@@ -12,13 +13,99 @@ public class GameManager : Singleton<GameManager>
         GameOver,
         Store
     }
-    public int score { get; private set; } = 0;
-    public int coin { get; private set; } = 0;
 
-    [SerializeField] private Sprite currentSkin;
+    public int overHeatLevel { get; private set; } = 0;
+    public void enhanceOverHeatLevel()
+    {
+        overHeatLevel++;
+        LocalDataManager.Instance.SaveData("overHeatLevel", overHeatLevel.ToString());
+    }
+    private static readonly float[] overHeatLevelTable = new float[]
+    {
+        0.0f, 3.1f, 6.1f, 9.2f, 12.2f, 15.3f, 18.4f, 21.4f, 24.5f, 27.6f,
+        30.6f, 33.7f, 36.7f, 39.8f, 42.9f, 45.9f, 49.0f, 52.0f, 55.1f, 58.2f,
+        61.2f, 64.3f, 67.3f, 70.4f, 73.5f, 76.5f, 79.6f, 82.7f, 85.7f, 88.8f,
+        91.8f, 94.9f, 98.0f, 101.0f, 104.1f, 107.1f, 110.2f, 113.3f, 116.3f, 119.4f,
+        122.4f, 125.5f, 128.6f, 131.6f, 134.7f, 137.8f, 140.8f, 143.9f, 146.9f, 150.0f
+    };
+
+    public float getMappedOverHeatLevel()
+    {
+        int idx = Mathf.Clamp(overHeatLevel, 0, overHeatLevelTable.Length - 1);
+        return overHeatLevelTable[idx];
+    }
+
+    public int damageLevel { get; private set; } = 0;
+    public void enhanceDamageLevel()
+    {
+        damageLevel++;
+        LocalDataManager.Instance.SaveData("damageLevel", damageLevel.ToString());
+    }
+        private static readonly float[] damageLevelTable = new float[]
+    {
+        0f, 5f, 10f, 15f, 20f, 25f, 30f, 35f, 40f, 45f,
+        50f, 55f, 60f, 65f, 70f, 75f, 80f, 85f, 90f, 95f,
+        100f, 105f, 110f, 115f, 120f, 125f, 130f, 135f, 140f, 145f,
+        150f, 155f, 160f, 165f, 170f, 175f, 180f, 185f, 190f, 195f,
+        200f, 210f, 220f, 230f, 240f, 250f, 275f, 300f, 325f, 350f
+    };
+
+    public float getMappedDamageLevel()
+    {
+        int idx = Mathf.Clamp(damageLevel, 0, damageLevelTable.Length - 1);
+        return damageLevelTable[idx];
+    }
+
+    public int kickbackLevel { get; private set; } = 0;
+    public void enhanceKickbackLevel()
+    {
+        kickbackLevel++;
+        LocalDataManager.Instance.SaveData("kickbackLevel", kickbackLevel.ToString());
+    }
+
+    private static readonly float[] kickbackLevelTable = new float[]
+    {
+        0.0f, 0.4f, 0.8f, 1.2f, 1.6f, 2.0f, 2.4f, 2.9f, 3.3f, 3.7f,
+        4.1f, 4.5f, 4.9f, 5.3f, 5.7f, 6.1f, 6.5f, 6.9f, 7.3f, 7.8f,
+        8.2f, 8.6f, 9.0f, 9.4f, 9.8f, 10.2f, 10.6f, 11.0f, 11.4f, 11.8f,
+        12.2f, 12.7f, 13.1f, 13.5f, 13.9f, 14.3f, 14.7f, 15.1f, 15.5f, 15.9f,
+        16.3f, 16.7f, 17.1f, 17.6f, 18.0f, 18.4f, 18.8f, 19.2f, 19.6f, 20.0f
+    };
+
+    public float getMappedKickbackLevel()
+    {
+        int idx = Mathf.Clamp(kickbackLevel, 0, kickbackLevelTable.Length - 1);
+        return kickbackLevelTable[idx];
+    }
+
+    public int attackSpeedLevel { get; private set; } = 0;
+    public void enhanceAttackSpeedLevel()
+    {
+        attackSpeedLevel++;
+        LocalDataManager.Instance.SaveData("attackSpeedLevel", attackSpeedLevel.ToString());
+    }
+
+        private static readonly float[] attackSpeedLevelTable = new float[]
+    {
+        0f, 3f, 6f, 9f, 12f, 15f, 18f, 21f, 24f, 27f,
+        30f, 33f, 36f, 39f, 42f, 45f, 48f, 52f, 56f, 60f, 65f
+    };
+
+    public float getMappedAttackSpeedLevel()
+    {
+        int idx = Mathf.Clamp(attackSpeedLevel, 0, attackSpeedLevelTable.Length - 1);
+        return attackSpeedLevelTable[idx];
+    }
+
+
+    
+    public int score { get; private set; } = 0;
+    public int maxScore { get; private set; } = 0;
+    public int coin { get; private set; } = 0;
 
     public GameState gameState { get; private set; } = GameState.MainMenu;
 
+    [SerializeField] private Sprite currentSkin;
     int coinMultiplier = 1;
     int scoreMultiplier = 1;
 
@@ -31,16 +118,28 @@ public class GameManager : Singleton<GameManager>
     public void AddScore(int amount)
     {
         score += amount * scoreMultiplier;
+        if(score > maxScore)
+        {
+            maxScore = score;
+            LocalDataManager.Instance.SaveData("maxScore", maxScore.ToString());
+        }
     }
+
     public void AddCoin(int amount)
     {
         coin += amount * coinMultiplier;
         LocalDataManager.Instance.SaveData("coin", coin.ToString());
     }
-    public void MinusCoin(int amount)
+    public bool MinusCoin(int amount)
     {
+        if(coin < amount * coinMultiplier)
+        {
+            Debug.LogWarning("Not enough coins to deduct.");
+            return false;
+        }
         coin -= amount * coinMultiplier;
         LocalDataManager.Instance.SaveData("coin", coin.ToString());
+        return true;
     }
 
     public void Initialize()
@@ -50,7 +149,12 @@ public class GameManager : Singleton<GameManager>
 
     public void LoadData()
     {
+        maxScore = LocalDataManager.Instance.LoadData("maxScore") != null ? int.Parse(LocalDataManager.Instance.LoadData("maxScore")) : 0;
         coin = LocalDataManager.Instance.LoadData("coin") != null ? int.Parse(LocalDataManager.Instance.LoadData("coin")) : 0;
+        overHeatLevel = LocalDataManager.Instance.LoadData("overHeatLevel") != null ? int.Parse(LocalDataManager.Instance.LoadData("overHeatLevel")) : 0;
+        damageLevel = LocalDataManager.Instance.LoadData("damageLevel") != null ? int.Parse(LocalDataManager.Instance.LoadData("damageLevel")) : 0;
+        kickbackLevel = LocalDataManager.Instance.LoadData("kickbackLevel") != null ? int.Parse(LocalDataManager.Instance.LoadData("kickbackLevel")) : 0;
+        attackSpeedLevel = LocalDataManager.Instance.LoadData("attackSpeedLevel") != null ? int.Parse(LocalDataManager.Instance.LoadData("attackSpeedLevel")) : 0;
     }
     
 
@@ -91,12 +195,13 @@ public class GameManager : Singleton<GameManager>
         //UIManager.Instance.HideLoadingText();
     }
 
-    public void SetCurrentSkin(Sprite skin)
+
+    public void SetCurrentSkin(Sprite skinSprite)
     {
-        currentSkin = skin;
+        currentSkin = skinSprite;
     }
-
-
-
-
+    public Sprite GetCurrentSkin()
+    {
+        return currentSkin;
+    }
 }
