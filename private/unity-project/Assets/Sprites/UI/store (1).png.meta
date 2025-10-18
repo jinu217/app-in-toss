@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: cb4abfeeb17b148b09c47d036680e535
+guid: 3f92937bb4488e644a375218a001dac6
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -6427586970088725918
-    second: pngtree-modern-chain-saw-isolated-white-png-image_10791353_0
+      213: 8588383435415931564
+    second: store (1)_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: pngtree-modern-chain-saw-isolated-white-png-image_10791353_0
+      name: store (1)_0
       rect:
         serializedVersion: 2
-        x: 12
-        y: 65
-        width: 527
-        height: 213
+        x: 0
+        y: 0
+        width: 691
+        height: 297
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 262aeec94bf9cc6a0800000000000000
-      internalID: -6427586970088725918
+      spriteID: caac0d63b31103770800000000000000
+      internalID: 8588383435415931564
       vertices: []
       indices: 
       edges: []
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      pngtree-modern-chain-saw-isolated-white-png-image_10791353_0: -6427586970088725918
+      store (1)_0: 8588383435415931564
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

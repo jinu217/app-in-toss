@@ -27,7 +27,7 @@ public class MainScene_Manager : MonoBehaviour
         isSoundOn = PlayerPrefs.GetInt("SoundOn", 1) == 1;
 
         startButton.onClick.AddListener(GoToStartScene);
-        storeButton.onClick.AddListener(GoToShopScene);
+        storeButton.onClick.AddListener(GoToStoreScene);
         soundButton.onClick.AddListener(ToggleSound);
 
         UpdateCoinUI();
@@ -39,9 +39,9 @@ public class MainScene_Manager : MonoBehaviour
         SceneManager.LoadScene("Game");
     }
 
-    void GoToShopScene()
+    void GoToStoreScene()
     {
-        SceneManager.LoadScene("Store");
+        SceneManager.LoadScene("StoreScene");
     }
 
     public void AddCoin(int amount)
