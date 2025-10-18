@@ -3,8 +3,8 @@ using UnityEngine;
 public class ChainSaw_Move : MonoBehaviour
 {
     [Header("위치")]
-    public Vector3 left  = new Vector3(-5f,  -1f, 0f);
-    public Vector3 right = new Vector3( 4f, -1f, 0f);
+    public Vector3 left = new Vector3(-0.8f, -3f, 0f);
+    public Vector3 right = new Vector3(1.2f, -3f, 0f);
 
     [Header("속도")]
     public float moveSpeed = 7f;

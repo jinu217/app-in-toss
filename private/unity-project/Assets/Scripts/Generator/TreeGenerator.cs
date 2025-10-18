@@ -106,7 +106,6 @@ public class TreeGenerator : MonoBehaviour
         }
 
         currentPullOffset = isPulling ? pullCurve.Evaluate(Mathf.Clamp01(pullProgress)) : 0f;
-
         UpdateTreeVisuals();
     }
 
