@@ -1,0 +1,146 @@
+using UnityEngine;
+using DG.Tweening;
+
+public class Tree_ : InteractableObject
+{
+    [SerializeField]
+    private SpriteRenderer healthBar;
+
+    [SerializeField]
+    private float healthBarWidth = 30f;
+
+    [Header("Launch Settings")]
+    [SerializeField]
+    private float minLaunchDistance = 2f;
+
+    [SerializeField]
+    private float maxLaunchDistance = 4f;
+
+    [SerializeField]
+    private float launchDuration = 1f;
+
+    [SerializeField, Range(0f, 90f)]
+    private float launchSpreadAngle = 30f;
+
+    [SerializeField]
+    private float spinDegrees = 540f;
+
+    [SerializeField]
+    private Ease launchEase = Ease.OutQuad;
+
+    [SerializeField]
+    private Ease spinEase = Ease.OutCubic;
+
+    [SerializeField]
+    private bool shrinkOnLaunch = true;
+
+    [SerializeField]
+    private Ease shrinkEase = Ease.InBack;
+
+    private float cachedReleaseDelay;
+    private Vector2 healthBarInitialSize;
+    private Color healthBarInitialColor;
+
+    protected override void Awake()
+    {
+        base.Awake();
+        cachedReleaseDelay = releaseDelay;
+
+        if (healthBar != null)
+        {
+            healthBarInitialSize = healthBar.size;
+            healthBarInitialColor = healthBar.color;
+            if (healthBarWidth <= 0f)
+            {
+                healthBarWidth = healthBarInitialSize.x;
+            }
+        }
+    }
+
+    protected override void OnEnable()
+    {
+        base.OnEnable();
+
+        transform.DOKill();
+        if (healthBar != null)
+        {
+            healthBar.DOKill();
+            healthBar.color = healthBarInitialColor;
+            Vector2 size = healthBar.size;
+            size.x = healthBarWidth > 0f ? healthBarWidth : healthBarInitialSize.x;
+            healthBar.size = size;
+        }
+
+        releaseDelay = Mathf.Max(cachedReleaseDelay, launchDuration);
+    }
+
+    protected override void OnDisable()
+    {
+        base.OnDisable();
+        transform.DOKill();
+        if (healthBar != null)
+        {
+            healthBar.DOKill();
+        }
+    }
+
+    public void ApplyChainsawDamage(float amount)
+    {
+        ApplyDamage(amount);
+    }
+
+    protected override void OnFelled()
+    {
+        transform.DOKill();
+        if (healthBar != null)
+        {
+            healthBar.DOKill();
+        }
+
+        float duration = Mathf.Max(0.05f, launchDuration);
+        float distance = Random.Range(minLaunchDistance, maxLaunchDistance);
+        float angle = Random.Range(-launchSpreadAngle, launchSpreadAngle);
+        Vector3 direction = Quaternion.Euler(0f, 0f, angle) * Vector3.up;
+        Vector3 targetPosition = transform.position + direction.normalized * distance;
+
+        transform.DOMove(targetPosition, duration)
+                 .SetEase(launchEase)
+                 .SetLink(gameObject);
+
+        float spinSign = Random.value > 0.5f ? 1f : -1f;
+        transform.DORotate(transform.eulerAngles + (Vector3.forward * spinDegrees * spinSign), duration, RotateMode.FastBeyond360)
+                 .SetEase(spinEase)
+                 .SetLink(gameObject);
+
+        if (shrinkOnLaunch)
+        {
+            transform.DOScale(Vector3.zero, duration)
+                     .SetEase(shrinkEase)
+                     .SetLink(gameObject);
+        }
+
+        if (healthBar != null)
+        {
+            healthBar.DOFade(0f, duration)
+                     .SetEase(Ease.OutQuad)
+                     .SetLink(healthBar.gameObject);
+        }
+
+        releaseDelay = Mathf.Max(releaseDelay, duration);
+        base.OnFelled();
+    }
+
+    private void Update()
+    {
+        if (healthBar == null || maxHealth <= 0f)
+        {
+            return;
+        }
+
+        float healthRatio = Mathf.Clamp01(currentHealth / maxHealth);
+        Vector2 size = healthBar.size;
+        float width = healthBarWidth > 0f ? healthBarWidth : (healthBarInitialSize.x > 0f ? healthBarInitialSize.x : size.x);
+        size.x = width * healthRatio;
+        healthBar.size = size;
+    }
+}

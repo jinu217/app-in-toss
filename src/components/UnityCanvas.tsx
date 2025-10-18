@@ -5,7 +5,7 @@ import { useEffect } from 'react';
 const UnityCanvas = () => {
   useEffect(() => {
     const script = document.createElement('script');
-    script.src = '/unity/Build/test.loader.js';
+    script.src = '/unity/Build/app.loader.js';
 
     script.onload = () => {
       const canvas = document.createElement('canvas');
@@ -19,9 +19,9 @@ const UnityCanvas = () => {
 
       window
         .createUnityInstance(canvas, {
-          dataUrl: '/unity/Build/test.data.br',
-          frameworkUrl: '/unity/Build/test.framework.js.br',
-          codeUrl: '/unity/Build/test.wasm.br',
+          dataUrl: '/unity/Build/app.data.br',
+          frameworkUrl: '/unity/Build/app.framework.js.br',
+          codeUrl: '/unity/Build/app.wasm.br',
           streamingAssetsUrl: '/unity/StreamingAssets',
           companyName: 'MyCompany',
           productName: 'MyGame',
