@@ -130,10 +130,16 @@ public class GameManager : Singleton<GameManager>
         coin += amount * coinMultiplier;
         LocalDataManager.Instance.SaveData("coin", coin.ToString());
     }
-    public void MinusCoin(int amount)
+    public bool MinusCoin(int amount)
     {
+        if(coin < amount * coinMultiplier)
+        {
+            Debug.LogWarning("Not enough coins to deduct.");
+            return false;
+        }
         coin -= amount * coinMultiplier;
         LocalDataManager.Instance.SaveData("coin", coin.ToString());
+        return true;
     }
 
     public void Initialize()
