@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b43caf44d83d4425a9f7e48b4107ae82, type: 3}
+  m_Name: Tree_7
+  m_EditorClassIdentifier: Assembly-CSharp::TreeSO
+  health: 1600
+  grade: 7
+  gold: 15
+  treeSprite: {fileID: -6170301780317497036, guid: 4939afc41c011433d92f18afade72d9c, type: 3}
