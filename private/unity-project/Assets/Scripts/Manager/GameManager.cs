@@ -15,6 +15,8 @@ public class GameManager : Singleton<GameManager>
     public int score { get; private set; } = 0;
     public int coin { get; private set; } = 0;
 
+    [SerializeField] private Sprite currentSkin;
+
     public GameState gameState { get; private set; } = GameState.MainMenu;
 
     int coinMultiplier = 1;
@@ -88,4 +90,13 @@ public class GameManager : Singleton<GameManager>
         // 로딩 텍스트 숨기기
         //UIManager.Instance.HideLoadingText();
     }
+
+    public void SetCurrentSkin(Sprite skin)
+    {
+        currentSkin = skin;
+    }
+
+
+
+
 }
