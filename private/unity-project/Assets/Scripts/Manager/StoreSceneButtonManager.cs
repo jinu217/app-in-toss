@@ -15,7 +15,7 @@ public class StoreSceneButtonManager : MonoBehaviour
     {
         SceneManager.LoadScene("StartingScene");
     }
-    // Update is called once per frame
+    
     void Update()
     {
         
