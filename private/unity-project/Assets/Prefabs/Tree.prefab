@@ -107,7 +107,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Tree_
   maxHealth: 3
   releaseDelay: 0
-  healthBar: {fileID: 0}
+  healthBar: {fileID: 9039492014847297536}
   healthBarWidth: 30
   minLaunchDistance: 2
   maxLaunchDistance: 4
