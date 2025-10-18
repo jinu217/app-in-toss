@@ -3,19 +3,25 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Generates rows of trees (current + queued choices) while keeping the on-screen count capped.
-/// Trees originate from ObjectPoolManager to avoid runtime allocations.
+/// Generates rows of interactable props (trees or rocks) while keeping the on-screen count capped.
+/// Objects originate from ObjectPoolManager to avoid runtime allocations.
 /// </summary>
 public class TreeGenerator : MonoBehaviour
 {
     private const int TreesPerSegment = 2;
-    private const int VisibleSegments = 3; // current choice + queued choices (total six trees)
+    private const int VisibleSegments = 3; // current choice + queued choices (total six objects)
 
     [SerializeField]
     private string treePoolKey = "Tree";
 
     [SerializeField]
     private List<string> treeVariantPoolKeys = new();
+
+    [SerializeField]
+    private string rockPoolKey = "Rock";
+
+    [SerializeField, Range(0f, 1f)]
+    private float rockSpawnChance = 0.1f;
 
     [SerializeField]
     private Transform spawnRoot;
@@ -41,6 +47,15 @@ public class TreeGenerator : MonoBehaviour
     [SerializeField]
     private float spawnEntryOvershoot = 0.75f;
 
+    [SerializeField]
+    private float pullDuration = 0.35f;
+
+    [SerializeField]
+    private AnimationCurve pullCurve = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
+
+    [SerializeField]
+    private AnimationCurve depthScaleCurve = AnimationCurve.Linear(0f, 1f, 2f, 0.7f);
+
     private readonly List<TreeSlot> activeSlots = new();
 
     private ObjectPoolManager poolManager;
@@ -49,6 +64,9 @@ public class TreeGenerator : MonoBehaviour
     private int currentSegmentIndex;
     private int nextSegmentToSpawn;
     private bool initialized;
+    private bool isPulling;
+    private float pullProgress;
+    private float currentPullOffset;
 
     private void Awake()
     {
@@ -71,43 +89,56 @@ public class TreeGenerator : MonoBehaviour
             return;
         }
 
-        if (IsSegmentDepleted(currentSegmentIndex))
+        if (!isPulling && IsSegmentDepleted(currentSegmentIndex))
         {
             AdvanceChoice();
         }
 
-        UpdateTreePositions();
+        if (isPulling)
+        {
+            float duration = Mathf.Max(0.01f, pullDuration);
+            pullProgress = Mathf.Min(1f, pullProgress + Time.deltaTime / duration);
+
+            if (pullProgress >= 1f)
+            {
+                CompletePull();
+            }
+        }
+
+        currentPullOffset = isPulling ? pullCurve.Evaluate(Mathf.Clamp01(pullProgress)) : 0f;
+        UpdateTreeVisuals();
     }
 
-    /// <summary>Provides access to the active left tree for the current choice row, if any.</summary>
     public GameObject CurrentLeft => FindTree(currentSegmentIndex, true);
-
-    /// <summary>Provides access to the active right tree for the current choice row, if any.</summary>
     public GameObject CurrentRight => FindTree(currentSegmentIndex, false);
-
-    /// <summary>Provides access to the active left tree for the upcoming choice row, if any.</summary>
     public GameObject NextLeft => FindTree(currentSegmentIndex + 1, true);
-
-    /// <summary>Provides access to the active right tree for the upcoming choice row, if any.</summary>
     public GameObject NextRight => FindTree(currentSegmentIndex + 1, false);
 
     /// <summary>
-    /// Releases the current row and spawns a new row so that a total of six trees remain active.
+    /// Begins pulling the next row forward when the current choice has been resolved.
     /// </summary>
     public void AdvanceChoice()
     {
-        if (!initialized)
+        if (!initialized || isPulling)
         {
             return;
         }
 
         ReleaseSegment(currentSegmentIndex);
-        currentSegmentIndex++;
+
+        isPulling = true;
+        pullProgress = 0f;
 
         SpawnSegment(nextSegmentToSpawn, false);
         nextSegmentToSpawn++;
+    }
 
-        RecalculateTargets();
+    private void CompletePull()
+    {
+        isPulling = false;
+        pullProgress = 0f;
+        currentPullOffset = 0f;
+        currentSegmentIndex++;
     }
 
     private void InitializePool()
@@ -129,43 +160,49 @@ public class TreeGenerator : MonoBehaviour
         }
 
         initialized = true;
-
-        RecalculateTargets();
-        UpdateTreePositions();
+        UpdateTreeVisuals();
     }
 
     private void SpawnSegment(int segmentIndex, bool instantPosition)
     {
+        // Maintain at most six objects (three segments * two lanes)
         if (activeSlots.Count >= TreesPerSegment * VisibleSegments)
         {
             return;
         }
 
-        SpawnTree(segmentIndex, true, instantPosition);
-        SpawnTree(segmentIndex, false, instantPosition);
+        bool rockAvailable = true;
+
+        bool leftIsRock = SpawnTree(segmentIndex, true, instantPosition, rockAvailable);
+        if (leftIsRock)
+        {
+            rockAvailable = false;
+        }
+
+        SpawnTree(segmentIndex, false, instantPosition, rockAvailable);
     }
 
-    private void SpawnTree(int segmentIndex, bool isLeft, bool instantPosition)
+    private bool SpawnTree(int segmentIndex, bool isLeft, bool instantPosition, bool allowRock)
     {
-        string poolKey = ResolvePoolKey();
+        string poolKey = ResolvePoolKey(allowRock, out bool isRock);
 
         if (string.IsNullOrWhiteSpace(poolKey))
         {
-            Debug.LogError("TreeGenerator requires at least one valid pool key for tree spawning.");
-            return;
+            Debug.LogError("TreeGenerator requires at least one valid pool key for object spawning.");
+            return false;
         }
 
         GameObject tree = poolManager.GetGo(poolKey);
         if (tree == null)
         {
-            Debug.LogWarning($"TreeGenerator failed to fetch a tree from pool '{poolKey}'.");
-            return;
+            Debug.LogWarning($"TreeGenerator failed to fetch an object from pool '{poolKey}'.");
+            return false;
         }
 
         Transform parent = spawnRoot != null ? spawnRoot : transform;
         tree.transform.SetParent(parent, false);
 
-        Vector3 targetPosition = CalculatePosition(segmentIndex, isLeft);
+        Vector3 targetPosition = CalculatePosition(segmentIndex, isLeft, 0f);
         Quaternion targetRotation = parent.rotation;
 
         if (instantPosition)
@@ -181,7 +218,9 @@ public class TreeGenerator : MonoBehaviour
 
         tree.transform.rotation = targetRotation;
 
-        activeSlots.Add(new TreeSlot(segmentIndex, isLeft, tree, targetPosition, targetRotation));
+        activeSlots.Add(new TreeSlot(segmentIndex, isLeft, tree));
+
+        return isRock;
     }
 
     private void ReleaseSegment(int segmentIndex)
@@ -215,54 +254,48 @@ public class TreeGenerator : MonoBehaviour
         }
     }
 
-    private Vector3 CalculatePosition(int segmentIndex, bool isLeft)
-    {
-        Transform parent = spawnRoot != null ? spawnRoot : transform;
-
-        float relativeIndex = segmentIndex - currentSegmentIndex;
-        Vector3 baseOffset = forwardNormalized * (relativeIndex * forwardSpacing);
-        Vector3 lateralOffset = horizontalNormalized * (isLeft ? -horizontalOffset : horizontalOffset);
-
-        return parent.position + baseOffset + lateralOffset;
-    }
-
-    private void RecalculateTargets()
-    {
-        Transform parent = spawnRoot != null ? spawnRoot : transform;
-
-        for (int i = 0; i < activeSlots.Count; i++)
-        {
-            if (activeSlots[i].Tree == null)
-            {
-                continue;
-            }
-
-            activeSlots[i].TargetPosition = CalculatePosition(activeSlots[i].SegmentIndex, activeSlots[i].IsLeft);
-            activeSlots[i].TargetRotation = parent.rotation;
-        }
-    }
-
-    private void UpdateTreePositions()
+    private void UpdateTreeVisuals()
     {
         if (activeSlots.Count == 0)
         {
             return;
         }
 
+        Transform parent = spawnRoot != null ? spawnRoot : transform;
         float positionStep = repositionSpeed * Time.deltaTime;
         float rotationStep = Mathf.Clamp01(rotationLerpSpeed * Time.deltaTime);
 
-        for (int i = 0; i < activeSlots.Count; i++)
+        for (int i = activeSlots.Count - 1; i >= 0; i--)
         {
-            GameObject tree = activeSlots[i].Tree;
+            TreeSlot slot = activeSlots[i];
+            GameObject tree = slot.Tree;
+
             if (tree == null)
             {
+                activeSlots.RemoveAt(i);
                 continue;
             }
 
-            tree.transform.position = Vector3.MoveTowards(tree.transform.position, activeSlots[i].TargetPosition, positionStep);
-            tree.transform.rotation = Quaternion.Slerp(tree.transform.rotation, activeSlots[i].TargetRotation, rotationStep);
+            Vector3 targetPosition = CalculatePosition(slot.SegmentIndex, slot.IsLeft, currentPullOffset);
+            tree.transform.position = Vector3.MoveTowards(tree.transform.position, targetPosition, positionStep);
+            tree.transform.rotation = Quaternion.Slerp(tree.transform.rotation, parent.rotation, rotationStep);
+
+            float depth = Mathf.Max(0f, (slot.SegmentIndex - currentSegmentIndex) - currentPullOffset);
+            float scaleFactor = depthScaleCurve != null && depthScaleCurve.length > 0 ? depthScaleCurve.Evaluate(depth) : 1f;
+            scaleFactor = Mathf.Max(0.01f, scaleFactor);
+            tree.transform.localScale = slot.BaseScale * scaleFactor;
         }
+    }
+
+    private Vector3 CalculatePosition(int segmentIndex, bool isLeft, float pullOffset)
+    {
+        Transform parent = spawnRoot != null ? spawnRoot : transform;
+
+        float depthIndex = (segmentIndex - currentSegmentIndex) - pullOffset;
+        Vector3 baseOffset = forwardNormalized * (depthIndex * forwardSpacing);
+        Vector3 lateralOffset = horizontalNormalized * (isLeft ? -horizontalOffset : horizontalOffset);
+
+        return parent.position + baseOffset + lateralOffset;
     }
 
     private bool IsSegmentDepleted(int segmentIndex)
@@ -288,8 +321,17 @@ public class TreeGenerator : MonoBehaviour
         return tree == null || !tree.activeInHierarchy;
     }
 
-    private string ResolvePoolKey()
+    private string ResolvePoolKey(bool allowRock, out bool isRock)
     {
+        isRock = false;
+
+        bool spawnRock = allowRock && !string.IsNullOrWhiteSpace(rockPoolKey) && Random.value < rockSpawnChance;
+        if (spawnRock)
+        {
+            isRock = true;
+            return rockPoolKey;
+        }
+
         if (treeVariantPoolKeys != null && treeVariantPoolKeys.Count > 0)
         {
             int index = Random.Range(0, treeVariantPoolKeys.Count);
@@ -314,19 +356,17 @@ public class TreeGenerator : MonoBehaviour
 
     private sealed class TreeSlot
     {
-        public TreeSlot(int segmentIndex, bool isLeft, GameObject tree, Vector3 targetPosition, Quaternion targetRotation)
+        public TreeSlot(int segmentIndex, bool isLeft, GameObject tree)
         {
             SegmentIndex = segmentIndex;
             IsLeft = isLeft;
             Tree = tree;
-            TargetPosition = targetPosition;
-            TargetRotation = targetRotation;
+            BaseScale = tree.transform.localScale;
         }
 
         public int SegmentIndex { get; }
         public bool IsLeft { get; }
         public GameObject Tree { get; }
-        public Vector3 TargetPosition { get; set; }
-        public Quaternion TargetRotation { get; set; }
+        public Vector3 BaseScale { get; }
     }
 }

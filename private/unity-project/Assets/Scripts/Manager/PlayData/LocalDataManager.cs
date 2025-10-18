@@ -1,4 +1,3 @@
-#if !UNITY_WEBGL || UNITY_EDITOR
 using UnityEngine;
 
 /// <summary>
@@ -29,4 +28,3 @@ public class LocalDataManager : DataManager
         return PlayerPrefs.HasKey(key) ? PlayerPrefs.GetString(key) : null;
     }
 }
-#endif

@@ -6,7 +6,7 @@ public class Singleton<T> : MonoBehaviour where T : MonoBehaviour
 {
     protected virtual bool useDontDestroyOnLoad
     {
-        get { return false; }
+        get { return true; }
     }
 
     protected static T instance;

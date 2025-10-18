@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 5574956503311611325}
   - component: {fileID: 1861490263037316624}
   - component: {fileID: 8734383602358896757}
+  - component: {fileID: -3984690434542708692}
   m_Layer: 0
   m_Name: Tree
   m_TagString: Untagged
@@ -103,3 +104,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d2ce5ab6858294598b041be71b90f01b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PoolAble
+--- !u!114 &-3984690434542708692
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7200975127689647901}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d31a2d2cd9fe44559a0560615106a8a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
