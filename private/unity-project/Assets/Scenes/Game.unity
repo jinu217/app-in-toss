@@ -1394,7 +1394,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1606989788
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1691,6 +1691,7 @@ MonoBehaviour:
   pauseButton: {fileID: 20375489}
   pausePanel: {fileID: 1606989787}
   continueButton: {fileID: 513969417}
+  quitButton: {fileID: 1340863913}
 --- !u!1 &1941424627
 GameObject:
   m_ObjectHideFlags: 0

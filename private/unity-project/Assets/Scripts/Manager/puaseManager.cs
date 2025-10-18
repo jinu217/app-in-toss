@@ -8,14 +8,14 @@ public class puaseManager : MonoBehaviour
     public Button pauseButton;
     public GameObject pausePanel;
     public Button continueButton;
-    //public Button quitButton;
+    public Button quitButton;
     private bool isPaused = false;
 
    void Start()
     {
         pauseButton.onClick.AddListener(TogglePause);
         continueButton.onClick.AddListener(ResumeGame);
-        // quitButton.onClick.AddListener(QuitGame);
+        quitButton.onClick.AddListener(QuitGame);
 
         pausePanel.SetActive(false);
     }
@@ -46,9 +46,9 @@ public class puaseManager : MonoBehaviour
         isPaused = false;
     }
 
-    // void QuitGame()
-    // {
-    //     Time.timeScale = 1f;
-    //     SceneManager.LoadScene("")
-    // }
+    void QuitGame()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("Main");
+    }
 }
