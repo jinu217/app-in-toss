@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1ea44269289e94e319fe01d4b90a06bc, type: 3}
   m_Name: Chainsaw_0
   m_EditorClassIdentifier: Assembly-CSharp::ChainsawSO
-  grade: 0
+  damagegrade: 0
   damageBonus: 0
   goldBonus: 0

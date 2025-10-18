@@ -491,7 +491,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 3.47, y: 1.45}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -1262,7 +1262,7 @@ MonoBehaviour:
   right: {x: 1, y: -1.5, z: 0}
   moveSpeed: 35
   damage: 25
-  damageInterval: 0.5
+  attackspeed: 0.5
   overhit: 0
   overhitRate: 5
   maxOverhit: 200
@@ -1270,6 +1270,7 @@ MonoBehaviour:
   kickback: 100
   kickbackForce: 3
   gameOverDelay: 1.5
+  gameManager: {fileID: 0}
 --- !u!50 &2133172749
 Rigidbody2D:
   serializedVersion: 5
