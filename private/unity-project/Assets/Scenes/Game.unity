@@ -494,15 +494,15 @@ SpriteRenderer:
   m_SortingLayerID: 223618729
   m_SortingLayer: 1
   m_SortingOrder: 0
-  m_Sprite: {fileID: 7641567905296894386, guid: 65cf7251498074c1eaefe2b25680afae, type: 3}
+  m_Sprite: {fileID: -1343518637512107228, guid: 8c61f3916d5274e7da0fd39e7ac48dea, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 5.98, y: 2.84}
+  m_Size: {x: 3.47, y: 1.45}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!4 &492503510
@@ -1794,6 +1794,7 @@ GameObject:
   - component: {fileID: 2133172748}
   - component: {fileID: 2133172750}
   - component: {fileID: 2133172749}
+  - component: {fileID: 2133172751}
   m_Layer: 0
   m_Name: ChainSaw
   m_TagString: ChainSaw
@@ -1853,7 +1854,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 8.38, y: 5.42}
+  m_Size: {x: 2.588, y: 3.2083464}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -1867,13 +1868,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2133172745}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: -0.7071068, w: 0.7071068}
-  m_LocalPosition: {x: 0.15, y: -3, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -3, z: 0}
+  m_LocalScale: {x: 0.5, y: 0.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -90}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2133172748
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1886,11 +1887,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 826773b31037f6346a2b06cef247b0ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChainSaw_Move
-  left: {x: -1, y: -1.5, z: 0}
-  right: {x: 1, y: -1.5, z: 0}
+  left: {x: 0.55, y: -1.1, z: 0}
+  right: {x: 1.45, y: -1.1, z: 0}
   moveSpeed: 35
   damage: 25
-  damageInterval: 0.5
+  attackspeed: 0.5
   overhit: 0
   overhitRate: 5
   maxOverhit: 200
@@ -1898,6 +1899,7 @@ MonoBehaviour:
   kickback: 100
   kickbackForce: 3
   gameOverDelay: 1.5
+  gameManager: {fileID: 0}
 --- !u!50 &2133172749
 Rigidbody2D:
   serializedVersion: 5
@@ -1959,9 +1961,31 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.00000023841858, y: 0}
-  m_Size: {x: 2.5880008, y: 3.208347}
+  m_Offset: {x: 0.05, y: 0.2}
+  m_Size: {x: 3, y: 4}
   m_Direction: 0
+--- !u!95 &2133172751
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2133172745}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: cd21856ff26d8724a9585450596b2cb9, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &3547518947910172966
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2025,6 +2049,6 @@ SceneRoots:
   - {fileID: 492503510}
   - {fileID: 451335023}
   - {fileID: 803952755}
-  - {fileID: 2133172747}
   - {fileID: 1435821449}
+  - {fileID: 2133172747}
   - {fileID: 1530505238}
