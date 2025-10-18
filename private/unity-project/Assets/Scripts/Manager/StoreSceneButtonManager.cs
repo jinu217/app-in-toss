@@ -5,7 +5,6 @@ using UnityEngine.SceneManagement;
 public class StoreSceneButtonManager : MonoBehaviour
 {
     public Button HomeButton;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         HomeButton.onClick.AddListener(GoToHome);
@@ -15,7 +14,7 @@ public class StoreSceneButtonManager : MonoBehaviour
     {
         SceneManager.LoadScene("StartingScene");
     }
-    // Update is called once per frame
+
     void Update()
     {
         
