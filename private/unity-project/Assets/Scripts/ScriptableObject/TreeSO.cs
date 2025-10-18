@@ -5,6 +5,7 @@ public class TreeSO : ScriptableObject
 {
     public float health;
     public int grade;
+    public int gold;
     public Sprite treeSprite;
 }
 
