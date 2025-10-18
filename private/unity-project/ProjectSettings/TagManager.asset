@@ -6,6 +6,7 @@ TagManager:
   tags:
   - ChainSaw
   - Tree
+  - Rock
   layers:
   - Default
   - TransparentFX

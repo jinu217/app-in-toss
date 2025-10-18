@@ -99,6 +99,7 @@ public class Tree_ : InteractableObject
     public void ApplyChainsawDamage(float amount)
     {
         ApplyDamage(amount);
+        Debug.Log($"Tree HP: {currentHealth}/{maxHealth}");
     }
 
     protected override void OnFelled()

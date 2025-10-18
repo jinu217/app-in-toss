@@ -10,8 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 5574956503311611325}
   - component: {fileID: 1861490263037316624}
+  - component: {fileID: 7910616998558218642}
   - component: {fileID: 8734383602358896757}
-  - component: {fileID: -2491822802985852327}
   - component: {fileID: 8544488937724878124}
   m_Layer: 0
   m_Name: Tree
@@ -93,6 +93,31 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &7910616998558218642
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7200975127689647901}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d31a2d2cd9fe44559a0560615106a8a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tree_
+  maxHealth: 3
+  releaseDelay: 0
+  healthBar: {fileID: 0}
+  healthBarWidth: 30
+  minLaunchDistance: 2
+  maxLaunchDistance: 4
+  launchDuration: 1
+  launchSpreadAngle: 30
+  spinDegrees: 540
+  launchEase: 6
+  spinEase: 9
+  shrinkOnLaunch: 1
+  shrinkEase: 26
 --- !u!114 &8734383602358896757
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -105,19 +130,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d2ce5ab6858294598b041be71b90f01b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PoolAble
---- !u!114 &-2491822802985852327
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7200975127689647901}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b9d57b83d3b23ca4fa43f0f9d3f9fddc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Tree
-  hp: 10
 --- !u!61 &8544488937724878124
 BoxCollider2D:
   m_ObjectHideFlags: 0
