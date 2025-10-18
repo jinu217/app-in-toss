@@ -43,6 +43,6 @@ public class puaseManager : MonoBehaviour
     void QuitGame()
     {
         Time.timeScale = 1f;
-        SceneManager.LoadScene("Main");
+        SceneManager.LoadScene("StartingScene");
     }
 }
