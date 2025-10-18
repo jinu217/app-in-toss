@@ -13,7 +13,38 @@ public class GameManager : Singleton<GameManager>
         Store
     }
     public int score { get; private set; } = 0;
+    public int maxScore { get; private set; } = 0;
     public int coin { get; private set; } = 0;
+
+    public int overHeatLevel { get; private set; } = 0;
+    public void enhanceOverHeatLevel()
+    {
+        overHeatLevel++;
+        LocalDataManager.Instance.SaveData("overHeatLevel", overHeatLevel.ToString());
+    }
+
+    public int damageLevel { get; private set; } = 0;
+    public void enhanceDamageLevel()
+    {
+        damageLevel++;
+        LocalDataManager.Instance.SaveData("damageLevel", damageLevel.ToString());
+    }
+
+    public int kickbackLevel { get; private set; } = 0;
+    public void enhanceKickbackLevel()
+    {
+        kickbackLevel++;
+        LocalDataManager.Instance.SaveData("kickbackLevel", kickbackLevel.ToString());
+    }
+
+    public int attackSpeedLevel { get; private set; } = 0;
+    public void enhanceAttackSpeedLevel()
+    {
+        attackSpeedLevel++;
+        LocalDataManager.Instance.SaveData("attackSpeedLevel", attackSpeedLevel.ToString());
+    }
+
+    [SerializeField] private Sprite currentSkin;
 
     public GameState gameState { get; private set; } = GameState.MainMenu;
 
@@ -29,6 +60,11 @@ public class GameManager : Singleton<GameManager>
     public void AddScore(int amount)
     {
         score += amount * scoreMultiplier;
+        if(score > maxScore)
+        {
+            maxScore = score;
+            LocalDataManager.Instance.SaveData("maxScore", maxScore.ToString());
+        }
     }
 
     public void AddCoin(int amount)
@@ -50,6 +86,10 @@ public class GameManager : Singleton<GameManager>
     public void LoadData()
     {
         coin = LocalDataManager.Instance.LoadData("coin") != null ? int.Parse(LocalDataManager.Instance.LoadData("coin")) : 0;
+        overHeatLevel = LocalDataManager.Instance.LoadData("overHeatLevel") != null ? int.Parse(LocalDataManager.Instance.LoadData("overHeatLevel")) : 0;
+        damageLevel = LocalDataManager.Instance.LoadData("damageLevel") != null ? int.Parse(LocalDataManager.Instance.LoadData("damageLevel")) : 0;
+        kickbackLevel = LocalDataManager.Instance.LoadData("kickbackLevel") != null ? int.Parse(LocalDataManager.Instance.LoadData("kickbackLevel")) : 0;
+        attackSpeedLevel = LocalDataManager.Instance.LoadData("attackSpeedLevel") != null ? int.Parse(LocalDataManager.Instance.LoadData("attackSpeedLevel")) : 0;
     }
     
 
