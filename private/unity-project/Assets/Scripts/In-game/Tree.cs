@@ -1,5 +1,6 @@
 using UnityEngine;
 using DG.Tweening;
+using System.Runtime.Versioning;
 
 public class Tree_ : InteractableObject
 {
@@ -72,6 +73,17 @@ public class Tree_ : InteractableObject
         }
 
         releaseDelay = Mathf.Max(cachedReleaseDelay, launchDuration);
+    }
+
+    private void LoadData(int grade)
+    {
+        TreeSO treeSO = Resources.Load<TreeSO>($"ScriptableObjects/Trees/Tree_{grade}");
+        if (treeSO != null)
+        {
+            maxHealth = treeSO.health;
+            grade = treeSO.grade;
+            GetComponent<SpriteRenderer>().sprite = treeSO.treeSprite;
+        }
     }
 
     protected override void OnDisable()
