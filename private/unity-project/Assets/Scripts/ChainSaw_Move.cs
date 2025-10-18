@@ -2,14 +2,19 @@ using UnityEngine;
 
 public class ChainSaw_Move : MonoBehaviour
 {
-    [Header("위치")]
-    public Vector3 left  = new Vector3(-5f,  -1f, 0f);
+    [Header("이동 목표 위치")]
+    public Vector3 left  = new Vector3(-5f, -1f, 0f);
     public Vector3 right = new Vector3( 4f, -1f, 0f);
 
-    [Header("속도")]
+    [Header("이동 속도")]
     public float moveSpeed = 7f;
 
+    [Header("공격 설정")]
+    public int damagePerSecond = 1;
+    private float damageTimer = 0f;
+
     private Vector3 originPos;
+    private Tree touchingTree;
 
     void Start()
     {
@@ -23,7 +28,7 @@ public class ChainSaw_Move : MonoBehaviour
 
         if (Input.touchCount > 0)
         {
-            Touch t = Input.GetTouch(0);
+            var t = Input.GetTouch(0);
             if (t.phase == TouchPhase.Moved || t.phase == TouchPhase.Stationary)
             {
                 holding = true;
@@ -36,12 +41,36 @@ public class ChainSaw_Move : MonoBehaviour
             goRight = Input.mousePosition.x >= Screen.width * 0.5f;
         }
 
-        Vector3 target = originPos;
-        if (holding)
-            target = goRight ? right : left;
+        Vector3 target = holding ? (goRight ? right : left) : originPos;
+        transform.position = Vector3.MoveTowards(transform.position, target, moveSpeed * Time.deltaTime);
 
-        transform.position = Vector3.MoveTowards(
-            transform.position, target, moveSpeed * Time.deltaTime
-        );
+        if (touchingTree != null)
+        {
+            damageTimer += Time.deltaTime;
+            if (damageTimer >= 1f)
+            {
+                touchingTree.TakeDamage(damagePerSecond);
+                damageTimer = 0f;
+            }
+        }
+    }
+
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.CompareTag("Tree"))
+        {
+            touchingTree = other.GetComponent<Tree>();
+            damageTimer = 0f;
+        }
+    }
+
+    void OnTriggerExit2D(Collider2D other)
+    {
+        if (other.CompareTag("Tree"))
+        {
+            if (touchingTree == other.GetComponent<Tree>())
+                touchingTree = null;
+            damageTimer = 0f;
+        }
     }
 }
