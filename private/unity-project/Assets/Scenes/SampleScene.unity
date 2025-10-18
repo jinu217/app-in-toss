@@ -1051,7 +1051,7 @@ GameObject:
   - component: {fileID: 2133172749}
   m_Layer: 0
   m_Name: ChainSaw
-  m_TagString: Player
+  m_TagString: ChainSaw
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1102,7 +1102,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 1100507371
   m_SortingLayer: 2
-  m_SortingOrder: 0
+  m_SortingOrder: 2
   m_Sprite: {fileID: -6427586970088725918, guid: cb4abfeeb17b148b09c47d036680e535, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -1141,9 +1141,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 826773b31037f6346a2b06cef247b0ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChainSaw_Move
-  left: {x: -2, y: -3, z: 0}
-  right: {x: 2, y: -3, z: 0}
+  left: {x: -1, y: -1.5, z: 0}
+  right: {x: 1, y: -1.5, z: 0}
   moveSpeed: 35
+  damagePerSecond: 1
 --- !u!50 &2133172749
 Rigidbody2D:
   serializedVersion: 5
@@ -1152,9 +1153,9 @@ Rigidbody2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2133172745}
-  m_BodyType: 0
+  m_BodyType: 1
   m_Simulated: 1
-  m_UseFullKinematicContacts: 0
+  m_UseFullKinematicContacts: 1
   m_UseAutoMass: 0
   m_Mass: 1
   m_LinearDamping: 0
@@ -1201,7 +1202,7 @@ CapsuleCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
