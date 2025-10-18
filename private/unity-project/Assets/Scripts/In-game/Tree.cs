@@ -60,8 +60,6 @@ public class Tree_ : InteractableObject
 
     protected override void OnEnable()
     {
-        base.OnEnable();
-
         transform.DOKill();
         if (healthBar != null)
         {
@@ -73,6 +71,12 @@ public class Tree_ : InteractableObject
         }
 
         releaseDelay = Mathf.Max(cachedReleaseDelay, launchDuration);
+        int score = GameManager.Instance.score;
+        int grade = TreeStats.Instance.GetGradeByScore(score);
+        Debug.Log($"Tree enabled with score: {score}, grade: {grade}");
+        LoadData(grade);
+        base.OnEnable();
+
     }
 
     private void LoadData(int grade)
@@ -98,6 +102,11 @@ public class Tree_ : InteractableObject
 
     public void ApplyChainsawDamage(float amount)
     {
+        if (TreeGenerator.Instance != null && TreeGenerator.Instance.IsPulling)
+        {
+            return;
+        }
+
         ApplyDamage(amount);
         Debug.Log($"Tree HP: {currentHealth}/{maxHealth}");
     }
@@ -140,6 +149,7 @@ public class Tree_ : InteractableObject
         }
 
         releaseDelay = Mathf.Max(releaseDelay, duration);
+        GameManager.Instance.AddScore(1);
         base.OnFelled();
     }
 

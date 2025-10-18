@@ -6,7 +6,7 @@ using UnityEngine;
 /// Generates rows of interactable props (trees or rocks) while keeping the on-screen count capped.
 /// Objects originate from ObjectPoolManager to avoid runtime allocations.
 /// </summary>
-public class TreeGenerator : MonoBehaviour
+public class TreeGenerator : Singleton<TreeGenerator>
 {
     private const int TreesPerSegment = 2;
     private const int VisibleSegments = 3; // current choice + queued choices (total six objects)
@@ -78,6 +78,8 @@ public class TreeGenerator : MonoBehaviour
     private float pullProgress;
     private float currentPullOffset;
     private float currentFrontOvershoot;
+
+    public bool IsPulling => isPulling;
 
     private void Awake()
     {
