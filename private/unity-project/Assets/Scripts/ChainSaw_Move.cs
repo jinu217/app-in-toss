@@ -5,7 +5,7 @@ using UnityEngine.SceneManagement;
 public class ChainSaw_Move : MonoBehaviour
 {
     [Header("이동 목표 위치")]
-    public Vector3 left  = new Vector3(-5f, -1f, 0f);
+    public Vector3 left = new Vector3(-5f, -1f, 0f);
     public Vector3 right = new Vector3(4f, -1f, 0f);
 
     [Header("이동 속도")]
@@ -13,7 +13,7 @@ public class ChainSaw_Move : MonoBehaviour
 
     [Header("공격 설정")]
     public float damage = 25f;
-    public float attackspeed = 0.5f; 
+    public float attackspeed = 0.5f;
     private float damageTimer = 0f;
 
     private Vector3 originPos;
@@ -35,7 +35,7 @@ public class ChainSaw_Move : MonoBehaviour
     private bool isGameOver = false;
 
     [Header("게임 매니저")]
-    public GameManager gameManager; 
+    public GameManager gameManager;
 
     void Start()
     {
@@ -50,14 +50,14 @@ public class ChainSaw_Move : MonoBehaviour
             return;
         }
 
-        // damage      += gameManager.damageBonus;
-        // attackspeed -= gameManager.attackSpeedBonus;
-        // overhit     += gameManager.overhitBonus;
-        // kickback    -= gameManager.kickbackBonus;
+        damage += gameManager.damageBonus;
+        attackspeed -= gameManager.attackSpeedBonus;
+        overhit += gameManager.overhitBonus;
+        kickback -= gameManager.kickbackBonus;
 
-        attackspeed = Mathf.Max(0.01f, attackspeed); 
-        overhit     = Mathf.Clamp(overhit, 0f, maxOverhit);
-        kickback    = Mathf.Clamp(kickback, 0f, 100f);
+        attackspeed = Mathf.Max(0.01f, attackspeed);
+        overhit = Mathf.Clamp(overhit, 0f, maxOverhit);
+        kickback = Mathf.Clamp(kickback, 0f, 100f);
     }
 
     void Update()

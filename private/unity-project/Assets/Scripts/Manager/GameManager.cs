@@ -22,11 +22,11 @@ public class GameManager : Singleton<GameManager>
     }
     private static readonly float[] overHeatLevelTable = new float[]
     {
-        0.0f, 3.1f, 6.1f, 9.2f, 12.2f, 15.3f, 18.4f, 21.4f, 24.5f, 27.6f,
-        30.6f, 33.7f, 36.7f, 39.8f, 42.9f, 45.9f, 49.0f, 52.0f, 55.1f, 58.2f,
-        61.2f, 64.3f, 67.3f, 70.4f, 73.5f, 76.5f, 79.6f, 82.7f, 85.7f, 88.8f,
-        91.8f, 94.9f, 98.0f, 101.0f, 104.1f, 107.1f, 110.2f, 113.3f, 116.3f, 119.4f,
-        122.4f, 125.5f, 128.6f, 131.6f, 134.7f, 137.8f, 140.8f, 143.9f, 146.9f, 150.0f
+        0.0f, 3.1f, 6.1f, 9.2f, 12.2f, 15.3f, 18.4f, 21.4f, 24.5f, 27.5f,
+        30.6f, 33.7f, 36.7f, 39.8f, 42.8f, 45.9f, 49.0f, 52.0f, 55.1f, 58.1f,
+        61.2f, 64.3f, 67.3f, 70.4f, 73.4f, 76.5f, 79.6f, 82.6f, 85.7f, 88.7f,
+        91.8f, 94.9f, 97.9f, 101.0f, 104.0f, 107.1f, 110.2f, 113.2f, 116.3f, 119.3f,
+        122.4f, 125.5f, 128.5f, 131.6f, 134.6f, 137.7f, 140.8f, 143.8f, 146.9f, 149.9f
     };
 
     public float getMappedOverHeatLevel()
@@ -35,19 +35,21 @@ public class GameManager : Singleton<GameManager>
         return overHeatLevelTable[idx];
     }
 
+    public float overhitBonus => getMappedOverHeatLevel();
+
     public int damageLevel { get; private set; } = 0;
     public void enhanceDamageLevel()
     {
         damageLevel++;
         LocalDataManager.Instance.SaveData("damageLevel", damageLevel.ToString());
     }
-        private static readonly float[] damageLevelTable = new float[]
+    private static readonly float[] damageLevelTable = new float[]
     {
         0f, 5f, 10f, 15f, 20f, 25f, 30f, 35f, 40f, 45f,
         50f, 55f, 60f, 65f, 70f, 75f, 80f, 85f, 90f, 95f,
         100f, 105f, 110f, 115f, 120f, 125f, 130f, 135f, 140f, 145f,
         150f, 155f, 160f, 165f, 170f, 175f, 180f, 185f, 190f, 195f,
-        200f, 210f, 220f, 230f, 240f, 250f, 275f, 300f, 325f, 350f
+        200f, 205f, 210f, 215f, 220f, 225f, 230f, 235f, 240f, 245f
     };
 
     public float getMappedDamageLevel()
@@ -55,6 +57,8 @@ public class GameManager : Singleton<GameManager>
         int idx = Mathf.Clamp(damageLevel, 0, damageLevelTable.Length - 1);
         return damageLevelTable[idx];
     }
+
+    public float damageBonus => getMappedDamageLevel();
 
     public int kickbackLevel { get; private set; } = 0;
     public void enhanceKickbackLevel()
@@ -65,11 +69,11 @@ public class GameManager : Singleton<GameManager>
 
     private static readonly float[] kickbackLevelTable = new float[]
     {
-        0.0f, 0.4f, 0.8f, 1.2f, 1.6f, 2.0f, 2.4f, 2.9f, 3.3f, 3.7f,
-        4.1f, 4.5f, 4.9f, 5.3f, 5.7f, 6.1f, 6.5f, 6.9f, 7.3f, 7.8f,
-        8.2f, 8.6f, 9.0f, 9.4f, 9.8f, 10.2f, 10.6f, 11.0f, 11.4f, 11.8f,
-        12.2f, 12.7f, 13.1f, 13.5f, 13.9f, 14.3f, 14.7f, 15.1f, 15.5f, 15.9f,
-        16.3f, 16.7f, 17.1f, 17.6f, 18.0f, 18.4f, 18.8f, 19.2f, 19.6f, 20.0f
+        0f, 5f, 10f, 15f, 20f, 25f, 30f, 35f, 40f, 45f,
+        50f, 55f, 60f, 65f, 70f, 75f, 80f, 85f, 90f, 95f,
+        100f, 105f, 110f, 115f, 120f, 125f, 130f, 135f, 140f, 145f,
+        150f, 155f, 160f, 165f, 170f, 175f, 180f, 185f, 190f, 195f,
+        200f, 205f, 210f, 215f, 220f, 225f, 230f, 235f, 240f, 245f
     };
 
     public float getMappedKickbackLevel()
@@ -78,6 +82,8 @@ public class GameManager : Singleton<GameManager>
         return kickbackLevelTable[idx];
     }
 
+    public float kickbackBonus => getMappedKickbackLevel();
+
     public int attackSpeedLevel { get; private set; } = 0;
     public void enhanceAttackSpeedLevel()
     {
@@ -85,10 +91,13 @@ public class GameManager : Singleton<GameManager>
         LocalDataManager.Instance.SaveData("attackSpeedLevel", attackSpeedLevel.ToString());
     }
 
-        private static readonly float[] attackSpeedLevelTable = new float[]
+    private static readonly float[] attackSpeedLevelTable = new float[]
     {
-        0f, 3f, 6f, 9f, 12f, 15f, 18f, 21f, 24f, 27f,
-        30f, 33f, 36f, 39f, 42f, 45f, 48f, 52f, 56f, 60f, 65f
+        0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f,
+        0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f,
+        0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f,
+        0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f,
+        0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f
     };
 
     public float getMappedAttackSpeedLevel()
@@ -97,8 +106,10 @@ public class GameManager : Singleton<GameManager>
         return attackSpeedLevelTable[idx];
     }
 
+    public float attackSpeedBonus => getMappedAttackSpeedLevel();
 
-    
+
+
     public int score { get; private set; } = 0;
     public int maxScore { get; private set; } = 0;
     public int coin { get; private set; } = 0;
@@ -118,7 +129,7 @@ public class GameManager : Singleton<GameManager>
     public void AddScore(int amount)
     {
         score += amount * scoreMultiplier;
-        if(score > maxScore)
+        if (score > maxScore)
         {
             maxScore = score;
             LocalDataManager.Instance.SaveData("maxScore", maxScore.ToString());
@@ -132,7 +143,7 @@ public class GameManager : Singleton<GameManager>
     }
     public bool MinusCoin(int amount)
     {
-        if(coin < amount * coinMultiplier)
+        if (coin < amount * coinMultiplier)
         {
             Debug.LogWarning("Not enough coins to deduct.");
             return false;
@@ -156,7 +167,7 @@ public class GameManager : Singleton<GameManager>
         kickbackLevel = LocalDataManager.Instance.LoadData("kickbackLevel") != null ? int.Parse(LocalDataManager.Instance.LoadData("kickbackLevel")) : 0;
         attackSpeedLevel = LocalDataManager.Instance.LoadData("attackSpeedLevel") != null ? int.Parse(LocalDataManager.Instance.LoadData("attackSpeedLevel")) : 0;
     }
-    
+
 
     // 비동기로 씬을 호출하는 함수
     public void LoadSceneAsyncWithDelay(string sceneName)
@@ -166,7 +177,7 @@ public class GameManager : Singleton<GameManager>
             Debug.LogWarning("LoadSceneAsyncWithDelay was called with an empty scene name.");
             return;
         }
-        if(sceneName == "StartingScene")
+        if (sceneName == "StartingScene")
         {
             // 점수 초기화
             score = 0;
