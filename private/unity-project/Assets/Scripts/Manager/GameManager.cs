@@ -30,7 +30,6 @@ public class GameManager : Singleton<GameManager>
     {
         score += amount * scoreMultiplier;
     }
-
     public void AddCoin(int amount)
     {
         coin += amount * coinMultiplier;
