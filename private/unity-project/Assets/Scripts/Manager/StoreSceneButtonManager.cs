@@ -13,7 +13,7 @@ public class StoreSceneButtonManager : MonoBehaviour
 
     public TextMeshProUGUI CoinText;
 
-    void Start()
+    void Awake()
     {
         HomeButton.onClick.AddListener(GoToHome);
         OverHeatingUpgrade.onClick.AddListener(OverHeatingUp);
@@ -21,6 +21,10 @@ public class StoreSceneButtonManager : MonoBehaviour
         Power.onClick.AddListener(PowerUp);
         AttackSpeed.onClick.AddListener(SpeedUp);
         CoinUpdate();
+        UpdateUpgradeButtonText(OverHeatingUpgrade, overheatUpgradeCostTable, GameManager.Instance.overHeatLevel);
+        UpdateUpgradeButtonText(KickBack, kickbackUpgradeCostTable, GameManager.Instance.kickbackLevel);
+        UpdateUpgradeButtonText(Power, powerUpgradeCostTable, GameManager.Instance.damageLevel);
+        UpdateUpgradeButtonText(AttackSpeed, speedUpgradeCostTable, GameManager.Instance.attackSpeedLevel);
 
 
     }
@@ -52,7 +56,7 @@ public class StoreSceneButtonManager : MonoBehaviour
             return;
         }
         GameManager.Instance.enhanceOverHeatLevel();
-        OverHeatingUpgrade.transform.GetChild(0).GetComponent<TextMeshProUGUI>().text = overheatUpgradeCostTable[GameManager.Instance.overHeatLevel].ToString()+"G";
+        UpdateUpgradeButtonText(OverHeatingUpgrade, overheatUpgradeCostTable, GameManager.Instance.overHeatLevel);
         CoinUpdate();
         Debug.Log("OverHeat Level: " + GameManager.Instance.overHeatLevel);
     }
@@ -75,7 +79,7 @@ public class StoreSceneButtonManager : MonoBehaviour
             return;
         }
         GameManager.Instance.enhanceKickbackLevel();
-        KickBack.transform.GetChild(0).GetComponent<TextMeshProUGUI>().text = kickbackUpgradeCostTable[GameManager.Instance.kickbackLevel].ToString()+"G";
+        UpdateUpgradeButtonText(KickBack, kickbackUpgradeCostTable, GameManager.Instance.kickbackLevel);
         CoinUpdate();
         Debug.Log("KickBack Level: " + GameManager.Instance.kickbackLevel);
     }
@@ -98,7 +102,7 @@ public class StoreSceneButtonManager : MonoBehaviour
             return;
         }
         GameManager.Instance.enhanceDamageLevel();
-        Power.transform.GetChild(0).GetComponent<TextMeshProUGUI>().text = powerUpgradeCostTable[GameManager.Instance.damageLevel].ToString()+"G";
+        UpdateUpgradeButtonText(Power, powerUpgradeCostTable, GameManager.Instance.damageLevel);
         Debug.Log("Power Level: " + GameManager.Instance.damageLevel);
         SkinManager.Instance.RefreshSkinButtons();
         CoinUpdate();
@@ -119,9 +123,19 @@ public class StoreSceneButtonManager : MonoBehaviour
             return;
         }
         GameManager.Instance.enhanceAttackSpeedLevel();
-        AttackSpeed.transform.GetChild(0).GetComponent<TextMeshProUGUI>().text = speedUpgradeCostTable[GameManager.Instance.attackSpeedLevel].ToString()+"G";
+        UpdateUpgradeButtonText(AttackSpeed, speedUpgradeCostTable, GameManager.Instance.attackSpeedLevel);
         Debug.Log("Attack Speed Level: " + GameManager.Instance.attackSpeedLevel);
         CoinUpdate();
+    }
+
+    // 버튼 텍스트 업데이트 함수
+    void UpdateUpgradeButtonText(Button button, int[] costTable, int level)
+    {
+        if (button == null || costTable == null) return;
+        int idx = Mathf.Clamp(level, 0, costTable.Length - 1);
+        var textComp = button.transform.GetChild(0).GetComponent<TMPro.TextMeshProUGUI>();
+        if (textComp != null)
+            textComp.text = costTable[idx].ToString() + "G";
     }
 
 }

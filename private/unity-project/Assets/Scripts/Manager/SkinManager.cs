@@ -33,6 +33,10 @@ public class SkinManager : Singleton<SkinManager>
                 SetCurrentSkin(index);
             });
         }
+    }
+
+    void Start()
+    {
         RefreshSkinButtons();
     }
 
