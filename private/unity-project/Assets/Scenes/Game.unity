@@ -440,7 +440,6 @@ GameObject:
   m_Component:
   - component: {fileID: 492503510}
   - component: {fileID: 492503509}
-  - component: {fileID: 492503511}
   m_Layer: 0
   m_Name: Background
   m_TagString: Untagged
@@ -521,28 +520,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!95 &492503511
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 492503508}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: fed8f7634678e4e5ca71e851556bd269, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -1482,6 +1459,7 @@ MonoBehaviour:
   - 1
   - 0.68
   - 0.54
+  - 0.35
   sortingOrderDepthStep: 5
   repositionSpeed: 12
   rotationLerpSpeed: 10
@@ -1516,7 +1494,7 @@ MonoBehaviour:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 1
+      value: 1.1
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -1928,7 +1906,17 @@ MonoBehaviour:
   kickbackForce: 3
   gameOverDelay: 1.5
   gameManager: {fileID: 0}
-  bgAnimator: {fileID: 492503511}
+  backgroundRenderer: {fileID: 492503509}
+  backgroundSprites:
+  - {fileID: 3525453149786773092, guid: 85a6b23bcbde7475f922ebe4b209c36f, type: 3}
+  - {fileID: -181242378278412621, guid: 8735310622d51472b9363573e5fea270, type: 3}
+  - {fileID: 8466156737572026362, guid: 1ad7d38e7581d42adbda3e314ac1e670, type: 3}
+  - {fileID: -4153761269051166831, guid: 59564a959096449aea88ecce48fd26a5, type: 3}
+  - {fileID: 7378170545640496700, guid: 9493889f3e2ed457493525769d607993, type: 3}
+  - {fileID: -2552658769717031822, guid: b5fdb8e658ca74414ab3ab0004dd84a6, type: 3}
+  backgroundSwapInterval: 0.06
+  backgroundSpriteIndex: 0
+  backgroundSwapTimer: 0
 --- !u!50 &2133172749
 Rigidbody2D:
   serializedVersion: 5
@@ -2012,7 +2000,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.22265947, y: 0.28894043}
+  m_Offset: {x: 0.0002925396, y: -0.011187315}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -2022,7 +2010,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.934384, y: 1.0018916}
+  m_Size: {x: 0.48847997, y: 0.40163612}
   m_EdgeRadius: 0
 --- !u!114 &3547518947910172966
 MonoBehaviour:

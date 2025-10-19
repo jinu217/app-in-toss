@@ -38,7 +38,13 @@ public class ChainSaw_Move : MonoBehaviour
 
     private SpriteRenderer spriteRenderer;
     private BoxCollider2D col;
-    [SerializeField] private Animator bgAnimator;
+
+    [Header("배경 전환")]
+    [SerializeField] private SpriteRenderer backgroundRenderer;
+    [SerializeField] private List<Sprite> backgroundSprites = new();
+    [SerializeField] private float backgroundSwapInterval = 0.5f;
+    [SerializeField] private int backgroundSpriteIndex;
+    [SerializeField] private float backgroundSwapTimer;
 
     void Start()
     {
@@ -47,6 +53,12 @@ public class ChainSaw_Move : MonoBehaviour
         spriteRenderer = GetComponent<SpriteRenderer>();
         col = GetComponent<BoxCollider2D>();
         ApplyBonusesFromGameManager();
+
+        if (backgroundRenderer != null && backgroundSprites.Count > 0)
+        {
+            backgroundSpriteIndex = 0;
+            backgroundRenderer.sprite = backgroundSprites[backgroundSpriteIndex];
+        }
     }
 
     void ApplyBonusesFromGameManager()
@@ -68,7 +80,11 @@ public class ChainSaw_Move : MonoBehaviour
 
     void Update()
     {
-        if (isGameOver) return;
+        if (isGameOver)
+        {
+            UpdateBackgroundState(false);
+            return;
+        }
         float overheatRatio = maxOverhit <= 0f ? 0f : Mathf.Clamp01(overhit / maxOverhit);
         float heatBlend = Mathf.Clamp01((overheatRatio - 0.5f) / 0.5f);
         Color color = Color.Lerp(Color.white, Color.red, heatBlend);
@@ -106,22 +122,22 @@ public class ChainSaw_Move : MonoBehaviour
             goRight = Input.mousePosition.x >= Screen.width * 0.5f;
         }
         col.enabled = holding;
+
+        UpdateBackgroundState(holding);
         if (holding)
         {
             overhit += overhitRate * Time.deltaTime * 2f;
             overhit = Mathf.Min(overhit, maxOverhit);
-            bgAnimator.SetBool("clicked", true);
             if (overhit >= maxOverhit)
             {
                 isOverhited = true;
-                bgAnimator.SetBool("clicked", false);
+                UpdateBackgroundState(false);
                 Debug.Log("오버히트로 3초간 정지!");
                 return;
             }
         }
         else
         {
-            bgAnimator.SetBool("clicked", false);
             overhit -= overhitRate * Time.deltaTime * 6f;
             overhit = Mathf.Max(overhit, 0f);
         }
@@ -146,6 +162,30 @@ public class ChainSaw_Move : MonoBehaviour
                 damageTimer = 0f;
             }
         }
+    }
+
+    private void UpdateBackgroundState(bool isHolding)
+    {
+        if (backgroundRenderer == null || backgroundSprites.Count == 0)
+        {
+            return;
+        }
+
+        if (!isHolding)
+        {
+            backgroundSwapTimer = 0f;
+            return;
+        }
+
+        backgroundSwapTimer += Time.deltaTime;
+        if (backgroundSwapTimer < backgroundSwapInterval)
+        {
+            return;
+        }
+
+        backgroundSwapTimer = 0f;
+        backgroundSpriteIndex = (backgroundSpriteIndex + 1) % backgroundSprites.Count;
+        backgroundRenderer.sprite = backgroundSprites[backgroundSpriteIndex];
     }
 
     private System.Collections.IEnumerator DoKickbackAndGameOver(Vector3 direction)
