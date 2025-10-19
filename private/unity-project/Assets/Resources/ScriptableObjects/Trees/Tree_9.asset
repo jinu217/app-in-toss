@@ -15,4 +15,4 @@ MonoBehaviour:
   health: 2500
   grade: 9
   gold: 26
-  treeSprite: {fileID: -6170301780317497036, guid: 4939afc41c011433d92f18afade72d9c, type: 3}
+  treeSprite: {fileID: 1654158741429361779, guid: 60d2e8169e02d4fa6b3c22d0bcd9f677, type: 3}

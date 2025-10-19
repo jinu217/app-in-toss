@@ -104,7 +104,7 @@ public class GameManager : Singleton<GameManager>
     public float getMappedAttackSpeedLevel()
     {
         int idx = Mathf.Clamp(attackSpeedLevel, 0, attackSpeedLevelTable.Length - 1);
-        return attackSpeedLevelTable[idx];
+        return 0.0f;
     }
 
     public float attackSpeedBonus => getMappedAttackSpeedLevel();

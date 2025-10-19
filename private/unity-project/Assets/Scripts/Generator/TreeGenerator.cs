@@ -39,7 +39,7 @@ public class TreeGenerator : Singleton<TreeGenerator>
     private float horizontalOffset = 3.5f;
 
     [SerializeField]
-    private float repositionSpeed = 6f;
+    private float repositionSpeed = 10f;
 
     [SerializeField]
     private float rotationLerpSpeed = 10f;
@@ -48,10 +48,10 @@ public class TreeGenerator : Singleton<TreeGenerator>
     private float spawnEntryOvershoot = 0.75f;
 
     [SerializeField]
-    private float pullDuration = 0.35f;
+    private float pullDuration = 0.2f;
 
     [SerializeField]
-    private AnimationCurve pullCurve = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
+    private AnimationCurve pullCurve = AnimationCurve.EaseInOut(0f, 0f, 0.1f, 0.1f);
 
     [SerializeField]
     private AnimationCurve depthScaleCurve = AnimationCurve.Linear(0f, 1f, 2f, 0.7f);
@@ -249,12 +249,25 @@ public class TreeGenerator : Singleton<TreeGenerator>
     {
         for (int i = activeSlots.Count - 1; i >= 0; i--)
         {
-            if (activeSlots[i].SegmentIndex != segmentIndex)
+            TreeSlot slot = activeSlots[i];
+            if (slot.SegmentIndex != segmentIndex)
             {
                 continue;
             }
 
-            ReleaseTree(activeSlots[i].Tree);
+            GameObject tree = slot.Tree;
+
+            if (tree != null && tree.TryGetComponent(out InteractableObject interactable))
+            {
+                if (!interactable.IsAlive)
+                {
+                    // Let defeated trees finish their launch animation; they release themselves later.
+                    activeSlots.RemoveAt(i);
+                    continue;
+                }
+            }
+
+            ReleaseTree(tree);
             activeSlots.RemoveAt(i);
         }
     }
@@ -342,12 +355,22 @@ public class TreeGenerator : Singleton<TreeGenerator>
             return false;
         }
 
-        return IsTreeInactive(left) || IsTreeInactive(right);
+        return HasTreeResolved(left) || HasTreeResolved(right);
     }
 
-    private static bool IsTreeInactive(GameObject tree)
+    private static bool HasTreeResolved(GameObject tree)
     {
-        return tree == null || !tree.activeInHierarchy;
+        if (tree == null || !tree.activeInHierarchy)
+        {
+            return true;
+        }
+
+        if (tree.TryGetComponent(out InteractableObject interactable))
+        {
+            return !interactable.IsAlive;
+        }
+
+        return false;
     }
 
     private string ResolvePoolKey(bool allowRock, out bool isRock)
