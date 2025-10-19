@@ -9,7 +9,7 @@ using UnityEngine;
 public class TreeGenerator : Singleton<TreeGenerator>
 {
     private const int TreesPerSegment = 2;
-    private const int VisibleSegments = 3; // current choice + queued choices (total six objects)
+    private const int VisibleSegments = 4; // current choice + queued choices (total eight objects)
 
     [SerializeField]
     private string treePoolKey = "Tree";
@@ -33,10 +33,14 @@ public class TreeGenerator : Singleton<TreeGenerator>
     private Vector3 horizontalDirection = Vector3.right;
 
     [SerializeField]
-    private float forwardSpacing = 5f;
+    private float forwardSpacing = 1.8f;
 
     [SerializeField]
     private float horizontalOffset = 3.5f;
+    [SerializeField]
+    private List<float> horizontalOffsetMultipliers = new() { 1f, 0.68f, 0.54f, 0.3f };
+    [SerializeField]
+    private int sortingOrderDepthStep = 5;
 
     [SerializeField]
     private float repositionSpeed = 10f;
@@ -54,16 +58,11 @@ public class TreeGenerator : Singleton<TreeGenerator>
     private AnimationCurve pullCurve = AnimationCurve.EaseInOut(0f, 0f, 0.1f, 0.1f);
 
     [SerializeField]
-    private AnimationCurve depthScaleCurve = AnimationCurve.Linear(0f, 1f, 2f, 0.7f);
-
-    [SerializeField]
-    private float frontOvershootDistance = 0.5f;
-
-    [SerializeField]
-    private AnimationCurve frontOvershootCurve = new AnimationCurve(
-        new Keyframe(0f, 0f),
-        new Keyframe(0.7f, 1f),
-        new Keyframe(1f, 0f)
+    private AnimationCurve depthScaleCurve = new(
+        new Keyframe(0f, 1f),
+        new Keyframe(1f, 0.8f),
+        new Keyframe(2f, 0.6f),
+        new Keyframe(3f, 0.4f)
     );
 
     private readonly List<TreeSlot> activeSlots = new();
@@ -77,12 +76,13 @@ public class TreeGenerator : Singleton<TreeGenerator>
     private bool isPulling;
     private float pullProgress;
     private float currentPullOffset;
-    private float currentFrontOvershoot;
+    private const float ColliderDepthTolerance = 0.01f;
 
     public bool IsPulling => isPulling;
 
-    private void Awake()
+    public override void Awake()
     {
+        base.Awake();
         forwardNormalized = forwardDirection == Vector3.zero ? Vector3.up : forwardDirection.normalized;
         horizontalNormalized = horizontalDirection == Vector3.zero ? Vector3.right : horizontalDirection.normalized;
     }
@@ -119,13 +119,6 @@ public class TreeGenerator : Singleton<TreeGenerator>
         }
 
         currentPullOffset = isPulling ? pullCurve.Evaluate(Mathf.Clamp01(pullProgress)) : 0f;
-        currentFrontOvershoot = 0f;
-
-        if (isPulling && frontOvershootDistance > 0f && frontOvershootCurve != null && frontOvershootCurve.length > 0)
-        {
-            float curveValue = Mathf.Max(0f, frontOvershootCurve.Evaluate(Mathf.Clamp01(pullProgress)));
-            currentFrontOvershoot = curveValue * frontOvershootDistance;
-        }
 
         UpdateTreeVisuals();
     }
@@ -159,7 +152,6 @@ public class TreeGenerator : Singleton<TreeGenerator>
         isPulling = false;
         pullProgress = 0f;
         currentPullOffset = 0f;
-        currentFrontOvershoot = 0f;
         currentSegmentIndex++;
     }
 
@@ -234,8 +226,8 @@ public class TreeGenerator : Singleton<TreeGenerator>
         else
         {
             float overshoot = Mathf.Max(0f, spawnEntryOvershoot);
-            Vector3 spawnOffset = forwardNormalized * (forwardSpacing * overshoot);
-            tree.transform.position = targetPosition + spawnOffset;
+            // Vector3 spawnOffset = forwardNormalized * (forwardSpacing);
+            tree.transform.position = targetPosition;
         }
 
         tree.transform.rotation = targetRotation;
@@ -299,6 +291,7 @@ public class TreeGenerator : Singleton<TreeGenerator>
         Transform parent = spawnRoot != null ? spawnRoot : transform;
         float positionStep = repositionSpeed * Time.deltaTime;
         float rotationStep = Mathf.Clamp01(rotationLerpSpeed * Time.deltaTime);
+        float frontDepth = float.MaxValue;
 
         for (int i = activeSlots.Count - 1; i >= 0; i--)
         {
@@ -316,9 +309,65 @@ public class TreeGenerator : Singleton<TreeGenerator>
             tree.transform.rotation = Quaternion.Slerp(tree.transform.rotation, parent.rotation, rotationStep);
 
             float depth = Mathf.Max(0f, (slot.SegmentIndex - currentSegmentIndex) - currentPullOffset);
+            slot.LastDepth = depth;
+            frontDepth = Mathf.Min(frontDepth, depth);
             float scaleFactor = depthScaleCurve != null && depthScaleCurve.length > 0 ? depthScaleCurve.Evaluate(depth) : 1f;
             scaleFactor = Mathf.Max(0.01f, scaleFactor);
             tree.transform.localScale = slot.BaseScale * scaleFactor;
+            UpdateSortingOrders(slot, depth);
+        }
+
+        if (frontDepth < float.MaxValue)
+        {
+            UpdateColliderStates(frontDepth);
+        }
+    }
+
+    private void UpdateSortingOrders(TreeSlot slot, float depth)
+    {
+        if (slot.SpriteRenderers == null || slot.SpriteRenderers.Length == 0)
+        {
+            return;
+        }
+
+        int step = Mathf.Max(1, sortingOrderDepthStep);
+        int depthOrder = Mathf.RoundToInt(depth * step);
+
+        for (int i = 0; i < slot.SpriteRenderers.Length; i++)
+        {
+            SpriteRenderer renderer = slot.SpriteRenderers[i];
+            if (renderer == null)
+            {
+                continue;
+            }
+
+            int baseOrder = i < slot.BaseSortingOrders.Length ? slot.BaseSortingOrders[i] : 0;
+            renderer.sortingOrder = baseOrder - depthOrder;
+        }
+    }
+
+    private void UpdateColliderStates(float frontDepth)
+    {
+        for (int i = 0; i < activeSlots.Count; i++)
+        {
+            TreeSlot slot = activeSlots[i];
+            if (slot.BoxColliders == null || slot.BoxColliders.Length == 0 || slot.Tree == null)
+            {
+                continue;
+            }
+
+            bool enable = Mathf.Abs(slot.LastDepth - frontDepth) <= ColliderDepthTolerance;
+
+            for (int j = 0; j < slot.BoxColliders.Length; j++)
+            {
+                BoxCollider2D collider = slot.BoxColliders[j];
+                if (collider == null)
+                {
+                    continue;
+                }
+
+                collider.enabled = enable;
+            }
         }
     }
 
@@ -328,14 +377,9 @@ public class TreeGenerator : Singleton<TreeGenerator>
 
         float depthIndex = (segmentIndex - currentSegmentIndex) - pullOffset;
 
-        if (isPulling && segmentIndex == currentSegmentIndex + 1 && currentFrontOvershoot > 0f)
-        {
-            float normalizedOvershoot = currentFrontOvershoot / Mathf.Max(0.0001f, forwardSpacing);
-            depthIndex -= normalizedOvershoot;
-        }
-
         Vector3 baseOffset = forwardNormalized * (depthIndex * forwardSpacing);
-        Vector3 lateralOffset = horizontalNormalized * (isLeft ? -horizontalOffset : horizontalOffset);
+        float horizontalMultiplier = EvaluateHorizontalOffsetMultiplier(Mathf.Max(0f, depthIndex));
+        Vector3 lateralOffset = horizontalNormalized * (isLeft ? -horizontalOffset : horizontalOffset) * horizontalMultiplier;
 
         return parent.position + baseOffset + lateralOffset;
     }
@@ -406,6 +450,36 @@ public class TreeGenerator : Singleton<TreeGenerator>
         return null;
     }
 
+    private float EvaluateHorizontalOffsetMultiplier(float depthIndex)
+    {
+        if (horizontalOffsetMultipliers == null || horizontalOffsetMultipliers.Count == 0)
+        {
+            return 1f;
+        }
+
+        if (horizontalOffsetMultipliers.Count == 1)
+        {
+            return horizontalOffsetMultipliers[0];
+        }
+
+        depthIndex = Mathf.Max(0f, depthIndex);
+        int maxIndex = horizontalOffsetMultipliers.Count - 1;
+
+        if (depthIndex >= maxIndex)
+        {
+            return horizontalOffsetMultipliers[maxIndex];
+        }
+
+        int lowerIndex = Mathf.FloorToInt(depthIndex);
+        int upperIndex = Mathf.Clamp(lowerIndex + 1, 0, maxIndex);
+        float t = Mathf.Clamp01(depthIndex - lowerIndex);
+
+        float lowerValue = horizontalOffsetMultipliers[Mathf.Clamp(lowerIndex, 0, maxIndex)];
+        float upperValue = horizontalOffsetMultipliers[upperIndex];
+
+        return Mathf.Lerp(lowerValue, upperValue, t);
+    }
+
     private sealed class TreeSlot
     {
         public TreeSlot(int segmentIndex, bool isLeft, GameObject tree)
@@ -414,11 +488,40 @@ public class TreeGenerator : Singleton<TreeGenerator>
             IsLeft = isLeft;
             Tree = tree;
             BaseScale = tree.transform.localScale;
+            SpriteRenderers = tree.GetComponentsInChildren<SpriteRenderer>(true);
+            BoxColliders = tree.GetComponentsInChildren<BoxCollider2D>(true);
+            if (SpriteRenderers != null && SpriteRenderers.Length > 0)
+            {
+                BaseSortingOrders = new int[SpriteRenderers.Length];
+                for (int i = 0; i < SpriteRenderers.Length; i++)
+                {
+                    BaseSortingOrders[i] = SpriteRenderers[i] != null ? SpriteRenderers[i].sortingOrder : 0;
+                }
+            }
+            else
+            {
+                BaseSortingOrders = new int[0];
+            }
+
+            if (BoxColliders != null && BoxColliders.Length > 0)
+            {
+                for (int i = 0; i < BoxColliders.Length; i++)
+                {
+                    if (BoxColliders[i] != null)
+                    {
+                        BoxColliders[i].enabled = false;
+                    }
+                }
+            }
         }
 
         public int SegmentIndex { get; }
         public bool IsLeft { get; }
         public GameObject Tree { get; }
         public Vector3 BaseScale { get; }
+        public SpriteRenderer[] SpriteRenderers { get; }
+        public int[] BaseSortingOrders { get; }
+        public BoxCollider2D[] BoxColliders { get; }
+        public float LastDepth { get; set; }
     }
 }

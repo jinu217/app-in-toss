@@ -37,6 +37,7 @@ public class ChainSaw_Move : MonoBehaviour
     public GameManager gameManager;
 
     private SpriteRenderer spriteRenderer;
+    private BoxCollider2D col;
     [SerializeField] private Animator bgAnimator;
 
     void Start()
@@ -44,6 +45,7 @@ public class ChainSaw_Move : MonoBehaviour
         originPos = transform.position;
         gameManager = GameManager.Instance;
         spriteRenderer = GetComponent<SpriteRenderer>();
+        col = GetComponent<BoxCollider2D>();
         ApplyBonusesFromGameManager();
     }
 
@@ -67,7 +69,6 @@ public class ChainSaw_Move : MonoBehaviour
     void Update()
     {
         if (isGameOver) return;
-
         float overheatRatio = maxOverhit <= 0f ? 0f : Mathf.Clamp01(overhit / maxOverhit);
         float heatBlend = Mathf.Clamp01((overheatRatio - 0.5f) / 0.5f);
         Color color = Color.Lerp(Color.white, Color.red, heatBlend);
@@ -93,18 +94,18 @@ public class ChainSaw_Move : MonoBehaviour
         if (Input.touchCount > 0)
         {
             var t = Input.GetTouch(0);
-            if (t.phase == TouchPhase.Moved || t.phase == TouchPhase.Stationary)
+            if (t.phase == TouchPhase.Moved || t.phase == TouchPhase.Stationary && !isOverhited)
             {
                 holding = true;
                 goRight = t.position.x >= Screen.width * 0.5f;
             }
         }
-        else if (Input.GetMouseButton(0))
+        else if (Input.GetMouseButton(0) && !isOverhited)
         {
             holding = true;
             goRight = Input.mousePosition.x >= Screen.width * 0.5f;
         }
-
+        col.enabled = holding;
         if (holding)
         {
             overhit += overhitRate * Time.deltaTime * 2f;
@@ -113,6 +114,7 @@ public class ChainSaw_Move : MonoBehaviour
             if (overhit >= maxOverhit)
             {
                 isOverhited = true;
+                bgAnimator.SetBool("clicked", false);
                 Debug.Log("오버히트로 3초간 정지!");
                 return;
             }
@@ -120,7 +122,7 @@ public class ChainSaw_Move : MonoBehaviour
         else
         {
             bgAnimator.SetBool("clicked", false);
-            overhit -= overhitRate * Time.deltaTime * 1.5f;
+            overhit -= overhitRate * Time.deltaTime * 6f;
             overhit = Mathf.Max(overhit, 0f);
         }
 

@@ -516,7 +516,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.2, y: 1.2, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -1474,14 +1474,19 @@ MonoBehaviour:
   rockPoolKey: Rock
   rockSpawnChance: 0.1
   spawnRoot: {fileID: 1677797758}
-  forwardDirection: {x: 0, y: 0, z: 0}
+  forwardDirection: {x: 0, y: 1, z: 0}
   horizontalDirection: {x: 1, y: 0, z: 0}
-  forwardSpacing: 2
+  forwardSpacing: 1
   horizontalOffset: 1
-  repositionSpeed: 6
+  horizontalOffsetMultipliers:
+  - 1
+  - 0.68
+  - 0.54
+  sortingOrderDepthStep: 5
+  repositionSpeed: 12
   rotationLerpSpeed: 10
   spawnEntryOvershoot: 0.75
-  pullDuration: 0.25
+  pullDuration: 0.1
   pullCurve:
     serializedVersion: 2
     m_Curve:
@@ -1495,8 +1500,8 @@ MonoBehaviour:
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
-      time: 1
-      value: 1
+      time: 0.1
+      value: 0.1
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -1513,40 +1518,6 @@ MonoBehaviour:
       time: 0
       value: 1
       inSlope: 0
-      outSlope: -0.15
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 2
-      value: 0.7
-      inSlope: -0.15
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  frontOvershootDistance: 0.5
-  frontOvershootCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 0.7
-      value: 1
-      inSlope: 0
       outSlope: 0
       tangentMode: 0
       weightedMode: 0
@@ -1554,7 +1525,25 @@ MonoBehaviour:
       outWeight: 0
     - serializedVersion: 3
       time: 1
-      value: 0
+      value: 0.8
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 2
+      value: 0.6
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 3
+      value: 0.4
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -1831,9 +1820,9 @@ GameObject:
   - component: {fileID: 2133172747}
   - component: {fileID: 2133172746}
   - component: {fileID: 2133172748}
-  - component: {fileID: 2133172750}
   - component: {fileID: 2133172749}
   - component: {fileID: 2133172751}
+  - component: {fileID: 2133172752}
   m_Layer: 0
   m_Name: ChainSaw
   m_TagString: ChainSaw
@@ -1887,7 +1876,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 1100507371
   m_SortingLayer: 2
-  m_SortingOrder: 2
+  m_SortingOrder: 99
   m_Sprite: {fileID: -8248180478031348725, guid: e273a7b8a5bc744b0a53c8022c50e539, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -1908,8 +1897,8 @@ Transform:
   m_GameObject: {fileID: 2133172745}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -3, z: 0}
-  m_LocalScale: {x: 0.5, y: 0.5, z: 1}
+  m_LocalPosition: {x: 0, y: -3.7, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -1967,8 +1956,30 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
---- !u!70 &2133172750
-CapsuleCollider2D:
+--- !u!95 &2133172751
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2133172745}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: cd21856ff26d8724a9585450596b2cb9, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!61 &2133172752
+BoxCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -2001,31 +2012,18 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.05, y: 0.2}
-  m_Size: {x: 3, y: 4}
-  m_Direction: 0
---- !u!95 &2133172751
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2133172745}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: cd21856ff26d8724a9585450596b2cb9, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
+  m_Offset: {x: -0.22265947, y: 0.28894043}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 2.588, y: 3.2083464}
+    newSize: {x: 2.588, y: 3.2083464}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 0.934384, y: 1.0018916}
+  m_EdgeRadius: 0
 --- !u!114 &3547518947910172966
 MonoBehaviour:
   m_ObjectHideFlags: 0
