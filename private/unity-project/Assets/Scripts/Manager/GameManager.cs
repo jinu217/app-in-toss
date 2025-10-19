@@ -1,5 +1,6 @@
 
 using System;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SocialPlatforms;
 
@@ -113,6 +114,20 @@ public class GameManager : Singleton<GameManager>
     {
         LoadData();
         Initialize();
+    }
+
+    void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.D))
+        {
+            PlayerPrefs.DeleteAll();
+            Debug.Log("PlayerPrefs Deleted");
+        }
+        if (Input.GetKeyDown(KeyCode.A))
+        {
+            AddCoin(10000);
+            Debug.Log("Added 10000 Coins");
+        }
     }
 
     public void AddScore(int amount)

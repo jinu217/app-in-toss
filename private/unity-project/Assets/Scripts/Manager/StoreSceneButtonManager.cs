@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
+using TMPro;
 
 public class StoreSceneButtonManager : MonoBehaviour
 {
@@ -10,6 +11,8 @@ public class StoreSceneButtonManager : MonoBehaviour
     public Button Power;
     public Button AttackSpeed;
 
+    public TextMeshProUGUI CoinText;
+
     void Start()
     {
         HomeButton.onClick.AddListener(GoToHome);
@@ -17,8 +20,14 @@ public class StoreSceneButtonManager : MonoBehaviour
         KickBack.onClick.AddListener(KickBackUp);
         Power.onClick.AddListener(PowerUp);
         AttackSpeed.onClick.AddListener(SpeedUp);
+        CoinUpdate();
 
-        
+
+    }
+    
+    void CoinUpdate()
+    {
+        CoinText.text = "Gold: " + GameManager.Instance.coin.ToString();
     }
 
     void GoToHome()
@@ -26,28 +35,93 @@ public class StoreSceneButtonManager : MonoBehaviour
         SceneManager.LoadScene("StartingScene");
     }
 
+        // OverHeat 강화 비용 매핑 배열
+    private static readonly int[] overheatUpgradeCostTable = new int[]
+    {
+        100, 150, 200, 250, 300, 350, 400, 450, 500, 600,
+        700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600,
+        1700, 1800, 1900, 2000, 2100, 2200, 2300, 2400, 2500, 2600,
+        2700, 2800, 2900, 3000, 3200, 3400, 3600, 3800, 4000, 4200,
+        4400, 4600, 4800, 5000, 5200, 5400, 5600, 5800, 6000
+    };
     void OverHeatingUp()
     {
-
+        if (!GameManager.Instance.MinusCoin(overheatUpgradeCostTable[GameManager.Instance.overHeatLevel]))
+        {
+            Debug.Log("Not enough coins for OverHeat Upgrade.");
+            return;
+        }
+        GameManager.Instance.enhanceOverHeatLevel();
+        OverHeatingUpgrade.transform.GetChild(0).GetComponent<TextMeshProUGUI>().text = overheatUpgradeCostTable[GameManager.Instance.overHeatLevel].ToString()+"G";
+        CoinUpdate();
+        Debug.Log("OverHeat Level: " + GameManager.Instance.overHeatLevel);
     }
 
+
+    // KickBack 강화 비용 매핑 배열
+    private static readonly int[] kickbackUpgradeCostTable = new int[]
+    {
+        100, 120, 140, 160, 180, 200, 220, 240, 260, 280,
+        300, 330, 360, 390, 420, 450, 480, 510, 540, 570,
+        600, 650, 700, 750, 800, 850, 900, 950, 1000, 1050,
+        1100, 1200, 1300, 1400, 1500, 1600, 1700, 1800, 1900, 2000,
+        2200, 2300, 2400, 2500, 2700, 2900, 3100, 3300, 3500
+    };
     void KickBackUp()
     {
-
+        if (!GameManager.Instance.MinusCoin(kickbackUpgradeCostTable[GameManager.Instance.kickbackLevel]))
+        {
+            Debug.Log("Not enough coins for KickBack Upgrade.");
+            return;
+        }
+        GameManager.Instance.enhanceKickbackLevel();
+        KickBack.transform.GetChild(0).GetComponent<TextMeshProUGUI>().text = kickbackUpgradeCostTable[GameManager.Instance.kickbackLevel].ToString()+"G";
+        CoinUpdate();
+        Debug.Log("KickBack Level: " + GameManager.Instance.kickbackLevel);
     }
 
+
+    // Power 강화 비용 매핑 배열
+    private static readonly int[] powerUpgradeCostTable = new int[]
+    {
+        50, 100, 150, 200, 300, 400, 500, 650, 800, 1000,
+        1200, 1400, 1600, 1800, 2000, 2300, 2600, 3000, 3400, 3800,
+        4200, 4600, 5100, 5600, 6200, 6800, 7500, 8200, 9000, 9800,
+        10700, 11700, 12800, 14000, 15300, 16700, 18200, 19800, 21500, 23300,
+        25200, 27200, 29300, 31500, 33800, 36200, 38700, 41300, 44000
+    };
     void PowerUp()
     {
-
+        if (!GameManager.Instance.MinusCoin(powerUpgradeCostTable[GameManager.Instance.damageLevel]))
+        {
+            Debug.Log("Not enough coins for Power Upgrade.");
+            return;
+        }
+        GameManager.Instance.enhanceDamageLevel();
+        Power.transform.GetChild(0).GetComponent<TextMeshProUGUI>().text = powerUpgradeCostTable[GameManager.Instance.damageLevel].ToString()+"G";
+        Debug.Log("Power Level: " + GameManager.Instance.damageLevel);
+        SkinManager.Instance.RefreshSkinButtons();
+        CoinUpdate();
     }
 
+
+    // SpeedUp 강화 비용 매핑 배열
+    private static readonly int[] speedUpgradeCostTable = new int[]
+    {
+        30000, 60000, 100000, 150000, 220000, 300000, 400000, 520000, 680000, 900000,
+        1200000, 1600000, 2100000, 2700000, 3500000, 4500000, 5800000, 7400000, 9500000, 12000000
+    };
     void SpeedUp()
     {
-        
+        if (!GameManager.Instance.MinusCoin(speedUpgradeCostTable[GameManager.Instance.attackSpeedLevel]))
+        {
+            Debug.Log("Not enough coins for Speed Upgrade.");
+            return;
+        }
+        GameManager.Instance.enhanceAttackSpeedLevel();
+        AttackSpeed.transform.GetChild(0).GetComponent<TextMeshProUGUI>().text = speedUpgradeCostTable[GameManager.Instance.attackSpeedLevel].ToString()+"G";
+        Debug.Log("Attack Speed Level: " + GameManager.Instance.attackSpeedLevel);
+        CoinUpdate();
     }
 
-    void Update()
-    {
-        
-    }
 }
