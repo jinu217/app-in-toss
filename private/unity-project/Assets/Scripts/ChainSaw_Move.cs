@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class ChainSaw_Move : MonoBehaviour
 {
@@ -12,7 +11,7 @@ public class ChainSaw_Move : MonoBehaviour
     public float moveSpeed = 7f;
 
     [Header("공격 설정")]
-    public float damage = 25f;
+    public float damage = 120f;
     public float attackspeed = 0.5f;
     private float damageTimer = 0f;
 
@@ -37,9 +36,14 @@ public class ChainSaw_Move : MonoBehaviour
     [Header("게임 매니저")]
     public GameManager gameManager;
 
+    private SpriteRenderer spriteRenderer;
+    [SerializeField] private Animator bgAnimator;
+
     void Start()
     {
         originPos = transform.position;
+        gameManager = GameManager.Instance;
+        spriteRenderer = GetComponent<SpriteRenderer>();
         ApplyBonusesFromGameManager();
     }
 
@@ -52,11 +56,11 @@ public class ChainSaw_Move : MonoBehaviour
 
         damage += gameManager.damageBonus;
         attackspeed -= gameManager.attackSpeedBonus;
-        overhit += gameManager.overhitBonus;
+        maxOverhit += gameManager.overhitBonus;
         kickback -= gameManager.kickbackBonus;
 
         attackspeed = Mathf.Max(0.01f, attackspeed);
-        overhit = Mathf.Clamp(overhit, 0f, maxOverhit);
+        maxOverhit = Mathf.Max(0f, maxOverhit);
         kickback = Mathf.Clamp(kickback, 0f, 100f);
     }
 
@@ -64,6 +68,10 @@ public class ChainSaw_Move : MonoBehaviour
     {
         if (isGameOver) return;
 
+        float overheatRatio = maxOverhit <= 0f ? 0f : Mathf.Clamp01(overhit / maxOverhit);
+        float heatBlend = Mathf.Clamp01((overheatRatio - 0.5f) / 0.5f);
+        Color color = Color.Lerp(Color.white, Color.red, heatBlend);
+        spriteRenderer.color = color;
         if (isOverhited)
         {
             transform.position = Vector3.MoveTowards(transform.position, originPos, moveSpeed * Time.deltaTime);
@@ -101,7 +109,7 @@ public class ChainSaw_Move : MonoBehaviour
         {
             overhit += overhitRate * Time.deltaTime * 2f;
             overhit = Mathf.Min(overhit, maxOverhit);
-
+            bgAnimator.SetBool("clicked", true);
             if (overhit >= maxOverhit)
             {
                 isOverhited = true;
@@ -111,6 +119,7 @@ public class ChainSaw_Move : MonoBehaviour
         }
         else
         {
+            bgAnimator.SetBool("clicked", false);
             overhit -= overhitRate * Time.deltaTime * 1.5f;
             overhit = Mathf.Max(overhit, 0f);
         }

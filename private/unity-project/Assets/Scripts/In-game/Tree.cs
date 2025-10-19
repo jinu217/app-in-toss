@@ -149,7 +149,7 @@ public class Tree_ : InteractableObject
                      .SetLink(healthBar.gameObject);
         }
 
-        releaseDelay = Mathf.Max(releaseDelay, duration);
+        releaseDelay = Mathf.Max(releaseDelay, launchDuration);
         GameManager.Instance.AddScore(1);
         GameManager.Instance.AddCoin(gold);
         base.OnFelled();

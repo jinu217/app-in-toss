@@ -3,8 +3,8 @@ guid: 4939afc41c011433d92f18afade72d9c
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -6170301780317497036
-    second: tree_2_0
+      213: 584381794286567304
+    second: Tree_2_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,7 +113,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: tree_2_0
+      name: Tree_2_0
       rect:
         serializedVersion: 2
         x: 391
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 4391733f83fae5aa0800000000000000
-      internalID: -6170301780317497036
+      spriteID: 88ff7ad45242c1800800000000000000
+      internalID: 584381794286567304
       vertices: []
       indices: 
       edges: []
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      tree_2_0: -6170301780317497036
+      Tree_2_0: 584381794286567304
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
