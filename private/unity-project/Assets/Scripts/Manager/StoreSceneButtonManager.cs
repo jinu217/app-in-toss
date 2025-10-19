@@ -11,6 +11,11 @@ public class StoreSceneButtonManager : MonoBehaviour
     public Button Power;
     public Button AttackSpeed;
 
+    public TextMeshProUGUI OverHeatLevelText;
+    public TextMeshProUGUI PowerLevelText;
+    public TextMeshProUGUI KickBackLevelText;
+    public TextMeshProUGUI AttackSpeedLevelText;
+
     public TextMeshProUGUI CoinText;
 
     void Awake()
@@ -20,23 +25,30 @@ public class StoreSceneButtonManager : MonoBehaviour
         KickBack.onClick.AddListener(KickBackUp);
         Power.onClick.AddListener(PowerUp);
         AttackSpeed.onClick.AddListener(SpeedUp);
+        
+
+    }
+
+    void Start()
+    {
         CoinUpdate();
         UpdateUpgradeButtonText(OverHeatingUpgrade, overheatUpgradeCostTable, GameManager.Instance.overHeatLevel);
         UpdateUpgradeButtonText(KickBack, kickbackUpgradeCostTable, GameManager.Instance.kickbackLevel);
         UpdateUpgradeButtonText(Power, powerUpgradeCostTable, GameManager.Instance.damageLevel);
         UpdateUpgradeButtonText(AttackSpeed, speedUpgradeCostTable, GameManager.Instance.attackSpeedLevel);
-
-
+        ReloadTexts();
     }
     
     void CoinUpdate()
     {
-        CoinText.text = "Gold: " + GameManager.Instance.coin.ToString();
+        CoinText.text = GameManager.Instance.coin.ToString();
     }
 
     void GoToHome()
     {
-        SceneManager.LoadScene("StartingScene");
+        //SceneManager.LoadScene("StartingScene");
+        GameManager.Instance.LoadSceneAsyncWithDelay("StartingScene");
+        Debug.Log("Loading StartingScene...");
     }
 
         // OverHeat 강화 비용 매핑 배열
@@ -132,10 +144,47 @@ public class StoreSceneButtonManager : MonoBehaviour
     void UpdateUpgradeButtonText(Button button, int[] costTable, int level)
     {
         if (button == null || costTable == null) return;
+        if(level >= costTable.Length)
+        {
+            button.transform.GetChild(0).GetComponent<TMPro.TextMeshProUGUI>().text = "MAX";
+            button.interactable = false;
+            ReloadTexts();
+            return;
+        }
         int idx = Mathf.Clamp(level, 0, costTable.Length - 1);
         var textComp = button.transform.GetChild(0).GetComponent<TMPro.TextMeshProUGUI>();
         if (textComp != null)
             textComp.text = costTable[idx].ToString() + "G";
+
+        ReloadTexts();
+    }
+
+    void ReloadTexts()
+    {
+        if (OverHeatLevelText != null)
+        {
+            OverHeatLevelText.text = "과열 방지";
+            OverHeatLevelText.gameObject.transform.GetChild(0).GetComponent<TextMeshProUGUI>().text
+             = GameManager.Instance.overHeatLevel + "강 " + (GameManager.Instance.overhitBonus + 100) + "%";
+        }
+        if (KickBackLevelText != null)
+        {
+            KickBackLevelText.text = "킥백 방지";
+            KickBackLevelText.gameObject.transform.GetChild(0).GetComponent<TextMeshProUGUI>().text
+             = GameManager.Instance.kickbackLevel + "강 " + (GameManager.Instance.kickbackBonus + 100) + "%";
+        }
+        if (PowerLevelText != null)
+        {
+            PowerLevelText.text = "전기톱 위력강화";
+            PowerLevelText.gameObject.transform.GetChild(0).GetComponent<TextMeshProUGUI>().text
+             = GameManager.Instance.damageLevel + "강 " + (GameManager.Instance.damageBonus + 100) + "%";
+        }
+        if (AttackSpeedLevelText != null)
+        {
+            AttackSpeedLevelText.text = "공속 증가";
+            AttackSpeedLevelText.gameObject.transform.GetChild(0).GetComponent<TextMeshProUGUI>().text
+             = GameManager.Instance.attackSpeedLevel + "강 " + (GameManager.Instance.attackSpeedBonus + 100) + "%";
+        }
     }
 
 }

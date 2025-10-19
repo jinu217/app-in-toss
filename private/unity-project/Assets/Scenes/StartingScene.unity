@@ -664,7 +664,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 0
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1299,10 +1299,12 @@ MonoBehaviour:
   soundButton: {fileID: 399976423}
   soundIcon: {fileID: 550319945}
   coinText: {fileID: 1579972195}
+  maxScoreText: {fileID: 577065865}
   soundText: {fileID: 0}
   soundOnSprite: {fileID: 21300000, guid: e5eac5d1f388b7f448f176c7fe1855a4, type: 3}
   soundOffSprite: {fileID: -8792101878243102117, guid: 07de9aba8ebda9d40862896c2813f7c6, type: 3}
   coinAmount: 0
+  highScore: 0
 --- !u!1 &1644000234
 GameObject:
   m_ObjectHideFlags: 0
