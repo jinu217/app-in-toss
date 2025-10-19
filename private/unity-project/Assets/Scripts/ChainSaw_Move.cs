@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Text.RegularExpressions;
 using UnityEngine;
 
 public class ChainSaw_Move : MonoBehaviour
@@ -37,7 +38,21 @@ public class ChainSaw_Move : MonoBehaviour
     public GameManager gameManager;
 
     private SpriteRenderer spriteRenderer;
-    [SerializeField] private Animator bgAnimator;
+
+    [Header("애니메이터")] 
+    [SerializeField] private Animator bgAnimator;         
+    [SerializeField] private Animator chainsawAnimator;   
+
+    [Header("애니메이션 교체(grade 0~7)")]
+    [SerializeField] private AnimationClip idleBase;      
+    [SerializeField] private AnimationClip runBase;       
+    [SerializeField] private AnimationClip[] idleByGrade = new AnimationClip[8];
+    [SerializeField] private AnimationClip[] runByGrade  = new AnimationClip[8];
+
+    private AnimatorOverrideController aoc;
+    private int appliedGrade = -1;
+
+    private static readonly int ClickedHash = Animator.StringToHash("clicked");
 
     void Start()
     {
@@ -45,14 +60,22 @@ public class ChainSaw_Move : MonoBehaviour
         gameManager = GameManager.Instance;
         spriteRenderer = GetComponent<SpriteRenderer>();
         ApplyBonusesFromGameManager();
+
+        if (chainsawAnimator == null) chainsawAnimator = GetComponent<Animator>();
+
+        int g = 0;
+        if (gameManager && gameManager.currentSkin)
+        {
+            if (spriteRenderer) spriteRenderer.sprite = gameManager.currentSkin;
+            g = ParseGradeFromName(gameManager.currentSkin.name);
+        }
+
+        ApplyGrade(g);
     }
 
     void ApplyBonusesFromGameManager()
     {
-        if (gameManager == null)
-        {
-            return;
-        }
+        if (gameManager == null) return;
 
         damage += gameManager.damageBonus;
         attackspeed -= gameManager.attackSpeedBonus;
@@ -70,19 +93,18 @@ public class ChainSaw_Move : MonoBehaviour
 
         float overheatRatio = maxOverhit <= 0f ? 0f : Mathf.Clamp01(overhit / maxOverhit);
         float heatBlend = Mathf.Clamp01((overheatRatio - 0.5f) / 0.5f);
-        Color color = Color.Lerp(Color.white, Color.red, heatBlend);
-        spriteRenderer.color = color;
+        spriteRenderer.color = Color.Lerp(Color.white, Color.red, heatBlend);
+
         if (isOverhited)
         {
             transform.position = Vector3.MoveTowards(transform.position, originPos, moveSpeed * Time.deltaTime);
-
+            SetClicked(false);
             coolTimer += Time.deltaTime;
             if (coolTimer >= coolTime)
             {
                 isOverhited = false;
                 coolTimer = 0f;
                 overhit = 0f;
-                Debug.Log("다시 작동 시작");
             }
             return;
         }
@@ -105,21 +127,22 @@ public class ChainSaw_Move : MonoBehaviour
             goRight = Input.mousePosition.x >= Screen.width * 0.5f;
         }
 
+        SetClicked(holding);
+
         if (holding)
         {
             overhit += overhitRate * Time.deltaTime * 2f;
             overhit = Mathf.Min(overhit, maxOverhit);
-            bgAnimator.SetBool("clicked", true);
+
             if (overhit >= maxOverhit)
             {
                 isOverhited = true;
-                Debug.Log("오버히트로 3초간 정지!");
+                SetClicked(false);
                 return;
             }
         }
         else
         {
-            bgAnimator.SetBool("clicked", false);
             overhit -= overhitRate * Time.deltaTime * 1.5f;
             overhit = Mathf.Max(overhit, 0f);
         }
@@ -146,10 +169,45 @@ public class ChainSaw_Move : MonoBehaviour
         }
     }
 
+    private static int ParseGradeFromName(string n)
+    {
+        if (string.IsNullOrEmpty(n)) return 0;
+        var m = Regex.Match(n, @"G(\d)");
+        if (m.Success && int.TryParse(m.Groups[1].Value, out int g))
+            return Mathf.Clamp(g, 0, 7);
+        return 0;
+    }
+
+    public void ApplyGrade(int grade)
+    {
+        if (!chainsawAnimator || !idleBase || !runBase) return;
+
+        grade = Mathf.Clamp(grade, 0, 7);
+        if (grade == appliedGrade) return;
+
+        if (aoc == null || chainsawAnimator.runtimeAnimatorController != aoc)
+            aoc = new AnimatorOverrideController(chainsawAnimator.runtimeAnimatorController);
+
+        var idleClip = (idleByGrade.Length > grade && idleByGrade[grade] != null) ? idleByGrade[grade] : idleBase;
+        var runClip = (runByGrade.Length > grade && runByGrade[grade] != null) ? runByGrade[grade] : runBase;
+
+        aoc[idleBase] = idleClip;
+        aoc[runBase] = runClip;
+
+        chainsawAnimator.runtimeAnimatorController = aoc;
+        appliedGrade = grade;
+    }
+
+    private void SetClicked(bool v)
+    {
+        if (bgAnimator) bgAnimator.SetBool(ClickedHash, v);
+        if (chainsawAnimator) chainsawAnimator.SetBool(ClickedHash, v);
+    }
+
     private System.Collections.IEnumerator DoKickbackAndGameOver(Vector3 direction)
     {
         isGameOver = true;
-
+        SetClicked(false);
         float timer = 0f;
         Vector3 startPos = transform.position;
         Vector3 targetPos = startPos + direction * kickbackForce;
@@ -161,7 +219,6 @@ public class ChainSaw_Move : MonoBehaviour
             yield return null;
         }
 
-        Debug.Log("GAME OVER");
         yield return new WaitForSeconds(gameOverDelay);
     }
 
@@ -173,7 +230,7 @@ public class ChainSaw_Move : MonoBehaviour
 
         if (other.CompareTag("Rock") && !isGameOver)
         {
-            float finalKickbackChance = Mathf.Clamp(kickback, 0f, 100f); // GameManager에서 이미 가공했다고 가정
+            float finalKickbackChance = Mathf.Clamp(kickback, 0f, 100f);
             if (finalKickbackChance <= 0f)
             {
                 TriggerOverhit();
@@ -198,7 +255,7 @@ public class ChainSaw_Move : MonoBehaviour
         overhit = maxOverhit;
         isOverhited = true;
         coolTimer = 0f;
-        Debug.Log("킥백 회피, overhit");
+        SetClicked(false);
     }
 
     void OnTriggerExit2D(Collider2D other)
@@ -241,5 +298,10 @@ public class ChainSaw_Move : MonoBehaviour
             }
         }
         return best;
+    }
+
+    private void OnDisable()
+    {
+        SetClicked(false);
     }
 }
