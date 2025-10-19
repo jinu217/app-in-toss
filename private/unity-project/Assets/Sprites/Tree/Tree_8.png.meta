@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: fba2d40c4b2954c1b96821f0b570a0d8
+guid: ce4b8369042574e1f86e6ea9881f5ffc
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -51,7 +51,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 500
+  spritePixelsToUnits: 300
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -116,10 +116,10 @@ TextureImporter:
       name: Tree_8_0
       rect:
         serializedVersion: 2
-        x: 103
-        y: 252
-        width: 2491
-        height: 3257
+        x: 124
+        y: 272
+        width: 2656
+        height: 3291
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
