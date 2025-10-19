@@ -11,12 +11,6 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/TestingScenes/SingletonTest.unity
     guid: d8966d8fbefd2ea45a1256ae48188226
-  - enabled: 1
-    path: Assets/Scenes/StartingScene.unity
-    guid: ff22bcf2c8633bd469dbacc51f7c4a57
-  - enabled: 1
-    path: Assets/Scenes/StoreScene.unity
-    guid: c115b5e4a65563d449c9c1f319e25e65
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

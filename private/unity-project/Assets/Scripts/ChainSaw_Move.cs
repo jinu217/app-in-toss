@@ -13,7 +13,7 @@ public class ChainSaw_Move : MonoBehaviour
 
     [Header("공격 설정")]
     public float damage = 25f;
-    public float damageInterval = 0.5f;
+    public float attackspeed = 0.5f;
     private float damageTimer = 0f;
 
     private Vector3 originPos;
@@ -29,21 +29,40 @@ public class ChainSaw_Move : MonoBehaviour
     private bool isOverhited = false;
 
     [Header("킥백 설정")]
-    [Range(0f, 100f)]
-    public float kickback = 100f;         // 💥 게임오버 발생 확률 (기본 100%)
-    public float kickbackForce = 3f;      // 밀려나는 거리
-    public float gameOverDelay = 1.5f;    // 게임오버까지 딜레이
+    public float kickback = 100f;
+    public float kickbackForce = 3f;
+    public float gameOverDelay = 1.5f;
     private bool isGameOver = false;
+
+    [Header("게임 매니저")]
+    public GameManager gameManager;
 
     void Start()
     {
         originPos = transform.position;
+        ApplyBonusesFromGameManager();
+    }
+
+    void ApplyBonusesFromGameManager()
+    {
+        if (gameManager == null)
+        {
+            return;
+        }
+
+        damage += gameManager.damageBonus;
+        attackspeed -= gameManager.attackSpeedBonus;
+        overhit += gameManager.overhitBonus;
+        kickback -= gameManager.kickbackBonus;
+
+        attackspeed = Mathf.Max(0.01f, attackspeed);
+        overhit = Mathf.Clamp(overhit, 0f, maxOverhit);
+        kickback = Mathf.Clamp(kickback, 0f, 100f);
     }
 
     void Update()
     {
-        if (isGameOver)
-            return;
+        if (isGameOver) return;
 
         if (isOverhited)
         {
@@ -109,19 +128,11 @@ public class ChainSaw_Move : MonoBehaviour
 
         if (currentTarget != null)
         {
-            bool pulling = TreeGenerator.Instance != null && TreeGenerator.Instance.IsPulling;
-            if (pulling)
+            damageTimer += Time.deltaTime;
+            if (damageTimer >= attackspeed)
             {
+                currentTarget.ApplyChainsawDamage(damage);
                 damageTimer = 0f;
-            }
-            else
-            {
-                damageTimer += Time.deltaTime;
-                if (damageTimer >= damageInterval)
-                {
-                    currentTarget.ApplyChainsawDamage(damage);
-                    damageTimer = 0f;
-                }
             }
         }
     }
@@ -153,21 +164,32 @@ public class ChainSaw_Move : MonoBehaviour
 
         if (other.CompareTag("Rock") && !isGameOver)
         {
-            Debug.Log("Rock과 충돌");
+            float finalKickbackChance = Mathf.Clamp(kickback, 0f, 100f); // GameManager에서 이미 가공했다고 가정
+            if (finalKickbackChance <= 0f)
+            {
+                TriggerOverhit();
+                return;
+            }
 
             float roll = Random.Range(0f, 100f);
-
-            if (roll <= kickback)
+            if (roll < finalKickbackChance)
             {
-                Debug.Log("킥백 발동");
-                Vector3 kickDir = (transform.position - other.transform.position).normalized;
-                StartCoroutine(DoKickbackAndGameOver(kickDir));
+                Vector3 dir = (transform.position - other.transform.position).normalized;
+                StartCoroutine(DoKickbackAndGameOver(dir));
             }
             else
             {
-                Debug.Log("킥백 회피 성공");
+                TriggerOverhit();
             }
         }
+    }
+
+    void TriggerOverhit()
+    {
+        overhit = maxOverhit;
+        isOverhited = true;
+        coolTimer = 0f;
+        Debug.Log("킥백 회피, overhit");
     }
 
     void OnTriggerExit2D(Collider2D other)
