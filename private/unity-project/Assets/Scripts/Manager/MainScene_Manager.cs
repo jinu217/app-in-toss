@@ -11,6 +11,7 @@ public class MainScene_Manager : MonoBehaviour
     public Button soundButton;
     public Image soundIcon;
     public TextMeshProUGUI coinText;
+    public TextMeshProUGUI maxScoreText;
     public TextMeshProUGUI soundText;
 
     [Header("Sprites")]
@@ -19,11 +20,13 @@ public class MainScene_Manager : MonoBehaviour
 
     [Header("Player Data")]
     public int coinAmount = 0;
+    public int highScore = 0;
     private bool isSoundOn = true;
 
     void Start()
     {
-        coinAmount = PlayerPrefs.GetInt("Coin",0);
+        coinAmount = GameManager.Instance.coin;
+        highScore = GameManager.Instance.maxScore;
         isSoundOn = PlayerPrefs.GetInt("SoundOn", 1) == 1;
 
         startButton.onClick.AddListener(GoToStartScene);
@@ -32,6 +35,7 @@ public class MainScene_Manager : MonoBehaviour
 
         UpdateCoinUI();
         UpdateSoundUI();
+        maxScoreText.text = "Best: " + highScore.ToString();
     }
 
     void GoToStartScene()

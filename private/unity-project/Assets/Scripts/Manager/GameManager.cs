@@ -6,6 +6,7 @@ using UnityEngine.SocialPlatforms;
 
 public class GameManager : Singleton<GameManager>
 {
+    public GameObject LoadingScreen;
     public enum GameState
     {
         MainMenu,
@@ -207,15 +208,16 @@ public class GameManager : Singleton<GameManager>
         var asyncOp = UnityEngine.SceneManagement.SceneManager.LoadSceneAsync(sceneName);
         asyncOp.allowSceneActivation = false;
         // 로딩중 텍스트 표시 (예시: UIManager가 있다고 가정)
-        //UIManager.Instance.ShowLoadingText("Loading...");
+        //UIManager.Instance.ShowLoadingText("Loading...")
+        Instantiate(LoadingScreen, Vector3.zero, Quaternion.identity);
         float timer = 0f;
-        while (timer < 2f)
+        while (timer < 1f)
         {
             timer += Time.deltaTime;
             Debug.Log("Loading... " + timer);
+            
             yield return null;
         }
-        // 2초 후 바로 씬 이동
         asyncOp.allowSceneActivation = true;
         // 로딩 텍스트 숨기기
         //UIManager.Instance.HideLoadingText();

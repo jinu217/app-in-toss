@@ -20,23 +20,30 @@ public class StoreSceneButtonManager : MonoBehaviour
         KickBack.onClick.AddListener(KickBackUp);
         Power.onClick.AddListener(PowerUp);
         AttackSpeed.onClick.AddListener(SpeedUp);
+        
+
+    }
+
+    void Start()
+    {
         CoinUpdate();
         UpdateUpgradeButtonText(OverHeatingUpgrade, overheatUpgradeCostTable, GameManager.Instance.overHeatLevel);
         UpdateUpgradeButtonText(KickBack, kickbackUpgradeCostTable, GameManager.Instance.kickbackLevel);
         UpdateUpgradeButtonText(Power, powerUpgradeCostTable, GameManager.Instance.damageLevel);
         UpdateUpgradeButtonText(AttackSpeed, speedUpgradeCostTable, GameManager.Instance.attackSpeedLevel);
 
-
     }
     
     void CoinUpdate()
     {
-        CoinText.text = "Gold: " + GameManager.Instance.coin.ToString();
+        CoinText.text = GameManager.Instance.coin.ToString();
     }
 
     void GoToHome()
     {
-        SceneManager.LoadScene("StartingScene");
+        //SceneManager.LoadScene("StartingScene");
+        GameManager.Instance.LoadSceneAsyncWithDelay("StartingScene");
+        Debug.Log("Loading StartingScene...");
     }
 
         // OverHeat 강화 비용 매핑 배열
