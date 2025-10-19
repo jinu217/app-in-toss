@@ -206,7 +206,7 @@ public class GameManager : Singleton<GameManager>
         asyncOp.allowSceneActivation = false;
         // 로딩중 텍스트 표시 (예시: UIManager가 있다고 가정)
         //UIManager.Instance.ShowLoadingText("Loading...")
-        Instantiate(LoadingScreen, Vector3.zero, Quaternion.identity);
+        //Instantiate(LoadingScreen, Vector3.zero, Quaternion.identity);
         float timer = 0f;
         while (timer < 1f)
         {
