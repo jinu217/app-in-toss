@@ -1,5 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
+using UnityEngine.SceneManagement;
+using System.Collections;
 
 public class ChainSaw_Move : MonoBehaviour
 {
@@ -38,6 +41,14 @@ public class ChainSaw_Move : MonoBehaviour
 
     private SpriteRenderer spriteRenderer;
     [SerializeField] private Animator bgAnimator;
+
+    [Header("사운드 설정")]
+    public AudioSource audioSource;              
+    public AudioClip ChainsawLoadingSound;      
+    public AudioClip ChainsawButtonUpSound;       
+    public AudioClip KickBackSound;             
+    public AudioClip GameOverSound;               
+    private bool isPlayingChainsawSound = false;
 
     void Start()
     {
@@ -105,6 +116,29 @@ public class ChainSaw_Move : MonoBehaviour
             goRight = Input.mousePosition.x >= Screen.width * 0.5f;
         }
 
+         if (holding)
+        {
+            // 전기톱 작동음이 재생 중이 아니라면 실행
+            if (!isPlayingChainsawSound && ChainsawLoadingSound != null && audioSource != null)
+            {
+                audioSource.clip = ChainsawLoadingSound;
+                audioSource.loop = true;
+                audioSource.Play();
+                isPlayingChainsawSound = true;
+            }
+        }
+        else
+        {
+            // 클릭이 해제되면 전기톱 작동음을 멈추고 버튼 업 사운드 재생
+            if (isPlayingChainsawSound && audioSource != null)
+            {
+                audioSource.Stop();
+                isPlayingChainsawSound = false;
+                if (ChainsawButtonUpSound != null)
+                    audioSource.PlayOneShot(ChainsawButtonUpSound);
+            }
+        }
+
         if (holding)
         {
             overhit += overhitRate * Time.deltaTime * 2f;
@@ -150,6 +184,14 @@ public class ChainSaw_Move : MonoBehaviour
     {
         isGameOver = true;
 
+        if (isPlayingChainsawSound && audioSource != null)
+        {
+        audioSource.Stop();              // 전기톱 사운드 완전히 중지
+        isPlayingChainsawSound = false;  // 상태 초기화
+        }
+        if (KickBackSound != null && audioSource != null)
+            audioSource.PlayOneShot(KickBackSound);
+        
         float timer = 0f;
         Vector3 startPos = transform.position;
         Vector3 targetPos = startPos + direction * kickbackForce;
@@ -162,6 +204,10 @@ public class ChainSaw_Move : MonoBehaviour
         }
 
         Debug.Log("GAME OVER");
+
+        if (GameOverSound != null && audioSource != null)
+            audioSource.PlayOneShot(GameOverSound);
+
         yield return new WaitForSeconds(gameOverDelay);
     }
 

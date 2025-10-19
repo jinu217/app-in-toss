@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
+using System.Collections;
 using TMPro;
 
 public class StoreSceneButtonManager : MonoBehaviour
@@ -13,13 +14,18 @@ public class StoreSceneButtonManager : MonoBehaviour
 
     public TextMeshProUGUI CoinText;
 
+    public AudioSource audioSource;
+    public AudioClip clickSound;
+
     void Awake()
     {
-        HomeButton.onClick.AddListener(GoToHome);
-        OverHeatingUpgrade.onClick.AddListener(OverHeatingUp);
-        KickBack.onClick.AddListener(KickBackUp);
-        Power.onClick.AddListener(PowerUp);
-        AttackSpeed.onClick.AddListener(SpeedUp);
+        HomeButton.onClick.AddListener(() => StartCoroutine(GoToHomeWithSound()));
+        //HomeButton.onClick.AddListener(() => {PlayClickSound();GoToHome();});
+        //HomeButton.onClick.AddListener(GoToHome);
+        OverHeatingUpgrade.onClick.AddListener(() => {PlayClickSound();OverHeatingUp();});
+        KickBack.onClick.AddListener(() => {PlayClickSound();KickBackUp();});
+        Power.onClick.AddListener(() => {PlayClickSound();PowerUp();});
+        AttackSpeed.onClick.AddListener(() => {PlayClickSound();SpeedUp();});
         CoinUpdate();
         UpdateUpgradeButtonText(OverHeatingUpgrade, overheatUpgradeCostTable, GameManager.Instance.overHeatLevel);
         UpdateUpgradeButtonText(KickBack, kickbackUpgradeCostTable, GameManager.Instance.kickbackLevel);
@@ -29,15 +35,32 @@ public class StoreSceneButtonManager : MonoBehaviour
 
     }
     
+    void PlayClickSound()
+    {
+        if (audioSource != null && clickSound != null)
+            audioSource.PlayOneShot(clickSound);
+    }
+
     void CoinUpdate()
     {
         CoinText.text = "Gold: " + GameManager.Instance.coin.ToString();
     }
 
-    void GoToHome()
+    IEnumerator GoToHomeWithSound()
     {
+        if (audioSource != null && clickSound != null)
+        {
+            audioSource.PlayOneShot(clickSound);
+            yield return new WaitForSeconds(clickSound.length-0.05f);
+        }
+
         SceneManager.LoadScene("StartingScene");
-    }
+    }   
+
+    // void GoToHome()
+    // {
+    //     SceneManager.LoadScene("StartingScene");
+    // }
 
         // OverHeat 강화 비용 매핑 배열
     private static readonly int[] overheatUpgradeCostTable = new int[]
