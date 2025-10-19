@@ -109,7 +109,6 @@ public class Tree_ : InteractableObject
         }
 
         ApplyDamage(amount);
-        Debug.Log($"Tree HP: {currentHealth}/{maxHealth}");
     }
 
     protected override void OnFelled()

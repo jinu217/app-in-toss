@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
 using UnityEngine;
@@ -39,52 +40,53 @@ public class ChainSaw_Move : MonoBehaviour
 
     private SpriteRenderer spriteRenderer;
 
-    [Header("애니메이터")] 
-    [SerializeField] private Animator bgAnimator;         
-    [SerializeField] private Animator chainsawAnimator;   
+    [Header("애니메이터")]
+    [SerializeField] private Animator bgAnimator;
+    [SerializeField] private Animator chainsawAnimator;
 
-    [Header("애니메이션 교체(grade 0~7)")]
-    [SerializeField] private AnimationClip idleBase;      
-    [SerializeField] private AnimationClip runBase;       
+    [Header("등급별 애니메이션 (0~7)")]
     [SerializeField] private AnimationClip[] idleByGrade = new AnimationClip[8];
     [SerializeField] private AnimationClip[] runByGrade  = new AnimationClip[8];
 
     private AnimatorOverrideController aoc;
     private int appliedGrade = -1;
-
+    private AnimationClip idleKey;
+    private AnimationClip runKey;
     private static readonly int ClickedHash = Animator.StringToHash("clicked");
+    private bool grantFirstHitNextTree = false;
+    private Coroutine firstHitCo;
 
     void Start()
     {
         originPos = transform.position;
         gameManager = GameManager.Instance;
         spriteRenderer = GetComponent<SpriteRenderer>();
+        if (chainsawAnimator == null) chainsawAnimator = GetComponent<Animator>();
         ApplyBonusesFromGameManager();
 
-        if (chainsawAnimator == null) chainsawAnimator = GetComponent<Animator>();
+        if (gameManager && gameManager.currentSkin && spriteRenderer)
+            spriteRenderer.sprite = gameManager.currentSkin;
+
+        InitOverrideKeys();
 
         int g = 0;
         if (gameManager && gameManager.currentSkin)
-        {
-            if (spriteRenderer) spriteRenderer.sprite = gameManager.currentSkin;
             g = ParseGradeFromName(gameManager.currentSkin.name);
-        }
 
         ApplyGrade(g);
     }
 
     void ApplyBonusesFromGameManager()
     {
-        if (gameManager == null) return;
-
-        damage += gameManager.damageBonus;
+        if (!gameManager) return;
+        damage      += gameManager.damageBonus;
         attackspeed -= gameManager.attackSpeedBonus;
-        maxOverhit += gameManager.overhitBonus;
-        kickback -= gameManager.kickbackBonus;
+        maxOverhit  += gameManager.overhitBonus;
+        kickback    -= gameManager.kickbackBonus;
 
         attackspeed = Mathf.Max(0.01f, attackspeed);
-        maxOverhit = Mathf.Max(0f, maxOverhit);
-        kickback = Mathf.Clamp(kickback, 0f, 100f);
+        maxOverhit  = Mathf.Max(0f, maxOverhit);
+        kickback    = Mathf.Clamp(kickback, 0f, 100f);
     }
 
     void Update()
@@ -93,7 +95,7 @@ public class ChainSaw_Move : MonoBehaviour
 
         float overheatRatio = maxOverhit <= 0f ? 0f : Mathf.Clamp01(overhit / maxOverhit);
         float heatBlend = Mathf.Clamp01((overheatRatio - 0.5f) / 0.5f);
-        spriteRenderer.color = Color.Lerp(Color.white, Color.red, heatBlend);
+        if (spriteRenderer) spriteRenderer.color = Color.Lerp(Color.white, Color.red, heatBlend);
 
         if (isOverhited)
         {
@@ -133,7 +135,6 @@ public class ChainSaw_Move : MonoBehaviour
         {
             overhit += overhitRate * Time.deltaTime * 2f;
             overhit = Mathf.Min(overhit, maxOverhit);
-
             if (overhit >= maxOverhit)
             {
                 isOverhited = true;
@@ -152,10 +153,25 @@ public class ChainSaw_Move : MonoBehaviour
 
         CleanContacts();
         Tree_ nearest = GetNearestTree();
+
         if (nearest != currentTarget)
         {
             currentTarget = nearest;
-            damageTimer = 0f;
+
+            if (firstHitCo != null) { StopCoroutine(firstHitCo); firstHitCo = null; }
+
+            if (currentTarget != null)
+            {
+                if (grantFirstHitNextTree)
+                {
+                    firstHitCo = StartCoroutine(FirstHitWhenReady(currentTarget));
+                    grantFirstHitNextTree = false;
+                }
+                else
+                {
+                    damageTimer = 0f;
+                }
+            }
         }
 
         if (currentTarget != null)
@@ -164,35 +180,96 @@ public class ChainSaw_Move : MonoBehaviour
             if (damageTimer >= attackspeed)
             {
                 currentTarget.ApplyChainsawDamage(damage);
+                if (currentTarget != null && !currentTarget.IsAlive)
+                    grantFirstHitNextTree = true;
+
                 damageTimer = 0f;
             }
+        }
+    }
+
+    private IEnumerator FirstHitWhenReady(Tree_ t)
+    {
+        while (t != null
+               && t.IsAlive
+               && currentTarget == t
+               && TreeGenerator.Instance != null
+               && TreeGenerator.Instance.IsPulling)
+        {
+            yield return null;
+        }
+
+        if (t != null && t.IsAlive && currentTarget == t)
+        {
+            t.ApplyChainsawDamage(damage);
+
+            if (!t.IsAlive)
+                grantFirstHitNextTree = true;
+
+            damageTimer = 0f;
+        }
+
+        firstHitCo = null;
+    }
+
+    private void InitOverrideKeys()
+    {
+        idleKey = null;
+        runKey = null;
+
+        var ctrl = chainsawAnimator ? chainsawAnimator.runtimeAnimatorController : null;
+        if (ctrl == null) return;
+
+        var clips = ctrl.animationClips;
+        for (int i = 0; i < clips.Length; i++)
+        {
+            var name = clips[i].name.ToLowerInvariant();
+            if (idleKey == null && (name.Contains("idle") || name.Contains("idel")))
+                idleKey = clips[i];
+            else if (runKey == null && (name.Contains("run") || name.Contains("running")))
+                runKey = clips[i];
+        }
+
+        if ((idleKey == null || runKey == null) && clips.Length == 2)
+        {
+            if (clips[0].length <= clips[1].length) { idleKey = clips[0]; runKey = clips[1]; }
+            else { idleKey = clips[1]; runKey = clips[0]; }
         }
     }
 
     private static int ParseGradeFromName(string n)
     {
         if (string.IsNullOrEmpty(n)) return 0;
+
         var m = Regex.Match(n, @"G(\d)");
-        if (m.Success && int.TryParse(m.Groups[1].Value, out int g))
-            return Mathf.Clamp(g, 0, 7);
+        if (m.Success && int.TryParse(m.Groups[1].Value, out int g1))
+            return Mathf.Clamp(g1, 0, 7);
+
+        m = Regex.Match(n, @"_(\d{1,2})(?:\D|$)");
+        if (m.Success && int.TryParse(m.Groups[1].Value, out int g2))
+            return Mathf.Clamp(g2, 0, 7);
+
         return 0;
     }
 
     public void ApplyGrade(int grade)
     {
-        if (!chainsawAnimator || !idleBase || !runBase) return;
+        if (!chainsawAnimator) return;
 
         grade = Mathf.Clamp(grade, 0, 7);
         if (grade == appliedGrade) return;
 
+        if (idleKey == null || runKey == null) InitOverrideKeys();
+        if (idleKey == null || runKey == null) return;
+
         if (aoc == null || chainsawAnimator.runtimeAnimatorController != aoc)
             aoc = new AnimatorOverrideController(chainsawAnimator.runtimeAnimatorController);
 
-        var idleClip = (idleByGrade.Length > grade && idleByGrade[grade] != null) ? idleByGrade[grade] : idleBase;
-        var runClip = (runByGrade.Length > grade && runByGrade[grade] != null) ? runByGrade[grade] : runBase;
+        var idleClip = (idleByGrade.Length > grade) ? idleByGrade[grade] : null;
+        var runClip  = (runByGrade.Length  > grade) ? runByGrade[grade]  : null;
 
-        aoc[idleBase] = idleClip;
-        aoc[runBase] = runClip;
+        if (idleClip != null) aoc[idleKey] = idleClip;
+        if (runClip  != null) aoc[runKey]  = runClip;
 
         chainsawAnimator.runtimeAnimatorController = aoc;
         appliedGrade = grade;
@@ -204,10 +281,32 @@ public class ChainSaw_Move : MonoBehaviour
         if (chainsawAnimator) chainsawAnimator.SetBool(ClickedHash, v);
     }
 
-    private System.Collections.IEnumerator DoKickbackAndGameOver(Vector3 direction)
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        var tree = other.GetComponent<Tree_>();
+        if (tree != null && !contacts.Contains(tree))
+            contacts.Add(tree);
+
+        if (other.CompareTag("Rock") && !isGameOver)
+        {
+            float roll = Random.Range(0f, 100f);
+            if (roll < Mathf.Clamp(kickback, 0f, 100f))
+            {
+                Vector3 dir = (transform.position - other.transform.position).normalized;
+                StartCoroutine(DoKickbackAndGameOver(dir));
+            }
+            else
+            {
+                TriggerOverhit();
+            }
+        }
+    }
+
+    private IEnumerator DoKickbackAndGameOver(Vector3 direction)
     {
         isGameOver = true;
         SetClicked(false);
+
         float timer = 0f;
         Vector3 startPos = transform.position;
         Vector3 targetPos = startPos + direction * kickbackForce;
@@ -219,35 +318,8 @@ public class ChainSaw_Move : MonoBehaviour
             yield return null;
         }
 
+        Debug.Log("GAME OVER");
         yield return new WaitForSeconds(gameOverDelay);
-    }
-
-    void OnTriggerEnter2D(Collider2D other)
-    {
-        var tree = other.GetComponent<Tree_>();
-        if (tree != null && !contacts.Contains(tree))
-            contacts.Add(tree);
-
-        if (other.CompareTag("Rock") && !isGameOver)
-        {
-            float finalKickbackChance = Mathf.Clamp(kickback, 0f, 100f);
-            if (finalKickbackChance <= 0f)
-            {
-                TriggerOverhit();
-                return;
-            }
-
-            float roll = Random.Range(0f, 100f);
-            if (roll < finalKickbackChance)
-            {
-                Vector3 dir = (transform.position - other.transform.position).normalized;
-                StartCoroutine(DoKickbackAndGameOver(dir));
-            }
-            else
-            {
-                TriggerOverhit();
-            }
-        }
     }
 
     void TriggerOverhit()
@@ -303,5 +375,6 @@ public class ChainSaw_Move : MonoBehaviour
     private void OnDisable()
     {
         SetClicked(false);
+        if (firstHitCo != null) { StopCoroutine(firstHitCo); firstHitCo = null; }
     }
 }

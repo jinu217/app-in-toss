@@ -1344,6 +1344,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: GameManager
       objectReference: {fileID: 0}
+    - target: {fileID: 2009918773957942818, guid: f289f5a0cbb89ff4f8f93c7399660621, type: 3}
+      propertyPath: currentSkin
+      value: 
+      objectReference: {fileID: -3224937683625636299, guid: 3d83d273919034403bb4dab7c617f149, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1552,6 +1556,12 @@ MonoBehaviour:
   horizontalDirection: {x: 1, y: 0, z: 0}
   forwardSpacing: 2
   horizontalOffset: 1
+  horizontalOffsetMultipliers:
+  - 1
+  - 0.68
+  - 0.54
+  - 0.3
+  sortingOrderDepthStep: 5
   repositionSpeed: 6
   rotationLerpSpeed: 10
   spawnEntryOvershoot: 0.75
@@ -1596,40 +1606,6 @@ MonoBehaviour:
       time: 2
       value: 0.7
       inSlope: -0.15
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  frontOvershootDistance: 0.5
-  frontOvershootCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 0.7
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
       outSlope: 0
       tangentMode: 0
       weightedMode: 0
@@ -1962,15 +1938,15 @@ SpriteRenderer:
   m_SortingLayerID: 1100507371
   m_SortingLayer: 2
   m_SortingOrder: 2
-  m_Sprite: {fileID: -118778753522758080, guid: 8494e53b5c6f5485bbbe642301ee085d, type: 3}
+  m_Sprite: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 2.588, y: 3.2083464}
+  m_Size: {x: 4.722, y: 6.4042687}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!4 &2133172747
@@ -2000,10 +1976,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 826773b31037f6346a2b06cef247b0ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChainSaw_Move
-  left: {x: -0.55, y: -2, z: 0}
-  right: {x: 1.35, y: -2, z: 0}
+  left: {x: -0.85, y: -2, z: 0}
+  right: {x: 1.15, y: -2, z: 0}
   moveSpeed: 35
-  damage: 120
+  damage: 50
   attackspeed: 0.5
   overhit: 0
   overhitRate: 5
@@ -2014,7 +1990,25 @@ MonoBehaviour:
   gameOverDelay: 1.5
   gameManager: {fileID: 1423109058}
   bgAnimator: {fileID: 492503511}
-  chainsawAnimator: {fileID: 0}
+  chainsawAnimator: {fileID: 2133172751}
+  idleByGrade:
+  - {fileID: 7400000, guid: e73dc762262335b43a457616d9e07e30, type: 2}
+  - {fileID: 7400000, guid: f15ef782dffcb7241b0b808ca05574b0, type: 2}
+  - {fileID: 7400000, guid: 3f094232350b52741ba02bbd261bec01, type: 2}
+  - {fileID: 7400000, guid: 89de592a43886bf44a6183c1343e7a37, type: 2}
+  - {fileID: 7400000, guid: 50e567753ff695b4a9793ba0f1c9973a, type: 2}
+  - {fileID: 7400000, guid: 808c63803b35b7c40bfd36f71e08de43, type: 2}
+  - {fileID: 7400000, guid: 620a1dac90d0d4645b0c4ca0b26a173a, type: 2}
+  - {fileID: 7400000, guid: 77429a8d85035cf4e87f20999bfd4088, type: 2}
+  runByGrade:
+  - {fileID: 7400000, guid: 4748f7efc46f2d44aa5d4833a80261b5, type: 2}
+  - {fileID: 7400000, guid: 2c5a2d01241da404db914cc1394f085f, type: 2}
+  - {fileID: 7400000, guid: 4ab4036cbe1389c40abdec52a4fb1782, type: 2}
+  - {fileID: 7400000, guid: 51947f3dff0084f4cb5b6a56918e397f, type: 2}
+  - {fileID: 7400000, guid: 8f44f9196bbb00949aa7559f843f3b63, type: 2}
+  - {fileID: 7400000, guid: 86338aaf1690b454aaa0b89548e95ee6, type: 2}
+  - {fileID: 7400000, guid: 6f1d5a92599785846bf9323c66d5d915, type: 2}
+  - {fileID: 7400000, guid: ba134bbdcc9a12c4d8ae4401ffec8e27, type: 2}
 --- !u!50 &2133172749
 Rigidbody2D:
   serializedVersion: 5

@@ -6,7 +6,7 @@ AnimationClip:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Run_G0 5
+  m_Name: Idle_G3
   serializedVersion: 7
   m_Legacy: 0
   m_Compressed: 0
@@ -21,9 +21,7 @@ AnimationClip:
   - serializedVersion: 2
     curve:
     - time: 0
-      value: {fileID: 7316039676077259688, guid: 7449607e8b7a440469cf7efc199a9d28, type: 3}
-    - time: 0.033333335
-      value: {fileID: 211064549299596396, guid: 271232a8c789d264a9c7776c313aa5ee, type: 3}
+      value: {fileID: -5214971993998473890, guid: 4c249c05585ff4351978603915194b43, type: 3}
     attribute: m_Sprite
     path: 
     classID: 212
@@ -46,14 +44,13 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     pptrCurveMapping:
-    - {fileID: 7316039676077259688, guid: 7449607e8b7a440469cf7efc199a9d28, type: 3}
-    - {fileID: 211064549299596396, guid: 271232a8c789d264a9c7776c313aa5ee, type: 3}
+    - {fileID: -5214971993998473890, guid: 4c249c05585ff4351978603915194b43, type: 3}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 0.050000004
+    m_StopTime: 0.016666668
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0

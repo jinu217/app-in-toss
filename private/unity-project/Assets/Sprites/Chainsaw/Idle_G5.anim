@@ -6,7 +6,7 @@ AnimationClip:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Idle_G0 2
+  m_Name: Idle_G5
   serializedVersion: 7
   m_Legacy: 0
   m_Compressed: 0
@@ -21,7 +21,7 @@ AnimationClip:
   - serializedVersion: 2
     curve:
     - time: 0
-      value: {fileID: -5648982692080996912, guid: fcdb1b236748b4c49bd93683faf03072, type: 3}
+      value: {fileID: -3224937683625636299, guid: 3d83d273919034403bb4dab7c617f149, type: 3}
     attribute: m_Sprite
     path: 
     classID: 212
@@ -44,7 +44,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     pptrCurveMapping:
-    - {fileID: -5648982692080996912, guid: fcdb1b236748b4c49bd93683faf03072, type: 3}
+    - {fileID: -3224937683625636299, guid: 3d83d273919034403bb4dab7c617f149, type: 3}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}
