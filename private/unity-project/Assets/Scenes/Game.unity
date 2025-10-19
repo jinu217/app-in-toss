@@ -1370,6 +1370,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1535922282}
   - component: {fileID: 1535922283}
+  - component: {fileID: 1535922284}
   m_Layer: 0
   m_Name: PauseManager
   m_TagString: Untagged
@@ -1409,6 +1410,21 @@ MonoBehaviour:
   continueButton: {fileID: 937433458}
   quitButton: {fileID: 1979655709}
   darkBackground: {fileID: 1389018497}
+--- !u!114 &1535922284
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1535922281}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6eef5242daf8c5e459e80928074ab490, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Timer
+  time: 60
+  timerIsRun: 0
+  timerText: {fileID: 1691085792}
 --- !u!1 &1677797757
 GameObject:
   m_ObjectHideFlags: 0
