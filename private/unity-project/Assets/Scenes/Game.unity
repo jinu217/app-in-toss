@@ -195,12 +195,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BackgroundManager
   backgroundRenderer: {fileID: 492503509}
-  backgroundSprites: []
+  backgroundSprites:
+  - {fileID: 3525453149786773092, guid: 85a6b23bcbde7475f922ebe4b209c36f, type: 3}
+  - {fileID: -181242378278412621, guid: 8735310622d51472b9363573e5fea270, type: 3}
+  - {fileID: 8466156737572026362, guid: 1ad7d38e7581d42adbda3e314ac1e670, type: 3}
+  - {fileID: -4153761269051166831, guid: 59564a959096449aea88ecce48fd26a5, type: 3}
+  - {fileID: 7378170545640496700, guid: 9493889f3e2ed457493525769d607993, type: 3}
+  - {fileID: -2552658769717031822, guid: b5fdb8e658ca74414ab3ab0004dd84a6, type: 3}
   backgroundSwapInterval: 0.5
   backgroundSpriteIndex: 0
   backgroundSwapTimer: 0
-  speedEffectRenderer: {fileID: 0}
-  speedEffectSprites: []
+  speedEffectRenderer: {fileID: 588906383}
+  speedEffectSprites:
+  - {fileID: 21300000, guid: e2964babc3b9c0847a28dcd077921d2b, type: 3}
+  - {fileID: 21300000, guid: 51d12fe5d41bc37459a4fe052627c8e4, type: 3}
+  - {fileID: 21300000, guid: 54fc7b93322f66e4990f99eef3fa404a, type: 3}
+  - {fileID: 21300000, guid: f7c26b1e5d86d5d4e81f671ae0b9c493, type: 3}
   speedEffectSpriteIndex: 0
 --- !u!4 &116589243 stripped
 Transform:
