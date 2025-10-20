@@ -130,6 +130,7 @@ GameObject:
   - component: {fileID: 894978977}
   - component: {fileID: 894978979}
   - component: {fileID: 894978978}
+  - component: {fileID: 894978980}
   m_Layer: 5
   m_Name: Image
   m_TagString: Untagged
@@ -176,7 +177,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -6100838077470428458, guid: d0ea52ff88af1694da2a147b09a1030a, type: 3}
+  m_Sprite: {fileID: -5903167871513580903, guid: daa53620d301e6b45bd70b0dd1cb4024, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -194,6 +195,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 894978976}
   m_CullTransparentMesh: 1
+--- !u!114 &894978980
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 894978976}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b6eaa70ad25331944a03b71c2dbd2bda, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KickbackUI
+  target: {fileID: 894978977}
+  fromScale: 0.1
+  toScale: 1.5
+  duration: 0.5
+  unscaledTime: 1
 --- !u!1 &1676336404
 GameObject:
   m_ObjectHideFlags: 0

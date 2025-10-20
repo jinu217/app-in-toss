@@ -55,7 +55,8 @@ public class ChainSaw_Move : MonoBehaviour
     private AnimationClip runKey;
 
     private static readonly int ClickedHash = Animator.StringToHash("clicked");
-    private bool grantFirstHitNextTree = false;
+
+    private int fastHitGrants = 0;
     private Coroutine firstHitCo;
 
     [Header("Overheat Smoke FX")]
@@ -184,10 +185,9 @@ public class ChainSaw_Move : MonoBehaviour
 
             if (currentTarget != null)
             {
-                if (grantFirstHitNextTree)
+                if (fastHitGrants > 0)
                 {
                     firstHitCo = StartCoroutine(FirstHitWhenReady(currentTarget));
-                    grantFirstHitNextTree = false;
                 }
                 else
                 {
@@ -202,8 +202,9 @@ public class ChainSaw_Move : MonoBehaviour
             if (damageTimer >= attackspeed)
             {
                 currentTarget.ApplyChainsawDamage(damage);
+
                 if (currentTarget != null && !currentTarget.IsAlive)
-                    grantFirstHitNextTree = true;
+                    fastHitGrants++;
 
                 damageTimer = 0f;
             }
@@ -227,10 +228,12 @@ public class ChainSaw_Move : MonoBehaviour
 
         if (t != null && t.IsAlive && currentTarget == t)
         {
+            if (fastHitGrants > 0) fastHitGrants--;
+
             t.ApplyChainsawDamage(damage);
 
             if (!t.IsAlive)
-                grantFirstHitNextTree = true;
+                fastHitGrants++;
 
             damageTimer = 0f;
         }
