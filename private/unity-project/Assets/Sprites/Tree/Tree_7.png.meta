@@ -1,10 +1,13 @@
 fileFormatVersion: 2
-guid: cda27db59ae944047ac895604cd33c90
+guid: eec12b8fe9ea84301a8e3087c51fcb65
 TextureImporter:
   internalIDToNameTable:
   - first:
       213: -2230648863671995588
     second: Tree_7_0
+  - first:
+      213: -3398154530664168617
+    second: Tree_7_1
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -51,7 +54,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 300
+  spritePixelsToUnits: 500
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -116,10 +119,10 @@ TextureImporter:
       name: Tree_7_0
       rect:
         serializedVersion: 2
-        x: 103
-        y: 252
-        width: 2491
-        height: 3257
+        x: 777
+        y: 849
+        width: 1431
+        height: 2810
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,6 +133,28 @@ TextureImporter:
       bones: []
       spriteID: c33b33e4da42b01e0800000000000000
       internalID: -2230648863671995588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tree_7_1
+      rect:
+        serializedVersion: 2
+        x: 1923
+        y: 612
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 753c0e3657457d0d0800000000000000
+      internalID: -3398154530664168617
       vertices: []
       indices: 
       edges: []
@@ -149,6 +174,7 @@ TextureImporter:
       entries: []
     nameFileIdTable:
       Tree_7_0: -2230648863671995588
+      Tree_7_1: -3398154530664168617
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
