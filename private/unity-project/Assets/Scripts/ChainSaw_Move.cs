@@ -41,7 +41,6 @@ public class ChainSaw_Move : MonoBehaviour
 
     private SpriteRenderer spriteRenderer;
     private BoxCollider2D col;
-    [SerializeField] private Animator bgAnimator;
 
     [Header("사운드 설정")]
     public AudioSource audioSource;              
@@ -50,6 +49,8 @@ public class ChainSaw_Move : MonoBehaviour
     public AudioClip KickBackSound;           
     private bool isPlayingChainsawSound = false;
 
+     
+
     void Start()
     {
         originPos = transform.position;
@@ -57,6 +58,9 @@ public class ChainSaw_Move : MonoBehaviour
         spriteRenderer = GetComponent<SpriteRenderer>();
         col = GetComponent<BoxCollider2D>();
         ApplyBonusesFromGameManager();
+
+        
+        
     }
 
     void ApplyBonusesFromGameManager()
@@ -78,7 +82,11 @@ public class ChainSaw_Move : MonoBehaviour
 
     void Update()
     {
-        if (isGameOver) return;
+        if (isGameOver)
+        {
+            BackgroundManager.Instance.UpdateBackgroundState(false);
+            return;
+        }
         if (Time.timeScale == 0f) return;
         if (GameOverManager.Instance != null && GameOverManager.Instance.gameOverPanel.activeSelf)
             return;
@@ -123,7 +131,7 @@ public class ChainSaw_Move : MonoBehaviour
             }
         }
 
-         if (holding)
+        if (holding)
         {
             if (!isPlayingChainsawSound && ChainsawLoadingSound != null && audioSource != null)
             {
@@ -148,18 +156,19 @@ public class ChainSaw_Move : MonoBehaviour
         {
             overhit += overhitRate * Time.deltaTime * 2f;
             overhit = Mathf.Min(overhit, maxOverhit);
-            bgAnimator.SetBool("clicked", true);
+            //UpdateBackgroundState(true);
+
             if (overhit >= maxOverhit)
             {
                 isOverhited = true;
-                bgAnimator.SetBool("clicked", false);
+                //UpdateBackgroundState(false);
                 Debug.Log("오버히트로 3초간 정지!");
                 return;
             }
         }
         else
         {
-            bgAnimator.SetBool("clicked", false);
+            BackgroundManager.Instance.UpdateBackgroundState(false);
             overhit -= overhitRate * Time.deltaTime * 6f;
             overhit = Mathf.Max(overhit, 0f);
         }
@@ -185,6 +194,8 @@ public class ChainSaw_Move : MonoBehaviour
             }
         }
     }
+    
+    
 
     private System.Collections.IEnumerator DoKickbackAndGameOver(Vector3 direction)
     {
