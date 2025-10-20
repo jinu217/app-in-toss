@@ -65,15 +65,11 @@ public class ChainSaw_Move : MonoBehaviour
     [SerializeField] private Vector3 smokeLocalOffset = new Vector3(0.2f, 0.15f, 0f);
     [SerializeField] private bool smokeFollow = true;
     private GameObject currentSmoke;
-    private ParticleSystem currentSmokePS;
-
-    [SerializeField] private bool smokeRiseLoop = true;     
-    [SerializeField] private float smokeRiseSpeed = 0.6f;
-    [SerializeField] private float smokeCycleDuration = 0.8f;
-    private float smokeStartTime = 0f;                      
-    private float smokeCycleCached = -1f;                   
-    private Vector3 smokeBaseLocalPos;                      
-    private Vector3 smokeBaseWorldPos;                      
+    private ParticleSystem currentSmokePS;   
+    private GameObject secondSmoke;
+    private ParticleSystem secondSmokePS;
+    private bool smokeSpawned;
+            
 
     void Start()
     {
@@ -119,9 +115,6 @@ public class ChainSaw_Move : MonoBehaviour
         if (isOverhited)
         {
             if (currentSmoke == null) ShowSmoke();
-
-            if (smokeRiseLoop && currentSmoke != null)
-                UpdateSmokeRisePosition();
 
             transform.position = Vector3.MoveTowards(transform.position, originPos, moveSpeed * Time.deltaTime);
             SetClicked(false);
@@ -381,6 +374,7 @@ public class ChainSaw_Move : MonoBehaviour
 
     void TriggerOverhit()
     {
+        if (isOverhited) return;
         overhit = maxOverhit;
         isOverhited = true;
         coolTimer = 0f;
@@ -437,69 +431,55 @@ public class ChainSaw_Move : MonoBehaviour
         HideSmoke();
     }
 
-    private void ShowSmoke()
+private void ShowSmoke()
     {
-        if (smokePrefab == null) return;
-        if (currentSmoke != null) return;
+    if (smokeSpawned) return;
+        smokeSpawned = true;
+    if (smokePrefab == null) return;
 
-        Transform anchor = smokeAnchor != null ? smokeAnchor : transform;
-        Vector3 worldPos = smokeFollow
-            ? anchor.TransformPoint(smokeLocalOffset)
-            : anchor.position + smokeLocalOffset;
+    if (currentSmoke != null || secondSmoke != null) return;
 
-        currentSmoke = Instantiate(smokePrefab, worldPos, Quaternion.identity);
-        if (smokeFollow) currentSmoke.transform.SetParent(anchor, worldPositionStays: true);
+    Transform anchor = smokeAnchor != null ? smokeAnchor : transform;
+    Vector3 worldPos = smokeFollow
+        ? anchor.TransformPoint(smokeLocalOffset)
+        : anchor.position + smokeLocalOffset;
 
-        currentSmokePS = currentSmoke.GetComponentInChildren<ParticleSystem>();
-        if (currentSmokePS != null) currentSmokePS.Play();
+    currentSmoke = Instantiate(smokePrefab, worldPos, Quaternion.identity);
+    if (smokeFollow)
+        currentSmoke.transform.SetParent(anchor, worldPositionStays: true);
 
-        smokeStartTime = Time.time;
-        smokeCycleCached = -1f;
-        if (smokeFollow)
-            smokeBaseLocalPos = currentSmoke.transform.localPosition;
-        else
-            smokeBaseWorldPos = currentSmoke.transform.position;
-    }
+    Vector3 secondOffset = smokeLocalOffset + new Vector3(-0.3f, 0.5f, 0f);
+    Vector3 secondPos = smokeFollow
+        ? anchor.TransformPoint(secondOffset)
+        : anchor.position + secondOffset;
+
+    secondSmoke = Instantiate(smokePrefab, secondPos, Quaternion.identity);
+    if (smokeFollow)
+        secondSmoke.transform.SetParent(anchor, worldPositionStays: true);
+
+    currentSmokePS = currentSmoke.GetComponentInChildren<ParticleSystem>();
+    if (currentSmokePS != null) currentSmokePS.Play();
+
+    secondSmokePS = secondSmoke.GetComponentInChildren<ParticleSystem>();
+    if (secondSmokePS != null) secondSmokePS.Play();
+}
 
     private void HideSmoke()
     {
         if (currentSmokePS != null)
-        {
             currentSmokePS.Stop(true, ParticleSystemStopBehavior.StopEmitting);
-        }
         if (currentSmoke != null)
-        {
             Destroy(currentSmoke);
-        }
+
+        if (secondSmokePS != null)
+            secondSmokePS.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+        if (secondSmoke != null)
+            Destroy(secondSmoke);
+
         currentSmoke = null;
+        secondSmoke = null;
         currentSmokePS = null;
-        smokeCycleCached = -1f;
-    }
-
-    private void UpdateSmokeRisePosition()
-    {
-        if (currentSmoke == null) return;
-
-        float cycle = smokeCycleDuration;
-
-        if (smokeCycleCached < 0f)
-        {
-            var anim = currentSmoke.GetComponentInChildren<Animator>();
-            if (anim != null)
-            {
-                var infos = anim.GetCurrentAnimatorClipInfo(0);
-                if (infos != null && infos.Length > 0 && infos[0].clip != null)
-                    smokeCycleCached = infos[0].clip.length;
-            }
-        }
-        if (smokeCycleCached > 0f) cycle = smokeCycleCached;
-
-        float t = (Time.time - smokeStartTime) % Mathf.Max(0.0001f, cycle);
-        float offsetY = smokeRiseSpeed * t;
-
-        if (smokeFollow)
-            currentSmoke.transform.localPosition = smokeBaseLocalPos + Vector3.up * offsetY;
-        else
-            currentSmoke.transform.position = smokeBaseWorldPos + Vector3.up * offsetY;
+        secondSmokePS = null;
+        smokeSpawned = false;
     }
 }
