@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 9eeb4ca1b68ba9a46b315ab577012e69
+guid: 4f47a83c6557a7041932484ec191cc0d
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -6346863456285404909
-    second: "\uC804\uAE30\uD1B15\uC560\uB2C8_0001_0"
+      213: -8468816484575662622
+    second: Chainsaw_Run_G4_1_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -139,7 +139,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: "\uC804\uAE30\uD1B15\uC560\uB2C8_0001_0"
+      name: Chainsaw_Run_G4_1_0
       rect:
         serializedVersion: 2
         x: 427
@@ -154,8 +154,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 311533a40596be7a0800000000000000
-      internalID: -6346863456285404909
+      spriteID: 2ed25e8e648b87a80800000000000000
+      internalID: -8468816484575662622
       vertices: []
       indices: 
       edges: []
@@ -174,7 +174,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      "\uC804\uAE30\uD1B15\uC560\uB2C8_0001_0": -6346863456285404909
+      Chainsaw_Run_G4_1_0: -8468816484575662622
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

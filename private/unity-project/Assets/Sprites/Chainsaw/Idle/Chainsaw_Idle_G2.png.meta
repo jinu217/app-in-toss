@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: fcdb1b236748b4c49bd93683faf03072
+guid: ea89cf7120dd2d645a556d83bccf5d72
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -5648982692080996912
-    second: chainsaw3_0
+      213: 4859185861393582147
+    second: Chainsaw_Idle_G2_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -97,7 +97,7 @@ TextureImporter:
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
-    buildTarget: WebGL
+    buildTarget: Android
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
@@ -110,7 +110,7 @@ TextureImporter:
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
-    buildTarget: Android
+    buildTarget: WebGL
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
@@ -139,7 +139,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Chainsaw_Idle_G2
+      name: Chainsaw_Idle_G2_0
       rect:
         serializedVersion: 2
         x: 590
@@ -147,15 +147,15 @@ TextureImporter:
         width: 1522
         height: 2922
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 0ddae20db28ca91b0800000000000000
-      internalID: -5648982692080996912
+      spriteID: 34807fdbbcb4f6340800000000000000
+      internalID: 4859185861393582147
       vertices: []
       indices: 
       edges: []
@@ -164,7 +164,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 1299f9a1f7f8b2549a8c35252d97f134
+    spriteID: 
     internalID: 0
     vertices: []
     indices: 
@@ -174,7 +174,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Chainsaw_Idle_G2: -5648982692080996912
+      Chainsaw_Idle_G2_0: 4859185861393582147
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

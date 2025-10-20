@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 6275f7b0b1072cf4f86f08fcf7d2e663
+guid: 3fe53a434b702c848a27c8e207541597
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -8576655297890476815
-    second: "\uC804\uAE30\uD1B11\uC560\uB2C8_0000_0"
+      213: -2503635759022343374
+    second: Chainsaw_Run_G0_0_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -139,23 +139,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: "\uC804\uAE30\uD1B11\uC560\uB2C8_0000_0"
+      name: Chainsaw_Run_G0_0_0
       rect:
         serializedVersion: 2
-        x: 236
-        y: 400
-        width: 1255
-        height: 1646
+        x: 235
+        y: 399
+        width: 1257
+        height: 1648
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 1fc1448927999f880800000000000000
-      internalID: -8576655297890476815
+      spriteID: 23bf180ca8c414dd0800000000000000
+      internalID: -2503635759022343374
       vertices: []
       indices: 
       edges: []
@@ -164,7 +164,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 5edc2304d85d67643b5ed88cba95acd5
+    spriteID: 
     internalID: 0
     vertices: []
     indices: 
@@ -172,11 +172,9 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries:
-      - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
+      entries: []
     nameFileIdTable:
-      "\uC804\uAE30\uD1B11\uC560\uB2C8_0000_0": -8576655297890476815
+      Chainsaw_Run_G0_0_0: -2503635759022343374
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
