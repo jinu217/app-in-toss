@@ -1,4 +1,3 @@
-// KickbackTestOverlay.cs (지연 지원 버전)
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -31,7 +30,6 @@ public class KickbackTestOverlay : MonoBehaviour
 
     private IEnumerator ShowRoutine(float visibleSeconds, float delaySeconds)
     {
-        // 🔹 지연(실시간) 대기
         if (delaySeconds > 0f)
         {
             float d = 0f;
@@ -42,7 +40,6 @@ public class KickbackTestOverlay : MonoBehaviour
             }
         }
 
-        // 🔹 오버레이 씬 Additive 로드
         var overlayLoaded = SceneManager.GetSceneByName(OverlaySceneName).isLoaded;
         if (!overlayLoaded)
         {
@@ -50,7 +47,6 @@ public class KickbackTestOverlay : MonoBehaviour
             while (!op.isDone) yield return null;
         }
 
-        // 🔹 표시 시간(실시간) 유지
         float t = 0f;
         while (t < visibleSeconds)
         {
@@ -58,7 +54,6 @@ public class KickbackTestOverlay : MonoBehaviour
             yield return null;
         }
 
-        // 🔹 언로드
         var unloadOp = SceneManager.UnloadSceneAsync(OverlaySceneName);
         if (unloadOp != null)
         {
