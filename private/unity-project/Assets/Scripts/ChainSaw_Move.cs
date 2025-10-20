@@ -344,6 +344,8 @@ public class ChainSaw_Move : MonoBehaviour
             float roll = Random.Range(0f, 100f);
             if (roll < Mathf.Clamp(kickback, 0f, 100f))
             {
+                KickbackTestOverlay.Show(2f,0.2f);
+
                 Vector3 dir = (transform.position - other.transform.position).normalized;
                 StartCoroutine(DoKickbackAndGameOver(dir));
             }

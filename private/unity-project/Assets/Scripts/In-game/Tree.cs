@@ -73,7 +73,7 @@ public class Tree_ : InteractableObject
         releaseDelay = Mathf.Max(cachedReleaseDelay, launchDuration);
         int score = GameManager.Instance.score;
         int grade = TreeStats.Instance.GetGradeByScore(score);
-        Debug.Log($"Tree enabled with score: {score}, grade: {grade}");
+        Debug.Log($"Tree enabled → score: {score}, grade: {grade}, gold: {gold}, totalCoin: {GameManager.Instance.coin}");
         LoadData(grade);
         base.OnEnable();
 
