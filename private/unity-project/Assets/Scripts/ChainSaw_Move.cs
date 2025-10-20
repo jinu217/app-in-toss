@@ -81,7 +81,7 @@ public class ChainSaw_Move : MonoBehaviour
 
         if (gameManager && gameManager.currentSkin && spriteRenderer)
             spriteRenderer.sprite = gameManager.currentSkin;
-
+ 
         InitOverrideKeys();
 
         int g = 0;
