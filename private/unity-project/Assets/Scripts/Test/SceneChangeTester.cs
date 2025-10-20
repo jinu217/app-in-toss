@@ -13,7 +13,7 @@ public class SceneChangeTester : MonoBehaviour
                 Debug.Log("SceneChangeTester: Changing to scene 1.");
                 UnityEngine.SceneManagement.SceneManager.LoadScene(1);
             }
-            else
+            else 
             {
                 Debug.Log("SceneChangeTester: Changing to scene 0.");
                 UnityEngine.SceneManagement.SceneManager.LoadScene(0);
