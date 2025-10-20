@@ -6,6 +6,7 @@ using UnityEngine.SocialPlatforms;
 
 public class GameManager : Singleton<GameManager>
 {
+    public GameObject LoadingScreen;
     public enum GameState
     {
         MainMenu,
@@ -70,11 +71,11 @@ public class GameManager : Singleton<GameManager>
 
     private static readonly float[] kickbackLevelTable = new float[]
     {
-        0f, 5f, 10f, 15f, 20f, 25f, 30f, 35f, 40f, 45f,
-        50f, 55f, 60f, 65f, 70f, 75f, 80f, 85f, 90f, 95f,
-        100f, 105f, 110f, 115f, 120f, 125f, 130f, 135f, 140f, 145f,
-        150f, 155f, 160f, 165f, 170f, 175f, 180f, 185f, 190f, 195f,
-        200f, 205f, 210f, 215f, 220f, 225f, 230f, 235f, 240f, 245f
+        0.0f, 0.4f, 0.8f, 1.2f, 1.6f, 2.0f, 2.4f, 2.9f, 3.3f, 3.7f,
+        4.1f, 4.5f, 4.9f, 5.3f, 5.7f, 6.1f, 6.5f, 6.9f, 7.3f, 7.8f,
+        8.2f, 8.6f, 9.0f, 9.4f, 9.8f, 10.2f, 10.6f, 11.0f, 11.4f, 11.8f,
+        12.2f, 12.7f, 13.1f, 13.5f, 13.9f, 14.3f, 14.7f, 15.1f, 15.5f, 15.9f,
+        16.3f, 16.7f, 17.1f, 17.6f, 18.0f, 18.4f, 18.8f, 19.2f, 19.6f, 20.0f
     };
 
     public float getMappedKickbackLevel()
@@ -94,17 +95,14 @@ public class GameManager : Singleton<GameManager>
 
     private static readonly float[] attackSpeedLevelTable = new float[]
     {
-        0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f,
-        0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f,
-        0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f,
-        0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f,
-        0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f
+        0f, 3f, 6f, 9f, 12f, 15f, 18f, 21f, 24f, 27f,
+        30f, 33f, 36f, 39f, 42f, 45f, 48f, 52f, 56f, 60f, 65f
     };
 
     public float getMappedAttackSpeedLevel()
     {
         int idx = Mathf.Clamp(attackSpeedLevel, 0, attackSpeedLevelTable.Length - 1);
-        return 0.0f;
+        return attackSpeedLevelTable[idx];
     }
 
     public float attackSpeedBonus => getMappedAttackSpeedLevel();
@@ -207,15 +205,16 @@ public class GameManager : Singleton<GameManager>
         var asyncOp = UnityEngine.SceneManagement.SceneManager.LoadSceneAsync(sceneName);
         asyncOp.allowSceneActivation = false;
         // 로딩중 텍스트 표시 (예시: UIManager가 있다고 가정)
-        //UIManager.Instance.ShowLoadingText("Loading...");
+        //UIManager.Instance.ShowLoadingText("Loading...")
+        //Instantiate(LoadingScreen, Vector3.zero, Quaternion.identity);
         float timer = 0f;
-        while (timer < 2f)
+        while (timer < 1f)
         {
             timer += Time.deltaTime;
             Debug.Log("Loading... " + timer);
+            
             yield return null;
         }
-        // 2초 후 바로 씬 이동
         asyncOp.allowSceneActivation = true;
         // 로딩 텍스트 숨기기
         //UIManager.Instance.HideLoadingText();
