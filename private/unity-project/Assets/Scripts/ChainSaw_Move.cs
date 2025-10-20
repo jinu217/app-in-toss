@@ -46,8 +46,7 @@ public class ChainSaw_Move : MonoBehaviour
     public AudioSource audioSource;              
     public AudioClip ChainsawLoadingSound;      
     public AudioClip ChainsawButtonUpSound;       
-    public AudioClip KickBackSound;             
-    public AudioClip GameOverSound;               
+    public AudioClip KickBackSound;           
     private bool isPlayingChainsawSound = false;
 
     void Start()
@@ -78,7 +77,9 @@ public class ChainSaw_Move : MonoBehaviour
     void Update()
     {
         if (isGameOver) return;
-
+        if (Time.timeScale == 0f) return;
+        if (GameOverManager.Instance != null && GameOverManager.Instance.gameOverPanel.activeSelf)
+            return;
         float overheatRatio = maxOverhit <= 0f ? 0f : Mathf.Clamp01(overhit / maxOverhit);
         float heatBlend = Mathf.Clamp01((overheatRatio - 0.5f) / 0.5f);
         Color color = Color.Lerp(Color.white, Color.red, heatBlend);
@@ -112,13 +113,16 @@ public class ChainSaw_Move : MonoBehaviour
         }
         else if (Input.GetMouseButton(0))
         {
-            holding = true;
-            goRight = Input.mousePosition.x >= Screen.width * 0.5f;
+            float allowedHeight = Screen.height * 0.8f;
+            if (Input.mousePosition.y <= allowedHeight)
+            {
+                holding = true;
+                goRight = Input.mousePosition.x >= Screen.width * 0.5f;
+            }
         }
 
          if (holding)
         {
-            // 전기톱 작동음이 재생 중이 아니라면 실행
             if (!isPlayingChainsawSound && ChainsawLoadingSound != null && audioSource != null)
             {
                 audioSource.clip = ChainsawLoadingSound;
@@ -129,7 +133,6 @@ public class ChainSaw_Move : MonoBehaviour
         }
         else
         {
-            // 클릭이 해제되면 전기톱 작동음을 멈추고 버튼 업 사운드 재생
             if (isPlayingChainsawSound && audioSource != null)
             {
                 audioSource.Stop();
@@ -203,12 +206,7 @@ public class ChainSaw_Move : MonoBehaviour
             yield return null;
         }
 
-        Debug.Log("GAME OVER");
-
-        if (GameOverSound != null && audioSource != null)
-            audioSource.PlayOneShot(GameOverSound);
-
-        yield return new WaitForSeconds(gameOverDelay);
+        GameOverManager.Instance.TriggerGameOver();
     }
 
     void OnTriggerEnter2D(Collider2D other)

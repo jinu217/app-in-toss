@@ -11,6 +11,7 @@ public class puaseManager : MonoBehaviour
     public GameObject pausePanel;
     public Button continueButton;
     public Button quitButton;
+    public Button quitButton1;
     public Image darkBackground;
 
     [Header("사운드 설정")]
@@ -22,6 +23,7 @@ public class puaseManager : MonoBehaviour
         pauseButton.onClick.AddListener(() => PlayClickSoundAnd(PauseGame));
         continueButton.onClick.AddListener(() => PlayClickSoundAnd(ResumeGame));
         quitButton.onClick.AddListener(() => StartCoroutine(PlayClickAndQuit()));
+        quitButton1.onClick.AddListener(() => StartCoroutine(PlayClickAndQuit()));
         darkBackground.gameObject.SetActive(false);
         pausePanel.SetActive(false);
     }
@@ -41,7 +43,7 @@ public class puaseManager : MonoBehaviour
         if (audioSource != null && clickSound != null)
         {
             audioSource.PlayOneShot(clickSound);
-            yield return new WaitForSeconds(clickSound.length);
+            yield return new WaitForSecondsRealtime(clickSound.length);
         }
 
         Time.timeScale = 1f;
