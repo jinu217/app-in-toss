@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using UnityEngine.SceneManagement;
+using System.Collections;
 
 public class MainScene_Manager : MonoBehaviour
 {
@@ -23,29 +24,34 @@ public class MainScene_Manager : MonoBehaviour
     public int highScore = 0;
     private bool isSoundOn = true;
 
+    [Header("Audio")]
+    public AudioSource audioSource;
+    public AudioClip ChainsawButtonSound;  
+    public AudioClip ClickButton;
+
     void Start()
     {
         coinAmount = GameManager.Instance.coin;
         highScore = GameManager.Instance.maxScore;
         isSoundOn = PlayerPrefs.GetInt("SoundOn", 1) == 1;
 
-        startButton.onClick.AddListener(GoToStartScene);
-        storeButton.onClick.AddListener(GoToStoreScene);
-        soundButton.onClick.AddListener(ToggleSound);
+         startButton.onClick.AddListener(() => StartCoroutine(LoadSceneAfterSound("Game", ChainsawButtonSound)));
+        storeButton.onClick.AddListener(() => StartCoroutine(LoadSceneAfterSound("StoreScene", ChainsawButtonSound)));
+        soundButton.onClick.AddListener(() => { PlaySound(ClickButton); ToggleSound(); });
 
         UpdateCoinUI();
         UpdateSoundUI();
         maxScoreText.text = "Best: " + highScore.ToString();
     }
 
-    void GoToStartScene()
+    IEnumerator LoadSceneAfterSound(string sceneName, AudioClip clip)
     {
-        SceneManager.LoadScene("Game");
-    }
-
-    void GoToStoreScene()
-    {
-        SceneManager.LoadScene("StoreScene");
+        if (isSoundOn && clip != null && audioSource != null)
+        {
+            audioSource.PlayOneShot(clip);
+            yield return new WaitForSeconds(clip.length); // 🎧 소리 길이만큼 대기
+        }
+        SceneManager.LoadScene(sceneName);
     }
 
     public void AddCoin(int amount)
@@ -61,6 +67,14 @@ public class MainScene_Manager : MonoBehaviour
         AudioListener.pause = !isSoundOn;
         PlayerPrefs.SetInt("SoundOn", isSoundOn ? 1 : 0);
         UpdateSoundUI();
+    }
+
+    void PlaySound(AudioClip clip)
+    {
+        if (isSoundOn && clip != null && audioSource != null)
+        {
+            audioSource.PlayOneShot(clip);
+        }
     }
 
     void UpdateCoinUI()

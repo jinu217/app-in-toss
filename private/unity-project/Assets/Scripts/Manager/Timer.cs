@@ -3,7 +3,7 @@ using TMPro;
 
 public class Timer : MonoBehaviour
 {
-    public float time = 60f;
+    public float time = 2f;
     public bool timerIsRun = false;
     public TextMeshProUGUI timerText;
 
@@ -16,6 +16,7 @@ public class Timer : MonoBehaviour
     {
         if (timerIsRun)
         {
+            
             if (time > 0)
             {
                 time -= Time.deltaTime;
@@ -23,9 +24,11 @@ public class Timer : MonoBehaviour
             }
             else
             {
-                Debug.Log("타이머 종료");
                 time = 0;
                 timerIsRun = false;
+
+                if (GameOverManager.Instance != null)
+                    GameOverManager.Instance.TriggerGameOver();
             }
         }
     }
