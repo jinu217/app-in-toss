@@ -21,7 +21,7 @@ public class KickbackUI : MonoBehaviour
     [Tooltip("보일 때 Canvas 내 최상단으로 올릴지 여부")]
     [SerializeField] private bool bringToFront = true;
 
-    Coroutine flow;
+    private Coroutine flow;
 
     private void Reset()
     {
@@ -31,6 +31,11 @@ public class KickbackUI : MonoBehaviour
     private void OnEnable()
     {
         if (target == null) target = transform as RectTransform;
+
+        // ✅ 활성화되자마자 작은 상태로 고정 (렌더 전에 적용되어 '원본 크기'가 비치지 않음)
+        if (target != null)
+            target.localScale = Vector3.one * fromScale;
+
         // 활성화될 때마다 전체 플로우 수행
         if (flow != null) StopCoroutine(flow);
         flow = StartCoroutine(MainFlow());
@@ -69,6 +74,10 @@ public class KickbackUI : MonoBehaviour
     {
         if (bringToFront) transform.SetAsLastSibling();
 
+        // ✅ 지연 동안에도 항상 축소 상태 유지
+        if (target != null)
+            target.localScale = Vector3.one * fromScale;
+
         // 지연
         if (showDelay > 0f)
         {
@@ -98,9 +107,11 @@ public class KickbackUI : MonoBehaviour
         flow = null;
     }
 
-    // ===== 기존 스케일 인 애니메이션 =====
+    // ===== 스케일 인 애니메이션 =====
     private IEnumerator Play()
     {
+        if (target == null) yield break;
+
         Vector3 start = Vector3.one * fromScale;
         Vector3 end   = Vector3.one * toScale;
 
@@ -113,7 +124,6 @@ public class KickbackUI : MonoBehaviour
             float p = Mathf.Clamp01(t / duration);
 
             float eased = EaseOutBack(p);
-
             target.localScale = Vector3.LerpUnclamped(start, end, eased);
             yield return null;
         }

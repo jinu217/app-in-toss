@@ -605,8 +605,8 @@ RectTransform:
   - {fileID: 1288257496}
   - {fileID: 1532346051}
   - {fileID: 1273539956}
-  - {fileID: 894978977}
   - {fileID: 1166315868}
+  - {fileID: 894978977}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -1276,9 +1276,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KickbackUI
   target: {fileID: 894978977}
-  fromScale: 0.25
+  fromScale: 0
   toScale: 1.5
-  duration: 0.35
+  duration: 0.5
   unscaledTime: 1
   showDelay: 0.17
   autoHideSeconds: 1.7
@@ -2256,6 +2256,37 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!1 &1662527538
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1662527539}
+  m_Layer: 0
+  m_Name: smoke
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1662527539
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1662527538}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1.2, y: 0.4, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2133172747}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1677797757
 GameObject:
   m_ObjectHideFlags: 0
@@ -2715,7 +2746,8 @@ Transform:
   m_LocalPosition: {x: 0, y: -3, z: 0}
   m_LocalScale: {x: 0.5, y: 0.5, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1662527539}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2133172748
@@ -2743,7 +2775,7 @@ MonoBehaviour:
   kickbackForce: 3
   gameOverDelay: 1.5
   gameManager: {fileID: 1227903562}
-  bgAnimator: {fileID: 492503511}
+  bgAnimator: {fileID: 0}
   chainsawAnimator: {fileID: 2133172751}
   idleByGrade:
   - {fileID: 7400000, guid: e73dc762262335b43a457616d9e07e30, type: 2}
@@ -2769,7 +2801,7 @@ MonoBehaviour:
   - {fileID: 7400000, guid: 14f6088c23d46174c8f909ab61ca6c81, type: 2}
   kickbackUI: {fileID: 894978980}
   smokePrefab: {fileID: 8448564597325837967, guid: 73c865267fcfd744fb355bbd72cae3b8, type: 3}
-  smokeAnchor: {fileID: 0}
+  smokeAnchor: {fileID: 1662527539}
   smokeLocalOffset: {x: 0, y: 0, z: 0}
   smokeFollow: 1
   audioSource: {fileID: 2133172752}
