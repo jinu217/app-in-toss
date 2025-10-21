@@ -2,6 +2,9 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
 using UnityEngine;
+using UnityEngine.UI;
+using UnityEngine.SceneManagement;
+using System.Collections;
 
 public class ChainSaw_Move : MonoBehaviour
 {
@@ -71,6 +74,13 @@ public class ChainSaw_Move : MonoBehaviour
     private bool smokeSpawned;
             
 
+    [Header("사운드 설정")]
+    public AudioSource audioSource;              
+    public AudioClip ChainsawLoadingSound;      
+    public AudioClip ChainsawButtonUpSound;       
+    public AudioClip KickBackSound;           
+    private bool isPlayingChainsawSound = false;
+
     void Start()
     {
         originPos = transform.position;
@@ -107,7 +117,9 @@ public class ChainSaw_Move : MonoBehaviour
     void Update()
     {
         if (isGameOver) return;
-
+        if (Time.timeScale == 0f) return;
+        if (GameOverManager.Instance != null && GameOverManager.Instance.gameOverPanel.activeSelf)
+            return;
         float overheatRatio = maxOverhit <= 0f ? 0f : Mathf.Clamp01(overhit / maxOverhit);
         float heatBlend = Mathf.Clamp01((overheatRatio - 0.5f) / 0.5f);
         if (spriteRenderer) spriteRenderer.color = Color.Lerp(Color.white, Color.red, heatBlend);
@@ -140,8 +152,33 @@ public class ChainSaw_Move : MonoBehaviour
         }
         else if (Input.GetMouseButton(0))
         {
-            holding = true;
-            goRight = Input.mousePosition.x >= Screen.width * 0.5f;
+            float allowedHeight = Screen.height * 0.8f;
+            if (Input.mousePosition.y <= allowedHeight)
+            {
+                holding = true;
+                goRight = Input.mousePosition.x >= Screen.width * 0.5f;
+            }
+        }
+
+         if (holding)
+        {
+            if (!isPlayingChainsawSound && ChainsawLoadingSound != null && audioSource != null)
+            {
+                audioSource.clip = ChainsawLoadingSound;
+                audioSource.loop = true;
+                audioSource.Play();
+                isPlayingChainsawSound = true;
+            }
+        }
+        else
+        {
+            if (isPlayingChainsawSound && audioSource != null)
+            {
+                audioSource.Stop();
+                isPlayingChainsawSound = false;
+                if (ChainsawButtonUpSound != null)
+                    audioSource.PlayOneShot(ChainsawButtonUpSound);
+            }
         }
 
         SetClicked(holding);
@@ -357,6 +394,14 @@ public class ChainSaw_Move : MonoBehaviour
         isGameOver = true;
         SetClicked(false);
 
+        if (isPlayingChainsawSound && audioSource != null)
+        {
+        audioSource.Stop();              // 전기톱 사운드 완전히 중지
+        isPlayingChainsawSound = false;  // 상태 초기화
+        }
+        if (KickBackSound != null && audioSource != null)
+            audioSource.PlayOneShot(KickBackSound);
+        
         float timer = 0f;
         Vector3 startPos = transform.position;
         Vector3 targetPos = startPos + direction * kickbackForce;
@@ -368,8 +413,7 @@ public class ChainSaw_Move : MonoBehaviour
             yield return null;
         }
 
-        Debug.Log("GAME OVER");
-        yield return new WaitForSeconds(gameOverDelay);
+        GameOverManager.Instance.TriggerGameOver();
     }
 
     void TriggerOverhit()
