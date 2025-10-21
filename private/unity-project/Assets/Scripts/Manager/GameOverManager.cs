@@ -10,10 +10,14 @@ public class GameOverManager : MonoBehaviour
     [Header("UI Components")]
     public GameObject gameOverPanel;   // 전체 패널
     public Image blackBackground;      // 어두운 배경 (불투명)
-    public TextMeshProUGUI scoreText;  // 점수 TMP 텍스트
+    public TextMeshProUGUI scoreText;
+    public TextMeshProUGUI goldText;
     public AudioSource audioSource;
     public AudioClip gameOverSound;
     private bool isGameOver = false;
+
+    int score;
+    int gold;
 
     void Awake()
     {
@@ -31,9 +35,10 @@ public class GameOverManager : MonoBehaviour
 
     void Start()
     {
-        // 시작 시 UI 비활성화
         gameOverPanel.SetActive(false);
         blackBackground.gameObject.SetActive(false);
+        score = 0;
+        gold = 0;
     }
 
     public void TriggerGameOver()
@@ -48,11 +53,20 @@ public class GameOverManager : MonoBehaviour
         blackBackground.gameObject.SetActive(true);
         gameOverPanel.SetActive(true);
         
-        scoreText.text = "100";
+        scoreText.text = score.ToString();
+        goldText.text = "획득코인 : " + gold.ToString();
 
         if (audioSource != null && gameOverSound != null)
         {
             audioSource.PlayOneShot(gameOverSound);
         }
+    }
+    public void GameOverGoldAdd(int amount)
+    {
+        gold += amount;
+    }
+    public void GameOverScoreAdd(int amount)
+    {
+        score += amount;
     }
 }
