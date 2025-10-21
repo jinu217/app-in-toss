@@ -1447,10 +1447,12 @@ MonoBehaviour:
   soundButton: {fileID: 399976423}
   soundIcon: {fileID: 550319945}
   coinText: {fileID: 1579972195}
+  maxScoreText: {fileID: 577065865}
   soundText: {fileID: 1579972195}
   soundOnSprite: {fileID: 21300000, guid: e5eac5d1f388b7f448f176c7fe1855a4, type: 3}
   soundOffSprite: {fileID: -8792101878243102117, guid: 07de9aba8ebda9d40862896c2813f7c6, type: 3}
   coinAmount: 0
+  highScore: 0
   audioSource: {fileID: 1602574257}
   ChainsawButtonSound: {fileID: 8300000, guid: 7ac1897d97601044f81f72b5644b56d4, type: 3}
   ClickButton: {fileID: 8300000, guid: 3ad8b0d8e68f93242a5742f2131c374b, type: 3}
