@@ -2,9 +2,13 @@ using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
 
-public class CounterManager : MonoBehaviour
+public class CounterManager : Singleton<CounterManager>
 {
-    public static CounterManager Instance;
+    override protected bool useDontDestroyOnLoad
+    {
+        get { return false; }
+    }
+
 
     int count;
 
