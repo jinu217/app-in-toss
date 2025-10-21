@@ -43,7 +43,7 @@ public class StoreSceneButtonManager : MonoBehaviour
 
     void CoinUpdate()
     {
-        CoinText.text = "Gold: " + GameManager.Instance.coin.ToString();
+        CoinText.text = GameManager.Instance.coin.ToString();
     }
 
     IEnumerator GoToHomeWithSound()

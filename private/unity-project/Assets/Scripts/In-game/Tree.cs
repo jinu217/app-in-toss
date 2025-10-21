@@ -149,6 +149,12 @@ public class Tree_ : InteractableObject
         }
 
         releaseDelay = Mathf.Max(releaseDelay, launchDuration);
+
+        CounterManager.Instance.CounterAdd(1);
+
+        GameOverManager.Instance.GameOverScoreAdd(1);
+        GameOverManager.Instance.GameOverGoldAdd(gold);
+
         GameManager.Instance.AddScore(1);
         GameManager.Instance.AddCoin(gold);
         base.OnFelled();
