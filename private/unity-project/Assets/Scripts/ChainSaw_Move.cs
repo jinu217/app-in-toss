@@ -1,8 +1,9 @@
+using System.Collections;
 using System.Collections.Generic;
+using System.Text.RegularExpressions;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
-using System.Collections;
 
 public class ChainSaw_Move : MonoBehaviour
 {
@@ -40,7 +41,39 @@ public class ChainSaw_Move : MonoBehaviour
     public GameManager gameManager;
 
     private SpriteRenderer spriteRenderer;
-    private BoxCollider2D col;
+
+    [Header("애니메이터")]
+    [SerializeField] private Animator bgAnimator;
+    [SerializeField] private Animator chainsawAnimator;
+
+    [Header("등급별 애니메이션 (0~9)")]
+    [SerializeField] private AnimationClip[] idleByGrade = new AnimationClip[10];
+    [SerializeField] private AnimationClip[] runByGrade  = new AnimationClip[10];
+
+    private AnimatorOverrideController aoc;
+    private int appliedGrade = -1;
+
+    private AnimationClip idleKey;
+    private AnimationClip runKey;
+
+    private static readonly int ClickedHash = Animator.StringToHash("clicked");
+
+    private int fastHitGrants = 0;
+    private Coroutine firstHitCo;
+
+    [SerializeField] private KickbackUI kickbackUI;
+
+    [Header("Overheat Smoke FX")]
+    [SerializeField] private GameObject smokePrefab;
+    [SerializeField] private Transform smokeAnchor;
+    [SerializeField] private Vector3 smokeLocalOffset = new Vector3(0.2f, 0.15f, 0f);
+    [SerializeField] private bool smokeFollow = true;
+    private GameObject currentSmoke;
+    private ParticleSystem currentSmokePS;   
+    private GameObject secondSmoke;
+    private ParticleSystem secondSmokePS;
+    private bool smokeSpawned;
+            
 
     [Header("사운드 설정")]
     public AudioSource audioSource;              
@@ -49,62 +82,62 @@ public class ChainSaw_Move : MonoBehaviour
     public AudioClip KickBackSound;           
     private bool isPlayingChainsawSound = false;
 
-     
-
     void Start()
     {
         originPos = transform.position;
         gameManager = GameManager.Instance;
         spriteRenderer = GetComponent<SpriteRenderer>();
-        col = GetComponent<BoxCollider2D>();
+        if (chainsawAnimator == null) chainsawAnimator = GetComponent<Animator>();
         ApplyBonusesFromGameManager();
 
-        
-        
+        if (gameManager && gameManager.currentSkin && spriteRenderer)
+            spriteRenderer.sprite = gameManager.currentSkin;
+
+        InitOverrideKeys();
+
+        int g = 0;
+        if (gameManager && gameManager.currentSkin)
+            g = ParseGradeFromName(gameManager.currentSkin.name);
+
+        ApplyGrade(g);
     }
 
     void ApplyBonusesFromGameManager()
     {
-        if (gameManager == null)
-        {
-            return;
-        }
-
-        damage += gameManager.damageBonus;
+        if (!gameManager) return;
+        damage      += gameManager.damageBonus;
         attackspeed -= gameManager.attackSpeedBonus;
-        maxOverhit += gameManager.overhitBonus;
-        kickback -= gameManager.kickbackBonus;
+        maxOverhit  += gameManager.overhitBonus;
+        kickback    -= gameManager.kickbackBonus;
 
         attackspeed = Mathf.Max(0.01f, attackspeed);
-        maxOverhit = Mathf.Max(0f, maxOverhit);
-        kickback = Mathf.Clamp(kickback, 0f, 100f);
+        maxOverhit  = Mathf.Max(0f, maxOverhit);
+        kickback    = Mathf.Clamp(kickback, 0f, 100f);
     }
 
     void Update()
     {
-        if (isGameOver)
-        {
-            BackgroundManager.Instance.UpdateBackgroundState(false);
-            return;
-        }
+        if (isGameOver) return;
         if (Time.timeScale == 0f) return;
         if (GameOverManager.Instance != null && GameOverManager.Instance.gameOverPanel.activeSelf)
             return;
         float overheatRatio = maxOverhit <= 0f ? 0f : Mathf.Clamp01(overhit / maxOverhit);
         float heatBlend = Mathf.Clamp01((overheatRatio - 0.5f) / 0.5f);
-        Color color = Color.Lerp(Color.white, Color.red, heatBlend);
-        spriteRenderer.color = color;
+        if (spriteRenderer) spriteRenderer.color = Color.Lerp(Color.white, Color.red, heatBlend);
+
         if (isOverhited)
         {
-            transform.position = Vector3.MoveTowards(transform.position, originPos, moveSpeed * Time.deltaTime);
+            if (currentSmoke == null) ShowSmoke();
 
+            transform.position = Vector3.MoveTowards(transform.position, originPos, moveSpeed * Time.deltaTime);
+            SetClicked(false);
             coolTimer += Time.deltaTime;
             if (coolTimer >= coolTime)
             {
                 isOverhited = false;
                 coolTimer = 0f;
                 overhit = 0f;
-                Debug.Log("다시 작동 시작");
+                HideSmoke();
             }
             return;
         }
@@ -115,13 +148,10 @@ public class ChainSaw_Move : MonoBehaviour
         if (Input.touchCount > 0)
         {
             var t = Input.GetTouch(0);
-            if (t.phase == TouchPhase.Moved || t.phase == TouchPhase.Stationary && !isOverhited)
-            {
-                holding = true;
-                goRight = t.position.x >= Screen.width * 0.5f;
-            }
+            holding = (t.phase != TouchPhase.Ended && t.phase != TouchPhase.Canceled);
+            goRight = t.position.x >= Screen.width * 0.5f;
         }
-        else if (Input.GetMouseButton(0) && !isOverhited)
+        else if (Input.GetMouseButton(0))
         {
             float allowedHeight = Screen.height * 0.8f;
             if (Input.mousePosition.y <= allowedHeight)
@@ -131,7 +161,7 @@ public class ChainSaw_Move : MonoBehaviour
             }
         }
 
-        if (holding)
+         if (holding)
         {
             if (!isPlayingChainsawSound && ChainsawLoadingSound != null && audioSource != null)
             {
@@ -151,25 +181,24 @@ public class ChainSaw_Move : MonoBehaviour
                     audioSource.PlayOneShot(ChainsawButtonUpSound);
             }
         }
-        col.enabled = holding;
+
+        SetClicked(holding);
+
         if (holding)
         {
             overhit += overhitRate * Time.deltaTime * 2f;
             overhit = Mathf.Min(overhit, maxOverhit);
-            //UpdateBackgroundState(true);
-
             if (overhit >= maxOverhit)
             {
                 isOverhited = true;
-                //UpdateBackgroundState(false);
-                Debug.Log("오버히트로 3초간 정지!");
+                SetClicked(false);
+                ShowSmoke();
                 return;
             }
         }
         else
         {
-            BackgroundManager.Instance.UpdateBackgroundState(false);
-            overhit -= overhitRate * Time.deltaTime * 6f;
+            overhit -= overhitRate * Time.deltaTime * 1.5f;
             overhit = Mathf.Max(overhit, 0f);
         }
 
@@ -178,28 +207,195 @@ public class ChainSaw_Move : MonoBehaviour
 
         CleanContacts();
         Tree_ nearest = GetNearestTree();
+
         if (nearest != currentTarget)
         {
             currentTarget = nearest;
-            damageTimer = 0f;
+
+            if (firstHitCo != null) { StopCoroutine(firstHitCo); firstHitCo = null; }
+
+            if (currentTarget != null)
+            {
+                if (fastHitGrants > 0)
+                {
+                    firstHitCo = StartCoroutine(FirstHitWhenReady(currentTarget));
+                }
+                else
+                {
+                    damageTimer = 0f;
+                }
+            }
         }
 
-        if (currentTarget != null)
+        if (holding && currentTarget != null)
         {
             damageTimer += Time.deltaTime;
             if (damageTimer >= attackspeed)
             {
                 currentTarget.ApplyChainsawDamage(damage);
+
+                if (currentTarget != null && !currentTarget.IsAlive)
+                    fastHitGrants++;
+
                 damageTimer = 0f;
             }
         }
+        else
+        {
+            damageTimer = 0f;
+        }
     }
-    
-    
 
-    private System.Collections.IEnumerator DoKickbackAndGameOver(Vector3 direction)
+    private IEnumerator FirstHitWhenReady(Tree_ t)
+    {
+        while (t != null
+               && t.IsAlive
+               && currentTarget == t
+               && TreeGenerator.Instance != null
+               && TreeGenerator.Instance.IsPulling)
+        {
+            yield return null;
+        }
+
+        if (t != null && t.IsAlive && currentTarget == t)
+        {
+            if (fastHitGrants > 0) fastHitGrants--;
+
+            t.ApplyChainsawDamage(damage);
+
+            if (!t.IsAlive)
+                fastHitGrants++;
+
+            damageTimer = 0f;
+        }
+
+        firstHitCo = null;
+    }
+
+    private void InitOverrideKeys()
+    {
+        idleKey = null;
+        runKey = null;
+
+        var ctrl = chainsawAnimator ? chainsawAnimator.runtimeAnimatorController : null;
+        if (ctrl == null) return;
+
+        var clips = ctrl.animationClips;
+        for (int i = 0; i < clips.Length; i++)
+        {
+            var name = clips[i].name.ToLowerInvariant();
+            if (idleKey == null && (name.Contains("idle") || name.Contains("idel")))
+                idleKey = clips[i];
+            else if (runKey == null && (name.Contains("run") || name.Contains("running")))
+                runKey = clips[i];
+        }
+
+        if ((idleKey == null || runKey == null) && clips.Length == 2)
+        {
+            if (clips[0].length <= clips[1].length) { idleKey = clips[0]; runKey = clips[1]; }
+            else { idleKey = clips[1]; runKey = clips[0]; }
+        }
+    }
+
+    private static int ParseGradeFromName(string n)
+    {
+        if (string.IsNullOrEmpty(n)) return 0;
+
+        var m = Regex.Match(n, @"G(\d)");
+        if (m.Success && int.TryParse(m.Groups[1].Value, out int g1))
+            return Mathf.Clamp(g1, 0, 9);
+
+        m = Regex.Match(n, @"_(\d{1,2})(?:\D|$)");
+        if (m.Success && int.TryParse(m.Groups[1].Value, out int g2))
+            return Mathf.Clamp(g2, 0, 9);
+
+        return 0;
+    }
+
+    public void ApplyGrade(int grade)
+    {
+        if (!chainsawAnimator) return;
+
+        grade = Mathf.Clamp(grade, 0, 9);
+        if (grade == appliedGrade) return;
+
+        var idleClip = (idleByGrade.Length > grade) ? idleByGrade[grade] : null;
+        var runClip  = (runByGrade.Length  > grade) ? runByGrade[grade]  : null;
+        if (idleClip == null && runClip == null) return;
+
+        if (aoc == null || chainsawAnimator.runtimeAnimatorController != aoc)
+            aoc = new AnimatorOverrideController(chainsawAnimator.runtimeAnimatorController);
+
+        var overrides = new List<KeyValuePair<AnimationClip, AnimationClip>>();
+        aoc.GetOverrides(overrides);
+
+        for (int i = 0; i < overrides.Count; i++)
+        {
+            var src = overrides[i].Key;
+            var name = src != null ? src.name.ToLowerInvariant() : string.Empty;
+
+            if (runClip != null && (name.Contains("run") || name.Contains("running")))
+            {
+                overrides[i] = new KeyValuePair<AnimationClip, AnimationClip>(src, runClip);
+                continue;
+            }
+
+            if (idleClip != null && (name.Contains("idle") || name.Contains("idel")))
+            {
+                overrides[i] = new KeyValuePair<AnimationClip, AnimationClip>(src, idleClip);
+                continue;
+            }
+        }
+
+        aoc.ApplyOverrides(overrides);
+        chainsawAnimator.runtimeAnimatorController = aoc;
+        appliedGrade = grade;
+    }
+
+    private void NormalizeAnimSpeeds(AnimationClip idleClip, AnimationClip runClip, float targetIdleSec = 0.8f, float targetRunSec = 0.7f)
+    {
+        if (!chainsawAnimator) return;
+        float idleMul = (idleClip && idleClip.length > 0f) ? targetIdleSec / idleClip.length : 1f;
+        float runMul  = (runClip  && runClip.length  > 0f) ? targetRunSec  / runClip.length  : 1f;
+        chainsawAnimator.SetFloat("IdleSpeed", idleMul);
+        chainsawAnimator.SetFloat("RunSpeed",  runMul);
+    }
+
+    private void SetClicked(bool v)
+    {
+        if (bgAnimator) bgAnimator.SetBool(ClickedHash, v);
+        if (chainsawAnimator) chainsawAnimator.SetBool(ClickedHash, v);
+    }
+
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        var tree = other.GetComponent<Tree_>();
+        if (tree != null && !contacts.Contains(tree))
+            contacts.Add(tree);
+
+        if (other.CompareTag("Rock") && !isGameOver)
+        {
+            float roll = Random.Range(0f, 100f);
+            if (roll < Mathf.Clamp(kickback, 0f, 100f))
+            {
+                if (kickbackUI != null)
+                {
+                    kickbackUI.Show();
+                }
+                Vector3 dir = (transform.position - other.transform.position).normalized;
+                StartCoroutine(DoKickbackAndGameOver(dir));
+            }
+            else
+            {
+                TriggerOverhit();
+            }
+        }
+    }
+
+    private IEnumerator DoKickbackAndGameOver(Vector3 direction)
     {
         isGameOver = true;
+        SetClicked(false);
 
         if (isPlayingChainsawSound && audioSource != null)
         {
@@ -223,40 +419,14 @@ public class ChainSaw_Move : MonoBehaviour
         GameOverManager.Instance.TriggerGameOver();
     }
 
-    void OnTriggerEnter2D(Collider2D other)
-    {
-        var tree = other.GetComponent<Tree_>();
-        if (tree != null && !contacts.Contains(tree))
-            contacts.Add(tree);
-
-        if (other.CompareTag("Rock") && !isGameOver)
-        {
-            float finalKickbackChance = Mathf.Clamp(kickback, 0f, 100f); // GameManager에서 이미 가공했다고 가정
-            if (finalKickbackChance <= 0f)
-            {
-                TriggerOverhit();
-                return;
-            }
-
-            float roll = Random.Range(0f, 100f);
-            if (roll < finalKickbackChance)
-            {
-                Vector3 dir = (transform.position - other.transform.position).normalized;
-                StartCoroutine(DoKickbackAndGameOver(dir));
-            }
-            else
-            {
-                TriggerOverhit();
-            }
-        }
-    }
-
     void TriggerOverhit()
     {
+        if (isOverhited) return;
         overhit = maxOverhit;
         isOverhited = true;
         coolTimer = 0f;
-        Debug.Log("킥백 회피, overhit");
+        SetClicked(false);
+        ShowSmoke();
     }
 
     void OnTriggerExit2D(Collider2D other)
@@ -299,5 +469,64 @@ public class ChainSaw_Move : MonoBehaviour
             }
         }
         return best;
+    }
+
+    private void OnDisable()
+    {
+        SetClicked(false);
+        if (firstHitCo != null) { StopCoroutine(firstHitCo); firstHitCo = null; }
+        HideSmoke();
+    }
+
+private void ShowSmoke()
+    {
+    if (smokeSpawned) return;
+        smokeSpawned = true;
+    if (smokePrefab == null) return;
+
+    if (currentSmoke != null || secondSmoke != null) return;
+
+    Transform anchor = smokeAnchor != null ? smokeAnchor : transform;
+    Vector3 worldPos = smokeFollow
+        ? anchor.TransformPoint(smokeLocalOffset)
+        : anchor.position + smokeLocalOffset;
+
+    currentSmoke = Instantiate(smokePrefab, worldPos, Quaternion.identity);
+    if (smokeFollow)
+        currentSmoke.transform.SetParent(anchor, worldPositionStays: true);
+
+    Vector3 secondOffset = smokeLocalOffset + new Vector3(-0.3f, 0.5f, 0f);
+    Vector3 secondPos = smokeFollow
+        ? anchor.TransformPoint(secondOffset)
+        : anchor.position + secondOffset;
+
+    secondSmoke = Instantiate(smokePrefab, secondPos, Quaternion.identity);
+    if (smokeFollow)
+        secondSmoke.transform.SetParent(anchor, worldPositionStays: true);
+
+    currentSmokePS = currentSmoke.GetComponentInChildren<ParticleSystem>();
+    if (currentSmokePS != null) currentSmokePS.Play();
+
+    secondSmokePS = secondSmoke.GetComponentInChildren<ParticleSystem>();
+    if (secondSmokePS != null) secondSmokePS.Play();
+}
+
+    private void HideSmoke()
+    {
+        if (currentSmokePS != null)
+            currentSmokePS.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+        if (currentSmoke != null)
+            Destroy(currentSmoke);
+
+        if (secondSmokePS != null)
+            secondSmokePS.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+        if (secondSmoke != null)
+            Destroy(secondSmoke);
+
+        currentSmoke = null;
+        secondSmoke = null;
+        currentSmokePS = null;
+        secondSmokePS = null;
+        smokeSpawned = false;
     }
 }

@@ -23,15 +23,14 @@ public class SkinManager : Singleton<SkinManager>
 
     [SerializeField] int currentSkin = 0;
 
-    void Awake()
+    public override void Awake()
     {
+        base.Awake();
         for (int i = 0; i < skinButtonList.Count; i++)
         {
-            int index = i; // 로컬 복사본 생성
-            skinButtonList[i].GetComponent<UnityEngine.UI.Button>().onClick.AddListener(() =>
-            {
-                SetCurrentSkin(index);
-            });
+            int index = i;
+            if (skinButtonList[i] != null)
+                skinButtonList[i].onClick.AddListener(() => SetCurrentSkin(index));
         }
     }
 
