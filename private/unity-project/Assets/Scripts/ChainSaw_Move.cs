@@ -12,7 +12,7 @@ public class ChainSaw_Move : MonoBehaviour
 
     [Header("이동 속도")]
     public float moveSpeed = 7f;
-
+ 
     [Header("공격 설정")]
     public float damage = 120f;
     public float attackspeed = 0.5f;
