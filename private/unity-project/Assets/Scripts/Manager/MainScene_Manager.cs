@@ -35,7 +35,7 @@ public class MainScene_Manager : MonoBehaviour
         highScore = GameManager.Instance.maxScore;
         isSoundOn = PlayerPrefs.GetInt("SoundOn", 1) == 1;
 
-         startButton.onClick.AddListener(() => StartCoroutine(LoadSceneAfterSound("Game", ChainsawButtonSound)));
+        startButton.onClick.AddListener(() => StartCoroutine(LoadSceneAfterSound("Game", ChainsawButtonSound)));
         storeButton.onClick.AddListener(() => StartCoroutine(LoadSceneAfterSound("StoreScene", ChainsawButtonSound)));
         soundButton.onClick.AddListener(() => { PlaySound(ClickButton); ToggleSound(); });
 
