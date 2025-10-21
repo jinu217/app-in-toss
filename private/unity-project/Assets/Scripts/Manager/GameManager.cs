@@ -115,7 +115,7 @@ public class GameManager : Singleton<GameManager>
 
     public GameState gameState { get; private set; } = GameState.MainMenu;
 
-    [SerializeField] private Sprite currentSkin;
+    [SerializeField] public Sprite currentSkin;
     int coinMultiplier = 1;
     int scoreMultiplier = 1;
 

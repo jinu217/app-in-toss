@@ -53,5 +53,8 @@ TagManager:
   - name: UI
     uniqueID: 4012810537
     locked: 0
+  - name: Effect
+    uniqueID: 1658409073
+    locked: 0
   m_RenderingLayers:
   - Default
