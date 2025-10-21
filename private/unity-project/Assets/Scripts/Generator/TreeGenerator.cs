@@ -39,6 +39,9 @@ public class TreeGenerator : Singleton<TreeGenerator>
     private float horizontalOffset = 3.5f;
     [SerializeField]
     private List<float> horizontalOffsetMultipliers = new() { 1f, 0.68f, 0.54f, 0.3f };
+
+    [SerializeField]
+    private List<float> verticalOffsetMultipliers = new() { 1f, 0.68f, 0.54f, 0.3f };
     [SerializeField]
     private int sortingOrderDepthStep = 5;
 
@@ -311,7 +314,7 @@ public class TreeGenerator : Singleton<TreeGenerator>
             float depth = Mathf.Max(0f, (slot.SegmentIndex - currentSegmentIndex) - currentPullOffset);
             slot.LastDepth = depth;
             frontDepth = Mathf.Min(frontDepth, depth);
-            float scaleFactor = depthScaleCurve != null && depthScaleCurve.length > 0 ? depthScaleCurve.Evaluate(depth) : 1f;
+            float scaleFactor = depthScaleCurve != null && depthScaleCurve.length > 0 ? depthScaleCurve.Evaluate(depth)*depthScaleCurve.Evaluate(depth) : 1f;
             scaleFactor = Mathf.Max(0.01f, scaleFactor);
             tree.transform.localScale = slot.BaseScale * scaleFactor;
             UpdateSortingOrders(slot, depth);
@@ -377,11 +380,42 @@ public class TreeGenerator : Singleton<TreeGenerator>
 
         float depthIndex = (segmentIndex - currentSegmentIndex) - pullOffset;
 
-        Vector3 baseOffset = forwardNormalized * (depthIndex * forwardSpacing);
         float horizontalMultiplier = EvaluateHorizontalOffsetMultiplier(Mathf.Max(0f, depthIndex));
+        float verticalMultiplier = EvaluateVerticalOffsetMultiplier(Mathf.Max(0f, depthIndex));
+
+        Vector3 baseOffset = forwardNormalized * (depthIndex * forwardSpacing) * verticalMultiplier;
         Vector3 lateralOffset = horizontalNormalized * (isLeft ? -horizontalOffset : horizontalOffset) * horizontalMultiplier;
 
         return parent.position + baseOffset + lateralOffset;
+    }
+    private float EvaluateVerticalOffsetMultiplier(float depthIndex)
+    {
+        if (verticalOffsetMultipliers == null || verticalOffsetMultipliers.Count == 0)
+        {
+            return 1f;
+        }
+
+        if (verticalOffsetMultipliers.Count == 1)
+        {
+            return verticalOffsetMultipliers[0];
+        }
+
+        depthIndex = Mathf.Max(0f, depthIndex);
+        int maxIndex = verticalOffsetMultipliers.Count - 1;
+
+        if (depthIndex >= maxIndex)
+        {
+            return verticalOffsetMultipliers[maxIndex];
+        }
+
+        int lowerIndex = Mathf.FloorToInt(depthIndex);
+        int upperIndex = Mathf.Clamp(lowerIndex + 1, 0, maxIndex);
+        float t = Mathf.Clamp01(depthIndex - lowerIndex);
+
+        float lowerValue = verticalOffsetMultipliers[Mathf.Clamp(lowerIndex, 0, maxIndex)];
+        float upperValue = verticalOffsetMultipliers[upperIndex];
+
+        return Mathf.Lerp(lowerValue, upperValue, t);
     }
 
     private bool IsSegmentDepleted(int segmentIndex)
