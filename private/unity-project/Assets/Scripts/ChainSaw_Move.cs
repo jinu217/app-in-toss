@@ -4,7 +4,6 @@ using System.Text.RegularExpressions;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
-using System.Collections;
 
 public class ChainSaw_Move : MonoBehaviour
 {
@@ -61,6 +60,8 @@ public class ChainSaw_Move : MonoBehaviour
 
     private int fastHitGrants = 0;
     private Coroutine firstHitCo;
+
+    [SerializeField] private KickbackUI kickbackUI;
 
     [Header("Overheat Smoke FX")]
     [SerializeField] private GameObject smokePrefab;
@@ -377,8 +378,10 @@ public class ChainSaw_Move : MonoBehaviour
             float roll = Random.Range(0f, 100f);
             if (roll < Mathf.Clamp(kickback, 0f, 100f))
             {
-                KickbackTestOverlay.Show(2f,0.2f);
-
+                if (kickbackUI != null)
+                {
+                    kickbackUI.Show();
+                }
                 Vector3 dir = (transform.position - other.transform.position).normalized;
                 StartCoroutine(DoKickbackAndGameOver(dir));
             }
