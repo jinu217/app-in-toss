@@ -45,4 +45,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   LoadingScreen: {fileID: 2974449944655417162, guid: 21207455dba4af14c8df3300e4f2d0c7, type: 3}
-  currentSkin: {fileID: -118778753522758080, guid: 8494e53b5c6f5485bbbe642301ee085d, type: 3}
+  currentSkin: {fileID: 4647074817174242058, guid: 4895c0bfb72c1574b9726c76d4e34f01, type: 3}

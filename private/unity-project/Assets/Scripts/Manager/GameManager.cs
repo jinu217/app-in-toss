@@ -6,6 +6,15 @@ using UnityEngine.SocialPlatforms;
 
 public class GameManager : Singleton<GameManager>
 {
+    override protected bool useDontDestroyOnLoad
+    {
+        get { return true; }
+    }
+
+    public override void Awake()
+    {
+        base.Awake();
+    }
     public GameObject LoadingScreen;
     public enum GameState
     {
@@ -123,6 +132,8 @@ public class GameManager : Singleton<GameManager>
     {
         LoadData();
         Initialize();
+        DontDestroyOnLoad(gameObject);
+
     }
 
     void Update()
