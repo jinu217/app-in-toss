@@ -51,7 +51,8 @@ public class MainScene_Manager : MonoBehaviour
             audioSource.PlayOneShot(clip);
             yield return new WaitForSeconds(clip.length); // 🎧 소리 길이만큼 대기
         }
-        SceneManager.LoadScene(sceneName);
+        //SceneManager.LoadScene(sceneName);
+        GameManager.Instance.LoadSceneAsyncWithDelay(sceneName);
     }
 
     public void AddCoin(int amount)

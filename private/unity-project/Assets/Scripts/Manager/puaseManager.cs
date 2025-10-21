@@ -47,7 +47,8 @@ public class puaseManager : MonoBehaviour
         }
 
         Time.timeScale = 1f;
-        SceneManager.LoadScene("StartingScene");
+        //SceneManager.LoadScene("StartingScene");
+        GameManager.Instance.LoadSceneAsyncWithDelay("StartingScene");
     }
 
     void TogglePause()
@@ -72,6 +73,7 @@ public class puaseManager : MonoBehaviour
     void QuitGame()
     {
         Time.timeScale = 1f;
-        SceneManager.LoadScene("StartingScene");
+        //SceneManager.LoadScene("StartingScene");
+        GameManager.Instance.LoadSceneAsyncWithDelay("StartingScene");
     }
 }

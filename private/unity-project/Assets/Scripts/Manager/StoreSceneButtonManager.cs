@@ -58,10 +58,11 @@ public class StoreSceneButtonManager : MonoBehaviour
         if (audioSource != null && clickSound != null)
         {
             audioSource.PlayOneShot(clickSound);
-            yield return new WaitForSeconds(clickSound.length-0.05f);
+            yield return new WaitForSeconds(clickSound.length - 0.05f);
         }
 
-        SceneManager.LoadScene("StartingScene");
+        //SceneManager.LoadScene("StartingScene");
+        GameManager.Instance.LoadSceneAsyncWithDelay("StartingScene");
     }   
 
     // void GoToHome()

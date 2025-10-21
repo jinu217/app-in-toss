@@ -5,6 +5,10 @@ using UnityEngine;
 /// </summary>
 public abstract class DataManager : Singleton<DataManager>
 {
+    protected override bool useDontDestroyOnLoad
+    {
+        get { return true; }
+    }
     public abstract void SaveData(string key, string value);
 
     public abstract string LoadData(string key);

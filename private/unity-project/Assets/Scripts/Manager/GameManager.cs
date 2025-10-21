@@ -6,7 +6,7 @@ using UnityEngine.SocialPlatforms;
 
 public class GameManager : Singleton<GameManager>
 {
-    override protected bool useDontDestroyOnLoad
+    protected override bool useDontDestroyOnLoad
     {
         get { return true; }
     }
@@ -25,7 +25,8 @@ public class GameManager : Singleton<GameManager>
         Store
     }
 
-    public int overHeatLevel { get; private set; } = 0;
+    // Backed by serialized inspector fields declared below so values show in Inspector
+    public int overHeatLevel { get => inspector_overHeatLevel; private set => inspector_overHeatLevel = value; }
     public void enhanceOverHeatLevel()
     {
         overHeatLevel++;
@@ -48,7 +49,7 @@ public class GameManager : Singleton<GameManager>
 
     public float overhitBonus => getMappedOverHeatLevel();
 
-    public int damageLevel { get; private set; } = 0;
+    public int damageLevel { get => inspector_damageLevel; private set => inspector_damageLevel = value; }
     public void enhanceDamageLevel()
     {
         damageLevel++;
@@ -71,7 +72,7 @@ public class GameManager : Singleton<GameManager>
 
     public float damageBonus => getMappedDamageLevel();
 
-    public int kickbackLevel { get; private set; } = 0;
+    public int kickbackLevel { get => inspector_kickbackLevel; private set => inspector_kickbackLevel = value; }
     public void enhanceKickbackLevel()
     {
         kickbackLevel++;
@@ -95,7 +96,7 @@ public class GameManager : Singleton<GameManager>
 
     public float kickbackBonus => getMappedKickbackLevel();
 
-    public int attackSpeedLevel { get; private set; } = 0;
+    public int attackSpeedLevel { get => inspector_attackSpeedLevel; private set => inspector_attackSpeedLevel = value; }
     public void enhanceAttackSpeedLevel()
     {
         attackSpeedLevel++;
@@ -117,14 +118,31 @@ public class GameManager : Singleton<GameManager>
     public float attackSpeedBonus => getMappedAttackSpeedLevel();
 
 
+    [Header("Variables Display")]
 
-    public int score { get; private set; } = 0;
-    public int maxScore { get; private set; } = 0;
-    public int coin { get; private set; } = 0;
+    [SerializeField] private int inspector_score = 0;
+    [SerializeField] private int inspector_maxScore = 0;
+    [SerializeField] private int inspector_coin = 0;
+
+    [SerializeField] private float loadingDelay = 0.5f;
+
+    [Header("Enhancements")]
+    [SerializeField] private int inspector_overHeatLevel = 0;
+    [SerializeField] private int inspector_damageLevel = 0;
+    [SerializeField] private int inspector_kickbackLevel = 0;
+    [SerializeField] private int inspector_attackSpeedLevel = 0;
+
+    // Keep same public API but backed by serialized fields so values show in inspector
+    public int score { get => inspector_score; private set => inspector_score = value; }
+    public int maxScore { get => inspector_maxScore; private set => inspector_maxScore = value; }
+    public int coin { get => inspector_coin; private set => inspector_coin = value; }
 
     public GameState gameState { get; private set; } = GameState.MainMenu;
 
     [SerializeField] public Sprite currentSkin;
+
+
+
     int coinMultiplier = 1;
     int scoreMultiplier = 1;
 
@@ -207,6 +225,14 @@ public class GameManager : Singleton<GameManager>
             score = 0;
             gameState = GameState.MainMenu;
         }
+        if (sceneName == "Game")
+        {
+            gameState = GameState.Playing;
+        }
+        if( sceneName == "StoreScene")
+        {
+            gameState = GameState.Store;
+        }
         StartCoroutine(LoadSceneCoroutine(sceneName));
     }
 
@@ -219,7 +245,7 @@ public class GameManager : Singleton<GameManager>
         //UIManager.Instance.ShowLoadingText("Loading...")
         //Instantiate(LoadingScreen, Vector3.zero, Quaternion.identity);
         float timer = 0f;
-        while (timer < 1f)
+        while (timer < loadingDelay)
         {
             timer += Time.deltaTime;
             Debug.Log("Loading... " + timer);
