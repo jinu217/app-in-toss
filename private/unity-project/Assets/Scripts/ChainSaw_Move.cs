@@ -507,7 +507,7 @@ private void ShowSmoke()
     if (smokeFollow)
         currentSmoke.transform.SetParent(anchor, worldPositionStays: true);
 
-    Vector3 secondOffset = smokeLocalOffset + new Vector3(-0.3f, 0.5f, 0f);
+    Vector3 secondOffset = smokeLocalOffset + new Vector3(-0.7f, 1f, 0f);
     Vector3 secondPos = smokeFollow
         ? anchor.TransformPoint(secondOffset)
         : anchor.position + secondOffset;
