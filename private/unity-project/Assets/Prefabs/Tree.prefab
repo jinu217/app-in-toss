@@ -118,6 +118,10 @@ MonoBehaviour:
   spinEase: 9
   shrinkOnLaunch: 1
   shrinkEase: 26
+  debrisPrefab: {fileID: 7793456624738369923, guid: 38143ccdd325db44693326a4e6cb5376, type: 3}
+  debrisLifetime: 0.75
+  moveUpSpeed: 0.1
+  debrisOffset: {x: 0, y: 0, z: 0}
 --- !u!114 &8734383602358896757
 MonoBehaviour:
   m_ObjectHideFlags: 0
