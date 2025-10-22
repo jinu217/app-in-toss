@@ -9,19 +9,25 @@ public static class Vibration
     public static void Vibrate(long durationMs = 100)
     {
 #if UNITY_ANDROID && !UNITY_EDITOR
-        if (vibrator == null)
+        try
         {
-            var unityPlayer = new AndroidJavaClass("com.unity3d.player.UnityPlayer");
-            var currentActivity = unityPlayer.GetStatic<AndroidJavaObject>("currentActivity");
-            vibrator = currentActivity.Call<AndroidJavaObject>("getSystemService", "vibrator");
+            if (vibrator == null)
+            {
+                var unityPlayer = new AndroidJavaClass("com.unity3d.player.UnityPlayer");
+                var currentActivity = unityPlayer.GetStatic<AndroidJavaObject>("currentActivity");
+                vibrator = currentActivity.Call<AndroidJavaObject>("getSystemService", "vibrator");
+            }
+            if (vibrator != null)
+            {
+                vibrator.Call("vibrate", durationMs);
+                Debug.Log($"[Vibration] Success {durationMs}ms");
+            }
         }
-        vibrator?.Call("vibrate", durationMs);
-
+        catch { /* 실패 로그는 생략 요청 */ }
 #elif UNITY_IOS
         Handheld.Vibrate();
-
 #else
-        Debug.Log($"[Vibration] {durationMs}ms 진동 실행");
+        // Editor/PC/WebGL은 무시
 #endif
     }
 }

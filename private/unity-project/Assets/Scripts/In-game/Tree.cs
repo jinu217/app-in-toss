@@ -18,6 +18,10 @@ public class Tree_ : InteractableObject
     [SerializeField] private bool shrinkOnLaunch = true;
     [SerializeField] private Ease shrinkEase = Ease.InBack;
 
+    [Header("Vibration Settings")]
+    [Tooltip("트리가 쓰러질 때 진동 지속 시간 (ms 단위)")]
+    [SerializeField] private int vibrationDurationMs = 500;
+
     private int gold;
     private float cachedReleaseDelay;
     private Vector2 healthBarInitialSize;
@@ -33,9 +37,7 @@ public class Tree_ : InteractableObject
             healthBarInitialSize = healthBar.size;
             healthBarInitialColor = healthBar.color;
             if (healthBarWidth <= 0f)
-            {
                 healthBarWidth = healthBarInitialSize.x;
-            }
         }
     }
 
@@ -75,31 +77,32 @@ public class Tree_ : InteractableObject
     {
         base.OnDisable();
         transform.DOKill();
-        if (healthBar != null)
-        {
-            healthBar.DOKill();
-        }
+        if (healthBar != null) healthBar.DOKill();
     }
 
     public void ApplyChainsawDamage(float amount)
     {
         if (TreeGenerator.Instance != null && TreeGenerator.Instance.IsPulling)
-        {
             return;
-        }
 
         ApplyDamage(amount);
     }
 
     protected override void OnFelled()
     {
-        // ★ ADD: 트리 쓰러질 때 0.5초(500ms) 진동
-        Vibration.Vibrate(500);
+        // ✅ 트리 쓰러질 때 진동
+        Vibration.Vibrate(vibrationDurationMs);
+        Debug.Log($"[Tree] Vibrate {vibrationDurationMs}ms triggered");
 
         transform.DOKill();
-        if (healthBar != null)
+        if (healthBar != null) healthBar.DOKill();
+
+        // ✅ 점수/코인 즉시 반영
+        if (GameManager.Instance != null)
         {
-            healthBar.DOKill();
+            GameManager.Instance.AddScore(1);
+            GameManager.Instance.AddCoin(gold);
+            PlayerPrefs.Save();
         }
 
         float duration = Mathf.Max(0.05f, launchDuration);
@@ -108,51 +111,51 @@ public class Tree_ : InteractableObject
         Vector3 direction = Quaternion.Euler(0f, 0f, angle) * Vector3.up;
         Vector3 targetPosition = transform.position + direction.normalized * distance;
 
-        transform.DOMove(targetPosition, duration)
-                 .SetEase(launchEase)
-                 .SetLink(gameObject);
-
+        // ✅ 이동/회전/축소 연출
+        transform.DOMove(targetPosition, duration).SetEase(launchEase).SetLink(gameObject);
         float spinSign = Random.value > 0.5f ? 1f : -1f;
-        transform.DORotate(transform.eulerAngles + (Vector3.forward * spinDegrees * spinSign), duration, RotateMode.FastBeyond360)
-                 .SetEase(spinEase)
-                 .SetLink(gameObject);
+        transform.DORotate(transform.eulerAngles + (Vector3.forward * spinDegrees * spinSign),
+                           duration, RotateMode.FastBeyond360)
+                 .SetEase(spinEase).SetLink(gameObject);
 
         if (shrinkOnLaunch)
-        {
-            transform.DOScale(Vector3.zero, duration)
-                     .SetEase(shrinkEase)
-                     .SetLink(gameObject);
-        }
+            transform.DOScale(Vector3.zero, duration).SetEase(shrinkEase).SetLink(gameObject);
 
         if (healthBar != null)
-        {
-            healthBar.DOFade(0f, duration)
-                     .SetEase(Ease.OutQuad)
-                     .SetLink(healthBar.gameObject);
-        }
+            healthBar.DOFade(0f, duration).SetEase(Ease.OutQuad).SetLink(healthBar.gameObject);
 
         releaseDelay = Mathf.Max(releaseDelay, launchDuration);
 
+        // ✅ GameOverManager와 연동
+        if (GameOverManager.Instance != null)
+        {
+            GameOverManager.Instance.GameOverScoreAdd(1);
+            GameOverManager.Instance.GameOverGoldAdd(gold);
+        }
+
         CounterManager.Instance.CounterAdd(1);
 
-        GameOverManager.Instance.GameOverScoreAdd(1);
-        GameOverManager.Instance.GameOverGoldAdd(gold);
-
-        GameManager.Instance.AddScore(1);
-        GameManager.Instance.AddCoin(gold);
         base.OnFelled();
+
+        // ✅ 언스케일드 비활성 처리 (게임 멈춰도 확실히 사라짐)
+        StartCoroutine(DeactivateAfterRealtime(duration + 0.15f));
+    }
+
+    private IEnumerator DeactivateAfterRealtime(float sec)
+    {
+        yield return new WaitForSecondsRealtime(sec);
+        if (gameObject != null) gameObject.SetActive(false);
     }
 
     private void Update()
     {
         if (healthBar == null || maxHealth <= 0f)
-        {
             return;
-        }
 
         float healthRatio = Mathf.Clamp01(currentHealth / maxHealth);
         Vector2 size = healthBar.size;
-        float width = healthBarWidth > 0f ? healthBarWidth : (healthBarInitialSize.x > 0f ? healthBarInitialSize.x : size.x);
+        float width = healthBarWidth > 0f ? healthBarWidth :
+                      (healthBarInitialSize.x > 0f ? healthBarInitialSize.x : size.x);
         size.x = width * healthRatio;
         healthBar.size = size;
     }
