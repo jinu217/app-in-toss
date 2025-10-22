@@ -52,6 +52,7 @@ public class GameOverManager : MonoBehaviour
     {
         yield return new WaitForSecondsRealtime(delaySeconds);
 
+        // 🔹 게임오버 UI 활성화
         blackBackground.gameObject.SetActive(true);
         gameOverPanel.SetActive(true);
         
@@ -60,11 +61,24 @@ public class GameOverManager : MonoBehaviour
 
         if (audioSource != null && gameOverSound != null)
             audioSource.PlayOneShot(gameOverSound);
+
+        // ✅ 추가 부분: Pause 관련 UI 비활성화
+        puaseManager pm = FindObjectOfType<puaseManager>();
+        if (pm != null)
+        {
+            if (pm.pausePanel != null)
+                pm.pausePanel.SetActive(false); // 일시정지 패널 숨김
+
+            if (pm.pauseButton != null)
+                pm.pauseButton.interactable = false; // 일시정지 버튼 비활성화
+        }
     }
+
     public void GameOverGoldAdd(int amount)
     {
         gold += amount;
     }
+
     public void GameOverScoreAdd(int amount)
     {
         score += amount;
