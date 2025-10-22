@@ -1200,7 +1200,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &963711778
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1584,7 +1584,7 @@ MonoBehaviour:
   m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
+  m_ReferenceResolution: {x: 1080, y: 1920}
   m_ScreenMatchMode: 0
   m_MatchWidthOrHeight: 0
   m_PhysicalUnit: 3
@@ -2184,18 +2184,6 @@ PrefabInstance:
       value: 27.292404
       objectReference: {fileID: 0}
     - target: {fileID: 2726910891203647086, guid: d6eedbc92b036fa40b4a4b7c69ac3348, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 2.351079
-      objectReference: {fileID: 0}
-    - target: {fileID: 2726910891203647086, guid: d6eedbc92b036fa40b4a4b7c69ac3348, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 2.351079
-      objectReference: {fileID: 0}
-    - target: {fileID: 2726910891203647086, guid: d6eedbc92b036fa40b4a4b7c69ac3348, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 2.351079
-      objectReference: {fileID: 0}
-    - target: {fileID: 2726910891203647086, guid: d6eedbc92b036fa40b4a4b7c69ac3348, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
@@ -2225,11 +2213,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2726910891203647086, guid: d6eedbc92b036fa40b4a4b7c69ac3348, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 130
+      value: 186.29999
       objectReference: {fileID: 0}
     - target: {fileID: 2726910891203647086, guid: d6eedbc92b036fa40b4a4b7c69ac3348, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -45
+      value: -85.05005
       objectReference: {fileID: 0}
     - target: {fileID: 2726910891203647086, guid: d6eedbc92b036fa40b4a4b7c69ac3348, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -2243,17 +2231,25 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3252201667815596464, guid: d6eedbc92b036fa40b4a4b7c69ac3348, type: 3}
+      propertyPath: m_text
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3252201667815596464, guid: d6eedbc92b036fa40b4a4b7c69ac3348, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: a667e88d095487641bc794f295c8246b, type: 2}
+    - target: {fileID: 3252201667815596464, guid: d6eedbc92b036fa40b4a4b7c69ac3348, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 9129995494029891099, guid: a667e88d095487641bc794f295c8246b, type: 2}
+    - target: {fileID: 3252201667815596464, guid: d6eedbc92b036fa40b4a4b7c69ac3348, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7037809770242625448, guid: d6eedbc92b036fa40b4a4b7c69ac3348, type: 3}
       propertyPath: m_Name
       value: Coin_BackGround
-      objectReference: {fileID: 0}
-    - target: {fileID: 8000019012639045612, guid: d6eedbc92b036fa40b4a4b7c69ac3348, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 75.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 8000019012639045612, guid: d6eedbc92b036fa40b4a4b7c69ac3348, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: -12.8
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
