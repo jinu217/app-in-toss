@@ -39,6 +39,16 @@ public class BGMManager : MonoBehaviour
 
     private void Start()
     {
+        if (PlayerPrefs.GetInt("SoundOn", 1) == 0)
+        {
+            SetVolume(0f);
+        }
+        SceneManager.sceneLoaded += OnSceneLoaded;
+        StartCoroutine(DelayedInit());
+    }
+    
+    public void BGStart()
+    {
         SceneManager.sceneLoaded += OnSceneLoaded;
         StartCoroutine(DelayedInit());
     }
