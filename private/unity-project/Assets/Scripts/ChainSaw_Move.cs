@@ -80,10 +80,19 @@ public class ChainSaw_Move : MonoBehaviour
     public AudioSource audioSource;              
     public AudioClip ChainsawLoadingSound;      
     public AudioClip ChainsawButtonUpSound;       
-    public AudioClip KickBackSound;           
+    public AudioClip KickBackSound;
     private bool isPlayingChainsawSound = false;
 
-     
+    [Header("나무 파티클 이펙트")]
+    [SerializeField] private Transform leftTreePos;
+    [SerializeField] private Transform rightTreePos;
+    [SerializeField] private List<Sprite> treeHitParticles;
+    [SerializeField] private GameObject currTreeHitParticle;
+    [SerializeField] private float treeEffectChangeDelay = 0.2f;
+
+
+    double timer = 0;
+    int treeEffectIndex = 0;
 
     void Start()
     {
@@ -108,14 +117,43 @@ public class ChainSaw_Move : MonoBehaviour
     void ApplyBonusesFromGameManager()
     {
         if (!gameManager) return;
-        damage      += gameManager.damageBonus;
+        damage += gameManager.damageBonus;
         attackspeed -= gameManager.attackSpeedBonus;
-        maxOverhit  += gameManager.overhitBonus;
-        kickback    -= gameManager.kickbackBonus;
+        maxOverhit += gameManager.overhitBonus;
+        kickback -= gameManager.kickbackBonus;
 
         attackspeed = Mathf.Max(0.01f, attackspeed);
-        maxOverhit  = Mathf.Max(0f, maxOverhit);
-        kickback    = Mathf.Clamp(kickback, 0f, 100f);
+        maxOverhit = Mathf.Max(0f, maxOverhit);
+        kickback = Mathf.Clamp(kickback, 0f, 100f);
+    }
+    
+    void ActivateTreeEffect(bool ISHOLDING, bool goRight)
+    {
+        if (ISHOLDING)
+        {
+            Vector3 spawnPos = goRight ? rightTreePos.position : leftTreePos.position;
+            if (treeHitParticles != null && treeHitParticles.Count > 0 && currTreeHitParticle != null)
+            {
+                currTreeHitParticle.transform.position = spawnPos;
+                currTreeHitParticle.SetActive(true);
+                timer += Time.deltaTime;
+                if (timer >= treeEffectChangeDelay)
+                {
+                    Sprite cur = treeHitParticles[treeEffectIndex];
+                    treeEffectIndex = (treeEffectIndex + 1) % treeHitParticles.Count;
+                    currTreeHitParticle.GetComponent<SpriteRenderer>().sprite = cur;
+                    timer = 0;
+                }
+            }
+        }
+        else
+        {
+            timer = 0;
+            if (currTreeHitParticle != null)
+            {
+                currTreeHitParticle.SetActive(false);
+            }
+        }
     }
 
     void Update()
@@ -202,6 +240,7 @@ public class ChainSaw_Move : MonoBehaviour
                 isOverhited = true;
                 SetClicked(false);
                 ShowSmoke();
+                currTreeHitParticle.SetActive(false);
                 return;
             }
         }
@@ -254,6 +293,8 @@ public class ChainSaw_Move : MonoBehaviour
         {
             damageTimer = 0f;
         }
+
+        ActivateTreeEffect(holding, goRight);
     }
 
     private IEnumerator FirstHitWhenReady(Tree_ t)
@@ -408,6 +449,8 @@ public class ChainSaw_Move : MonoBehaviour
     {
         isGameOver = true;
         SetClicked(false);
+
+        currTreeHitParticle.SetActive(false);
 
         if (isPlayingChainsawSound && audioSource != null)
         {
