@@ -2188,6 +2188,30 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 4647074817174242058, guid: 4895c0bfb72c1574b9726c76d4e34f01, type: 3}
     - target: {fileID: 5911989176427224723, guid: 1c1798a1a0290af4f9c1cb83242c9a4c, type: 3}
+      propertyPath: m_Colors.m_PressedColor.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5911989176427224723, guid: 1c1798a1a0290af4f9c1cb83242c9a4c, type: 3}
+      propertyPath: m_Colors.m_PressedColor.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5911989176427224723, guid: 1c1798a1a0290af4f9c1cb83242c9a4c, type: 3}
+      propertyPath: m_Colors.m_PressedColor.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5911989176427224723, guid: 1c1798a1a0290af4f9c1cb83242c9a4c, type: 3}
+      propertyPath: m_Colors.m_SelectedColor.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5911989176427224723, guid: 1c1798a1a0290af4f9c1cb83242c9a4c, type: 3}
+      propertyPath: m_Colors.m_SelectedColor.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5911989176427224723, guid: 1c1798a1a0290af4f9c1cb83242c9a4c, type: 3}
+      propertyPath: m_Colors.m_SelectedColor.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5911989176427224723, guid: 1c1798a1a0290af4f9c1cb83242c9a4c, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1845071121}
@@ -2637,6 +2661,26 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1216816702}
   m_CullTransparentMesh: 1
+--- !u!1 &1240627652 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8831809800934120933, guid: 6fab301c1926d294486fcc8ea48cc8e2, type: 3}
+  m_PrefabInstance: {fileID: 1494799570}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1240627656
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1240627652}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0.3529412, g: 0.9843137, b: 0.31764707, a: 0.5}
+  m_EffectDistance: {x: 2, y: -2}
+  m_UseGraphicAlpha: 1
 --- !u!1001 &1248320893
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3400,6 +3444,18 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3826676526720855736, guid: 6fab301c1926d294486fcc8ea48cc8e2, type: 3}
+      propertyPath: m_Color.b
+      value: 0.1137255
+      objectReference: {fileID: 0}
+    - target: {fileID: 3826676526720855736, guid: 6fab301c1926d294486fcc8ea48cc8e2, type: 3}
+      propertyPath: m_Color.g
+      value: 0.16862746
+      objectReference: {fileID: 0}
+    - target: {fileID: 3826676526720855736, guid: 6fab301c1926d294486fcc8ea48cc8e2, type: 3}
+      propertyPath: m_Color.r
+      value: 0.27058825
+      objectReference: {fileID: 0}
     - target: {fileID: 8786469167734092785, guid: 6fab301c1926d294486fcc8ea48cc8e2, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -3434,11 +3490,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8786469167734092785, guid: 6fab301c1926d294486fcc8ea48cc8e2, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.49
+      value: 0.48
       objectReference: {fileID: 0}
     - target: {fileID: 8786469167734092785, guid: 6fab301c1926d294486fcc8ea48cc8e2, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.49
+      value: 0.48
       objectReference: {fileID: 0}
     - target: {fileID: 8786469167734092785, guid: 6fab301c1926d294486fcc8ea48cc8e2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -3490,12 +3546,16 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8831809800934120933, guid: 6fab301c1926d294486fcc8ea48cc8e2, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 3202963563056763280, guid: 6fab301c1926d294486fcc8ea48cc8e2, type: 3}
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8831809800934120933, guid: 6fab301c1926d294486fcc8ea48cc8e2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1240627656}
   m_SourcePrefab: {fileID: 100100000, guid: 6fab301c1926d294486fcc8ea48cc8e2, type: 3}
 --- !u!224 &1541732438 stripped
 RectTransform:
@@ -3972,7 +4032,6 @@ MonoBehaviour:
   scaleDuration: 0.1
   skinBoxPrefabOrInstance: {fileID: 914403211}
   useGreen: 1
-  useWhite: 1
 --- !u!114 &1845071122
 MonoBehaviour:
   m_ObjectHideFlags: 0
