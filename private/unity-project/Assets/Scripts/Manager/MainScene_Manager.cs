@@ -22,7 +22,7 @@ public class MainScene_Manager : MonoBehaviour
     [Header("Player Data")]
     public int coinAmount = 0;
     public int highScore = 0;
-    private bool isSoundOn = true;
+    private bool isSoundOn;
 
     [Header("Audio")]
     public AudioSource audioSource;
@@ -31,6 +31,7 @@ public class MainScene_Manager : MonoBehaviour
 
     void Start()
     {
+        Debug.Log("SoundOn: " + PlayerPrefs.GetInt("SoundOn", 1));
         coinAmount = GameManager.Instance.coin;
         highScore = GameManager.Instance.maxScore;
         isSoundOn = PlayerPrefs.GetInt("SoundOn", 1) == 1;
@@ -41,6 +42,7 @@ public class MainScene_Manager : MonoBehaviour
 
         UpdateCoinUI();
         UpdateSoundUI();
+        
         EntireSoundToggle(isSoundOn);
         maxScoreText.text = highScore.ToString();
     }
@@ -66,9 +68,12 @@ public class MainScene_Manager : MonoBehaviour
 
     void ToggleSound()
     {
+        isSoundOn = PlayerPrefs.GetInt("SoundOn", 1) == 1;
         isSoundOn = !isSoundOn;
+        Debug.Log("Toggling sound. isSoundOn: " + isSoundOn);
         AudioListener.pause = !isSoundOn;
         PlayerPrefs.SetInt("SoundOn", isSoundOn ? 1 : 0);
+        BGMManager.Instance.PlayBGMForScene(SceneManager.GetActiveScene().name);
         EntireSoundToggle(isSoundOn);
         UpdateSoundUI();
     }
