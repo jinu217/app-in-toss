@@ -19,7 +19,7 @@ public class LogoMoving : MonoBehaviour
         timeElapsed += Time.deltaTime * speed;
         float y = Mathf.Sin(timeElapsed) * amplitude;
         transform.localPosition = startPos + new Vector3(0f, y, 0f);
-        Debug.Log(transform.localPosition);
+        //Debug.Log(transform.localPosition);
     }
 
 }
