@@ -2098,8 +2098,8 @@ MonoBehaviour:
   toScale: 5
   duration: 2
   unscaledTime: 1
-  staySeconds: 3.5
-  fadeOutDuration: 0.5
+  staySeconds: 3
+  fadeOutDuration: 0.4
   bringToFront: 1
 --- !u!1001 &1065680243116368844
 PrefabInstance:
