@@ -3826,6 +3826,11 @@ MonoBehaviour:
   - {fileID: 2130503469}
   - {fileID: 624046532}
   currentSkin: 0
+  outlineColor: {r: 0, g: 1, b: 0, a: 1}
+  outlineDistance: {x: 2, y: -2}
+  selectedScale: 1.1
+  normalScale: 1
+  scaleDuration: 0.1
 --- !u!114 &1845071122
 MonoBehaviour:
   m_ObjectHideFlags: 0

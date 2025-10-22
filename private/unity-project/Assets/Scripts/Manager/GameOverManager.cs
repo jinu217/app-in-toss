@@ -7,8 +7,8 @@ public class GameOverManager : MonoBehaviour
     public static GameOverManager Instance;
 
     [Header("UI Components")]
-    public GameObject gameOverPanel;   // 전체 패널
-    public Image blackBackground;      // 어두운 배경 (불투명)
+    public GameObject gameOverPanel;   
+    public Image blackBackground;      
     public TextMeshProUGUI scoreText;
     public TextMeshProUGUI goldText;
     public AudioSource audioSource;
@@ -52,7 +52,6 @@ public class GameOverManager : MonoBehaviour
     {
         yield return new WaitForSecondsRealtime(delaySeconds);
 
-        // 🔹 게임오버 UI 활성화
         blackBackground.gameObject.SetActive(true);
         gameOverPanel.SetActive(true);
         
@@ -62,15 +61,15 @@ public class GameOverManager : MonoBehaviour
         if (audioSource != null && gameOverSound != null)
             audioSource.PlayOneShot(gameOverSound);
 
-        // ✅ 추가 부분: Pause 관련 UI 비활성화
-        puaseManager pm = FindObjectOfType<puaseManager>();
+        puaseManager pm = Object.FindAnyObjectByType<puaseManager>();
+
         if (pm != null)
         {
             if (pm.pausePanel != null)
-                pm.pausePanel.SetActive(false); // 일시정지 패널 숨김
+                pm.pausePanel.SetActive(false); 
 
             if (pm.pauseButton != null)
-                pm.pauseButton.interactable = false; // 일시정지 버튼 비활성화
+                pm.pauseButton.interactable = false; 
         }
     }
 
