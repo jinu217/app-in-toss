@@ -64,7 +64,7 @@ public class GameOverManager : MonoBehaviour
         int finalScore = (GameManager.Instance != null) ? GameManager.Instance.score : score;
         int finalGold  = (GameManager.Instance != null) ? GameManager.Instance.coin  : gold;
 
-        if (scoreText) scoreText.text = $"점수 : {finalScore}";
+        if (scoreText) scoreText.text = $"{finalScore}";
         if (goldText)  goldText.text  = $"획득코인 : {finalGold}";
 
         // 효과음
