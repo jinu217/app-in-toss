@@ -3106,8 +3106,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 826773b31037f6346a2b06cef247b0ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChainSaw_Move
-  left: {x: -0.7, y: -1.1, z: 0}
-  right: {x: 1.45, y: -1.1, z: 0}
+  left: {x: -0.7, y: -1.8, z: 0}
+  right: {x: 1.45, y: -1.8, z: 0}
   moveSpeed: 35
   damage: 120
   attackspeed: 0.5
