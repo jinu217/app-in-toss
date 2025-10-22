@@ -42,7 +42,7 @@ public class MainScene_Manager : MonoBehaviour
         UpdateCoinUI();
         UpdateSoundUI();
         EntireSoundToggle(isSoundOn);
-        maxScoreText.text = "Best: " + highScore.ToString();
+        maxScoreText.text = highScore.ToString();
     }
 
     IEnumerator LoadSceneAfterSound(string sceneName, AudioClip clip)
