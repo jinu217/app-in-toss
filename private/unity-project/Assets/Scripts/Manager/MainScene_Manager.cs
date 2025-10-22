@@ -41,6 +41,7 @@ public class MainScene_Manager : MonoBehaviour
 
         UpdateCoinUI();
         UpdateSoundUI();
+        EntireSoundToggle(isSoundOn);
         maxScoreText.text = "Best: " + highScore.ToString();
     }
 
@@ -48,6 +49,7 @@ public class MainScene_Manager : MonoBehaviour
     {
         if (isSoundOn && clip != null && audioSource != null)
         {
+            Debug.Log("Playing sound before scene load: " + clip.name);
             audioSource.PlayOneShot(clip);
             yield return new WaitForSeconds(clip.length); // 🎧 소리 길이만큼 대기
         }
@@ -67,7 +69,20 @@ public class MainScene_Manager : MonoBehaviour
         isSoundOn = !isSoundOn;
         AudioListener.pause = !isSoundOn;
         PlayerPrefs.SetInt("SoundOn", isSoundOn ? 1 : 0);
+        EntireSoundToggle(isSoundOn);
         UpdateSoundUI();
+    }
+    
+    void EntireSoundToggle(bool soundState)
+    {
+        if (!soundState)
+        {
+            AudioListener.volume = 0f;
+        }
+        else
+        {
+            AudioListener.volume = 1f;
+        }
     }
 
     void PlaySound(AudioClip clip)
