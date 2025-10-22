@@ -29,11 +29,10 @@ public class SkinManager : Singleton<SkinManager>
 
     [Header("SkinBox (테두리 오브젝트)")]
     [SerializeField] RectTransform skinBoxPrefabOrInstance;
-    [SerializeField] bool useGreen = true;
-    [SerializeField] bool useWhite = false;
+    [SerializeField] bool useGreen = true;  // ✅ Green만 사용
 
     RectTransform skinBoxRT;
-    GameObject skinBoxGreen, skinBoxWhite;
+    GameObject skinBoxGreen;
 
     bool hasAnySelection = false;
 
@@ -81,11 +80,10 @@ public class SkinManager : Singleton<SkinManager>
             foreach (var img in skinBoxRT.GetComponentsInChildren<Image>(true))
                 img.raycastTarget = false;
 
+            // ✅ White 제거 → Green만 찾음
             skinBoxGreen = skinBoxRT.Find("Green")?.gameObject;
-            skinBoxWhite = skinBoxRT.Find("White")?.gameObject;
 
             if (skinBoxGreen) skinBoxGreen.SetActive(false);
-            if (skinBoxWhite) skinBoxWhite.SetActive(false);
             skinBoxRT.gameObject.SetActive(false); 
         }
 
@@ -144,14 +142,12 @@ public class SkinManager : Singleton<SkinManager>
         if (!hasAnySelection || targetRT == null)
         {
             if (skinBoxGreen) skinBoxGreen.SetActive(false);
-            if (skinBoxWhite) skinBoxWhite.SetActive(false);
             skinBoxRT.gameObject.SetActive(false);
             return;
         }
 
         MoveSkinBoxBehind(targetRT);
         if (skinBoxGreen) skinBoxGreen.SetActive(useGreen);
-        if (skinBoxWhite) skinBoxWhite.SetActive(useWhite);
         if (!skinBoxRT.gameObject.activeSelf)
             skinBoxRT.gameObject.SetActive(true);
     }
