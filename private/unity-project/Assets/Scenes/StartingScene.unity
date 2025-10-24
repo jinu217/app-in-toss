@@ -2096,10 +2096,10 @@ MonoBehaviour:
   target: {fileID: 0}
   fromScale: 0
   toScale: 5
-  duration: 2
+  duration: 1.9
   unscaledTime: 1
-  staySeconds: 3
-  fadeOutDuration: 0.4
+  staySeconds: 2.8
+  fadeOutDuration: 0.5
   bringToFront: 1
 --- !u!1001 &1065680243116368844
 PrefabInstance:

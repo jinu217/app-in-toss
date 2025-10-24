@@ -4,30 +4,55 @@ public static class Vibration
 {
 #if UNITY_ANDROID && !UNITY_EDITOR
     static AndroidJavaObject vibrator;
+    static int sdkInt = -1;
+
+    static void Init()
+    {
+        if (sdkInt < 0)
+        {
+            using (var version = new AndroidJavaClass("android.os.Build$VERSION"))
+                sdkInt = version.GetStatic<int>("SDK_INT");
+        }
+        if (vibrator == null)
+        {
+            using (var unityPlayer = new AndroidJavaClass("com.unity3d.player.UnityPlayer"))
+            {
+                var activity = unityPlayer.GetStatic<AndroidJavaObject>("currentActivity");
+                var ctx = activity.Call<AndroidJavaObject>("getApplicationContext");
+                using (var contextClass = new AndroidJavaClass("android.content.Context"))
+                {
+                    string service = contextClass.GetStatic<string>("VIBRATOR_SERVICE");
+                    vibrator = ctx.Call<AndroidJavaObject>("getSystemService", service);
+                }
+            }
+        }
+    }
 #endif
 
-    public static void Vibrate(long durationMs = 100)
+    public static void Vibrate(long durationMs = 100, int amplitude = -1)
     {
 #if UNITY_ANDROID && !UNITY_EDITOR
         try
         {
-            if (vibrator == null)
+            Init();
+            if (vibrator == null) return;
+            bool has = vibrator.Call<bool>("hasVibrator");
+            if (!has) return;
+
+            if (sdkInt >= 26)
             {
-                var unityPlayer = new AndroidJavaClass("com.unity3d.player.UnityPlayer");
-                var currentActivity = unityPlayer.GetStatic<AndroidJavaObject>("currentActivity");
-                vibrator = currentActivity.Call<AndroidJavaObject>("getSystemService", "vibrator");
+                using (var vibrationEffectClass = new AndroidJavaClass("android.os.VibrationEffect"))
+                {
+                    var effect = vibrationEffectClass.CallStatic<AndroidJavaObject>(
+                        "createOneShot", durationMs, amplitude < 0 ? 255 : amplitude);
+                    vibrator.Call("vibrate", effect);
+                }
             }
-            if (vibrator != null)
-            {
-                vibrator.Call("vibrate", durationMs);
-                Debug.Log($"[Vibration] Success {durationMs}ms");
-            }
+            else vibrator.Call("vibrate", durationMs);
         }
-        catch { /* 실패 로그는 생략 요청 */ }
+        catch {}
 #elif UNITY_IOS
         Handheld.Vibrate();
-#else
-        // Editor/PC/WebGL은 무시
 #endif
     }
 }

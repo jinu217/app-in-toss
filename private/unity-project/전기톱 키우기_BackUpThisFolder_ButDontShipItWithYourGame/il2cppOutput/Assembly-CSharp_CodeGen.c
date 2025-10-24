@@ -55,18 +55,18 @@ extern void ChainSaw_Move_ShowSmoke_m714037068747A60B1CFA55273EE4FB23EF724876 (v
 extern void ChainSaw_Move_HideSmoke_mB69C45F87D20684AAC57891075134731CF1ED826 (void);
 extern void ChainSaw_Move__ctor_m2206408D3F8EFB518E55FD2F4B5676500FA43C48 (void);
 extern void ChainSaw_Move__cctor_mD05336011EEE6221075315643A058A524F720118 (void);
-extern void U3CDoKickbackAndGameOverU3Ed__66__ctor_m7B40CEE865A143EB0260CFA9DEDFE82DD0DDC114 (void);
-extern void U3CDoKickbackAndGameOverU3Ed__66_System_IDisposable_Dispose_m4D0F6D3BC5FF8541A5FB55901E104120105A8E03 (void);
-extern void U3CDoKickbackAndGameOverU3Ed__66_MoveNext_m8DF3E63925BEA5C4023789F736134E0DDF8A30D7 (void);
-extern void U3CDoKickbackAndGameOverU3Ed__66_System_Collections_Generic_IEnumeratorU3CSystem_ObjectU3E_get_Current_m10A631F43B5D955B5D649590321E2923F3D8B558 (void);
-extern void U3CDoKickbackAndGameOverU3Ed__66_System_Collections_IEnumerator_Reset_m9083774ACF22888E2F80B1FBB0367956D5D97510 (void);
-extern void U3CDoKickbackAndGameOverU3Ed__66_System_Collections_IEnumerator_get_Current_mDFC61477CA7FE72BBC159D3D7FF4B28AE802C5F4 (void);
-extern void U3CFirstHitWhenReadyU3Ed__59__ctor_mBD2EA351274A5EDD5C8D3DC3010E9F030B0CED8D (void);
-extern void U3CFirstHitWhenReadyU3Ed__59_System_IDisposable_Dispose_mFBEA00C0C7C42AE138B666F0162E8087A77BFF23 (void);
-extern void U3CFirstHitWhenReadyU3Ed__59_MoveNext_m0784F0712E57195C99C1571F50CEF85AC3745F97 (void);
-extern void U3CFirstHitWhenReadyU3Ed__59_System_Collections_Generic_IEnumeratorU3CSystem_ObjectU3E_get_Current_m7BAD64F69519C913988B106063B834215D0C17B8 (void);
-extern void U3CFirstHitWhenReadyU3Ed__59_System_Collections_IEnumerator_Reset_m619BDC6E883A8E2FF1ACE2AEE67D9A11F113D343 (void);
-extern void U3CFirstHitWhenReadyU3Ed__59_System_Collections_IEnumerator_get_Current_mD5B205C005E8BCBD51272EC0AF59F13820EF0E42 (void);
+extern void U3CDoKickbackAndGameOverU3Ed__74__ctor_m05399775D40DAC8B404E6465F8CD61E80F7A9795 (void);
+extern void U3CDoKickbackAndGameOverU3Ed__74_System_IDisposable_Dispose_m805053DD22DB1E0BE4C74E4DD48DE90746F6CD11 (void);
+extern void U3CDoKickbackAndGameOverU3Ed__74_MoveNext_mDA2E1E9A51ED8B902F5173DEDE1636F689F7551D (void);
+extern void U3CDoKickbackAndGameOverU3Ed__74_System_Collections_Generic_IEnumeratorU3CSystem_ObjectU3E_get_Current_m52C758FF93883D3CC02B8C4AA1D8C406E9A46C39 (void);
+extern void U3CDoKickbackAndGameOverU3Ed__74_System_Collections_IEnumerator_Reset_m00946D5187558143E305B37F54191DF20701E65E (void);
+extern void U3CDoKickbackAndGameOverU3Ed__74_System_Collections_IEnumerator_get_Current_mA9AC0A25E1625618EF3C4995C41C288CE5BFB6FB (void);
+extern void U3CFirstHitWhenReadyU3Ed__67__ctor_mA57E9E191BA84B6E5FCF29A25B0B43694EAAEA89 (void);
+extern void U3CFirstHitWhenReadyU3Ed__67_System_IDisposable_Dispose_m30B2090AF1054F51E2EA639CAFB240BE3E7DDA90 (void);
+extern void U3CFirstHitWhenReadyU3Ed__67_MoveNext_m5AC8C794683A838AA31BAA316B0E73C11DC3D9B4 (void);
+extern void U3CFirstHitWhenReadyU3Ed__67_System_Collections_Generic_IEnumeratorU3CSystem_ObjectU3E_get_Current_mFC470ACC1C926550261DF460C47C7D437C3F8367 (void);
+extern void U3CFirstHitWhenReadyU3Ed__67_System_Collections_IEnumerator_Reset_m6AF4D31BACAB56F21F8ED1F3B328AF4F7715245A (void);
+extern void U3CFirstHitWhenReadyU3Ed__67_System_Collections_IEnumerator_get_Current_mF2F0F2C7A18BC1B8DB26741FE613594F0B804DA4 (void);
 extern void TreeGenerator_get_IsPulling_m811821C6B2D6B1768E9557953E91A8FEC788BF6E (void);
 extern void TreeGenerator_Awake_m30DE0C350E181F46D385ABE623546763FFE0E519 (void);
 extern void TreeGenerator_Start_mB1D203735FB11094F860AA352CDED28A673B0FD4 (void);
@@ -440,10 +440,12 @@ extern void TreeLaunchTester_LaunchFrontRight_m7E982179245529556A1E56E5116F19415
 extern void TreeLaunchTester_LaunchFrontAny_m0C0D300D7363E9D6ECD32BDC36A31B93FD7AAED3 (void);
 extern void TreeLaunchTester_TryLaunch_mB92CAC208D850DA8FA8BDF26D28BCC8F6141F9BF (void);
 extern void TreeLaunchTester__ctor_m699BBCF6488F87B920474C012EC2B1EC84753C4E (void);
-extern void Vibration_Vibrate_mECBA7685F1028C51C41C1426179393EB1A1EE389 (void);
+extern void Vibration_Init_mE9369E9F6E42AFD4A3C10890F09478FACD578BAA (void);
+extern void Vibration_Vibrate_mD8756FE2552B06B31FEA6BF0A6681FFD63692BB7 (void);
+extern void Vibration__cctor_m4BA55CC8626C126A8372AB87C49E800C8A37AE04 (void);
 extern void UnitySourceGeneratedAssemblyMonoScriptTypes_v1_Get_mBEB95BEB954BB63E9710BBC7AD5E78C4CB0A0033 (void);
 extern void UnitySourceGeneratedAssemblyMonoScriptTypes_v1__ctor_mE70FB23ACC1EA12ABC948AA22C2E78B2D0AA39B1 (void);
-static Il2CppMethodPointer s_methodPointers[443] = 
+static Il2CppMethodPointer s_methodPointers[445] = 
 {
 	ChainsawAnimator_Start_m13D79F249F213CEAE09C29E2CE84ED3FF0FD537A,
 	ChainsawAnimator_OnPointerEnter_m770767B1259ECA07EF4DF18632D66CD70F7CE465,
@@ -493,18 +495,18 @@ static Il2CppMethodPointer s_methodPointers[443] =
 	ChainSaw_Move_HideSmoke_mB69C45F87D20684AAC57891075134731CF1ED826,
 	ChainSaw_Move__ctor_m2206408D3F8EFB518E55FD2F4B5676500FA43C48,
 	ChainSaw_Move__cctor_mD05336011EEE6221075315643A058A524F720118,
-	U3CDoKickbackAndGameOverU3Ed__66__ctor_m7B40CEE865A143EB0260CFA9DEDFE82DD0DDC114,
-	U3CDoKickbackAndGameOverU3Ed__66_System_IDisposable_Dispose_m4D0F6D3BC5FF8541A5FB55901E104120105A8E03,
-	U3CDoKickbackAndGameOverU3Ed__66_MoveNext_m8DF3E63925BEA5C4023789F736134E0DDF8A30D7,
-	U3CDoKickbackAndGameOverU3Ed__66_System_Collections_Generic_IEnumeratorU3CSystem_ObjectU3E_get_Current_m10A631F43B5D955B5D649590321E2923F3D8B558,
-	U3CDoKickbackAndGameOverU3Ed__66_System_Collections_IEnumerator_Reset_m9083774ACF22888E2F80B1FBB0367956D5D97510,
-	U3CDoKickbackAndGameOverU3Ed__66_System_Collections_IEnumerator_get_Current_mDFC61477CA7FE72BBC159D3D7FF4B28AE802C5F4,
-	U3CFirstHitWhenReadyU3Ed__59__ctor_mBD2EA351274A5EDD5C8D3DC3010E9F030B0CED8D,
-	U3CFirstHitWhenReadyU3Ed__59_System_IDisposable_Dispose_mFBEA00C0C7C42AE138B666F0162E8087A77BFF23,
-	U3CFirstHitWhenReadyU3Ed__59_MoveNext_m0784F0712E57195C99C1571F50CEF85AC3745F97,
-	U3CFirstHitWhenReadyU3Ed__59_System_Collections_Generic_IEnumeratorU3CSystem_ObjectU3E_get_Current_m7BAD64F69519C913988B106063B834215D0C17B8,
-	U3CFirstHitWhenReadyU3Ed__59_System_Collections_IEnumerator_Reset_m619BDC6E883A8E2FF1ACE2AEE67D9A11F113D343,
-	U3CFirstHitWhenReadyU3Ed__59_System_Collections_IEnumerator_get_Current_mD5B205C005E8BCBD51272EC0AF59F13820EF0E42,
+	U3CDoKickbackAndGameOverU3Ed__74__ctor_m05399775D40DAC8B404E6465F8CD61E80F7A9795,
+	U3CDoKickbackAndGameOverU3Ed__74_System_IDisposable_Dispose_m805053DD22DB1E0BE4C74E4DD48DE90746F6CD11,
+	U3CDoKickbackAndGameOverU3Ed__74_MoveNext_mDA2E1E9A51ED8B902F5173DEDE1636F689F7551D,
+	U3CDoKickbackAndGameOverU3Ed__74_System_Collections_Generic_IEnumeratorU3CSystem_ObjectU3E_get_Current_m52C758FF93883D3CC02B8C4AA1D8C406E9A46C39,
+	U3CDoKickbackAndGameOverU3Ed__74_System_Collections_IEnumerator_Reset_m00946D5187558143E305B37F54191DF20701E65E,
+	U3CDoKickbackAndGameOverU3Ed__74_System_Collections_IEnumerator_get_Current_mA9AC0A25E1625618EF3C4995C41C288CE5BFB6FB,
+	U3CFirstHitWhenReadyU3Ed__67__ctor_mA57E9E191BA84B6E5FCF29A25B0B43694EAAEA89,
+	U3CFirstHitWhenReadyU3Ed__67_System_IDisposable_Dispose_m30B2090AF1054F51E2EA639CAFB240BE3E7DDA90,
+	U3CFirstHitWhenReadyU3Ed__67_MoveNext_m5AC8C794683A838AA31BAA316B0E73C11DC3D9B4,
+	U3CFirstHitWhenReadyU3Ed__67_System_Collections_Generic_IEnumeratorU3CSystem_ObjectU3E_get_Current_mFC470ACC1C926550261DF460C47C7D437C3F8367,
+	U3CFirstHitWhenReadyU3Ed__67_System_Collections_IEnumerator_Reset_m6AF4D31BACAB56F21F8ED1F3B328AF4F7715245A,
+	U3CFirstHitWhenReadyU3Ed__67_System_Collections_IEnumerator_get_Current_mF2F0F2C7A18BC1B8DB26741FE613594F0B804DA4,
 	TreeGenerator_get_IsPulling_m811821C6B2D6B1768E9557953E91A8FEC788BF6E,
 	TreeGenerator_Awake_m30DE0C350E181F46D385ABE623546763FFE0E519,
 	TreeGenerator_Start_mB1D203735FB11094F860AA352CDED28A673B0FD4,
@@ -885,11 +887,13 @@ static Il2CppMethodPointer s_methodPointers[443] =
 	TreeLaunchTester_LaunchFrontAny_m0C0D300D7363E9D6ECD32BDC36A31B93FD7AAED3,
 	TreeLaunchTester_TryLaunch_mB92CAC208D850DA8FA8BDF26D28BCC8F6141F9BF,
 	TreeLaunchTester__ctor_m699BBCF6488F87B920474C012EC2B1EC84753C4E,
-	Vibration_Vibrate_mECBA7685F1028C51C41C1426179393EB1A1EE389,
+	Vibration_Init_mE9369E9F6E42AFD4A3C10890F09478FACD578BAA,
+	Vibration_Vibrate_mD8756FE2552B06B31FEA6BF0A6681FFD63692BB7,
+	Vibration__cctor_m4BA55CC8626C126A8372AB87C49E800C8A37AE04,
 	UnitySourceGeneratedAssemblyMonoScriptTypes_v1_Get_mBEB95BEB954BB63E9710BBC7AD5E78C4CB0A0033,
 	UnitySourceGeneratedAssemblyMonoScriptTypes_v1__ctor_mE70FB23ACC1EA12ABC948AA22C2E78B2D0AA39B1,
 };
-static const int32_t s_InvokerIndices[443] = 
+static const int32_t s_InvokerIndices[445] = 
 {
 	13520,
 	10395,
@@ -924,7 +928,7 @@ static const int32_t s_InvokerIndices[443] =
 	13520,
 	8940,
 	13520,
-	20554,
+	20555,
 	10336,
 	1644,
 	10213,
@@ -938,7 +942,7 @@ static const int32_t s_InvokerIndices[443] =
 	13520,
 	13520,
 	13520,
-	21514,
+	21515,
 	10336,
 	13520,
 	13125,
@@ -972,7 +976,7 @@ static const int32_t s_InvokerIndices[443] =
 	2111,
 	9105,
 	7348,
-	20417,
+	20418,
 	3993,
 	4006,
 	9105,
@@ -987,7 +991,7 @@ static const int32_t s_InvokerIndices[443] =
 	13309,
 	13409,
 	10487,
-	21514,
+	21515,
 	13520,
 	13125,
 	10336,
@@ -1044,7 +1048,7 @@ static const int32_t s_InvokerIndices[443] =
 	13309,
 	13520,
 	13309,
-	21514,
+	21515,
 	8404,
 	13520,
 	13520,
@@ -1078,7 +1082,7 @@ static const int32_t s_InvokerIndices[443] =
 	13309,
 	13309,
 	13520,
-	21514,
+	21515,
 	10336,
 	13520,
 	13125,
@@ -1178,7 +1182,7 @@ static const int32_t s_InvokerIndices[443] =
 	10395,
 	13309,
 	13520,
-	21514,
+	21515,
 	10336,
 	13520,
 	13125,
@@ -1306,7 +1310,7 @@ static const int32_t s_InvokerIndices[443] =
 	2371,
 	13520,
 	13520,
-	21514,
+	21515,
 	13520,
 	13520,
 	13520,
@@ -1331,8 +1335,10 @@ static const int32_t s_InvokerIndices[443] =
 	13520,
 	7405,
 	13520,
-	20961,
-	21535,
+	21515,
+	18908,
+	21515,
+	21536,
 	13520,
 };
 static const Il2CppTokenRangePair s_rgctxIndices[1] = 
@@ -1362,7 +1368,7 @@ IL2CPP_EXTERN_C const Il2CppCodeGenModule g_AssemblyU2DCSharp_CodeGenModule;
 const Il2CppCodeGenModule g_AssemblyU2DCSharp_CodeGenModule = 
 {
 	"Assembly-CSharp.dll",
-	443,
+	445,
 	s_methodPointers,
 	0,
 	NULL,

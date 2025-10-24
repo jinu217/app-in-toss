@@ -3160,7 +3160,7 @@ struct Enumerator_tEBE2FC08BC63FE5F952A4D1EF1CC7DD230042C60  : public RuntimeObj
 	CaptureCollection_t38405272BD6A6DA77CD51487FD39624C6E95CC93* ____collection;
 	int32_t ____index;
 };
-struct U3CFirstHitWhenReadyU3Ed__59_t102894791AFD41338F5ECDF2A07B86619C1D6E50  : public RuntimeObject
+struct U3CFirstHitWhenReadyU3Ed__67_t6CB1008F107E411B85A315AC365FB117E74A49C8  : public RuntimeObject
 {
 	int32_t ___U3CU3E1__state;
 	RuntimeObject* ___U3CU3E2__current;
@@ -19250,7 +19250,7 @@ struct Unit_tAE478BD661DB092BBD04163BD94D5868EB99666F
 {
 	int32_t ___value__;
 };
-struct U3CDoKickbackAndGameOverU3Ed__66_tC994EFE3DF8CEAFE8D0E73B50402FDD86DCBA0FF  : public RuntimeObject
+struct U3CDoKickbackAndGameOverU3Ed__74_t8FE0092F29843966DE6B063DBD5BEDF1FC92D767  : public RuntimeObject
 {
 	int32_t ___U3CU3E1__state;
 	RuntimeObject* ___U3CU3E2__current;
@@ -29444,6 +29444,14 @@ struct ChainSaw_Move_tF883D94E5CF5F48990BC7BEF800715DB9124DB2C  : public MonoBeh
 	float ___coolTime;
 	float ___coolTimer;
 	bool ___isOverhited;
+	float ___quickTapWindow;
+	float ___quickTapMultiplier;
+	float ___quickTapFlatBonus;
+	float ___idleDecayDelay;
+	float ___idleDecayMultiplier;
+	float ___holdElapsed;
+	bool ___wasHolding;
+	float ___timeSinceRelease;
 	float ___kickback;
 	float ___kickbackForce;
 	float ___gameOverDelay;
@@ -32636,6 +32644,7 @@ struct VertexHelper_tB905FCB02AE67CBEE5F265FE37A5938FC5D136FE_StaticFields
 struct Vibration_t7916F940859FB83231F3C6CD2A017D1CA9B9B497_StaticFields
 {
 	AndroidJavaObject_t8FFB930F335C1178405B82AC2BF512BB1EEF9EB0* ___vibrator;
+	int32_t ___sdkInt;
 };
 struct WebRequestUtils_t23F1FB533DBFDA3BE5624D901D535B4C6EFAD443_StaticFields
 {
@@ -38936,9 +38945,9 @@ const Il2CppTypeDefinitionSizes g_typeDefinitionSize7629 = { sizeof(U3CScaleToU3
 IL2CPP_EXTERN_C_CONST Il2CppTypeDefinitionSizes g_typeDefinitionSize7630;
 const Il2CppTypeDefinitionSizes g_typeDefinitionSize7630 = { sizeof(ChainsawAnimator_tF5B88416FC2D07E299790AC7F1213138FD1365D0), -1, 0, 0 };
 IL2CPP_EXTERN_C_CONST Il2CppTypeDefinitionSizes g_typeDefinitionSize7631;
-const Il2CppTypeDefinitionSizes g_typeDefinitionSize7631 = { sizeof(U3CDoKickbackAndGameOverU3Ed__66_tC994EFE3DF8CEAFE8D0E73B50402FDD86DCBA0FF), -1, 0, 0 };
+const Il2CppTypeDefinitionSizes g_typeDefinitionSize7631 = { sizeof(U3CDoKickbackAndGameOverU3Ed__74_t8FE0092F29843966DE6B063DBD5BEDF1FC92D767), -1, 0, 0 };
 IL2CPP_EXTERN_C_CONST Il2CppTypeDefinitionSizes g_typeDefinitionSize7632;
-const Il2CppTypeDefinitionSizes g_typeDefinitionSize7632 = { sizeof(U3CFirstHitWhenReadyU3Ed__59_t102894791AFD41338F5ECDF2A07B86619C1D6E50), -1, 0, 0 };
+const Il2CppTypeDefinitionSizes g_typeDefinitionSize7632 = { sizeof(U3CFirstHitWhenReadyU3Ed__67_t6CB1008F107E411B85A315AC365FB117E74A49C8), -1, 0, 0 };
 IL2CPP_EXTERN_C_CONST Il2CppTypeDefinitionSizes g_typeDefinitionSize7633;
 const Il2CppTypeDefinitionSizes g_typeDefinitionSize7633 = { sizeof(ChainSaw_Move_tF883D94E5CF5F48990BC7BEF800715DB9124DB2C), -1, sizeof(ChainSaw_Move_tF883D94E5CF5F48990BC7BEF800715DB9124DB2C_StaticFields), 0 };
 IL2CPP_EXTERN_C_CONST Il2CppTypeDefinitionSizes g_typeDefinitionSize7634;

@@ -342,8 +342,8 @@ struct U3CDelayedInitU3Ed__11_tB39A565E8445A44000D5FBF646C2712ACD3F553D;
 struct U3CFadeAndSwitchBGMU3Ed__16_t28AD735D28371CA4988AEE396BA6C60CB000169D;
 struct U3CPlayBGM_DelayedU3Ed__14_t19D3E58CC08C5F35FEF8FD2A6DA3A6C95F7EB680;
 struct ButtonClickedEvent_t8EA72E90B3BD1392FB3B3EF167D5121C23569E4C;
-struct U3CDoKickbackAndGameOverU3Ed__66_tC994EFE3DF8CEAFE8D0E73B50402FDD86DCBA0FF;
-struct U3CFirstHitWhenReadyU3Ed__59_t102894791AFD41338F5ECDF2A07B86619C1D6E50;
+struct U3CDoKickbackAndGameOverU3Ed__74_t8FE0092F29843966DE6B063DBD5BEDF1FC92D767;
+struct U3CFirstHitWhenReadyU3Ed__67_t6CB1008F107E411B85A315AC365FB117E74A49C8;
 struct U3CAnimateChainsawU3Ed__14_t06A10F46E4BA59CFC7172B46D46956FED647AC63;
 struct U3CClickScaleEffectU3Ed__15_tB85EA271AE208F179D822D922DDA417666EA95E0;
 struct U3CScaleToU3Ed__16_t7574AAB29F8EBB58B842DF5FDC715D87E726E30E;
@@ -424,10 +424,10 @@ IL2CPP_EXTERN_C RuntimeClass* U3CAnimateChainsawU3Ed__14_t06A10F46E4BA59CFC7172B
 IL2CPP_EXTERN_C RuntimeClass* U3CClickScaleEffectU3Ed__15_tB85EA271AE208F179D822D922DDA417666EA95E0_il2cpp_TypeInfo_var;
 IL2CPP_EXTERN_C RuntimeClass* U3CDeactivateAfterRealtimeU3Ed__22_tC8B54884909D80A65189AEAC51C220DFBE3CE61B_il2cpp_TypeInfo_var;
 IL2CPP_EXTERN_C RuntimeClass* U3CDelayedInitU3Ed__11_tB39A565E8445A44000D5FBF646C2712ACD3F553D_il2cpp_TypeInfo_var;
-IL2CPP_EXTERN_C RuntimeClass* U3CDoKickbackAndGameOverU3Ed__66_tC994EFE3DF8CEAFE8D0E73B50402FDD86DCBA0FF_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* U3CDoKickbackAndGameOverU3Ed__74_t8FE0092F29843966DE6B063DBD5BEDF1FC92D767_il2cpp_TypeInfo_var;
 IL2CPP_EXTERN_C RuntimeClass* U3CFadeAndSwitchBGMU3Ed__16_t28AD735D28371CA4988AEE396BA6C60CB000169D_il2cpp_TypeInfo_var;
 IL2CPP_EXTERN_C RuntimeClass* U3CFadeOutBothU3Ed__17_tA1459563BCBDDAEBF9CBAA440B8F5CEEA1EBEBAE_il2cpp_TypeInfo_var;
-IL2CPP_EXTERN_C RuntimeClass* U3CFirstHitWhenReadyU3Ed__59_t102894791AFD41338F5ECDF2A07B86619C1D6E50_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* U3CFirstHitWhenReadyU3Ed__67_t6CB1008F107E411B85A315AC365FB117E74A49C8_il2cpp_TypeInfo_var;
 IL2CPP_EXTERN_C RuntimeClass* U3CGameOverFlowU3Ed__14_t97271052840ED59958C96152AAAD2E1918CD8D70_il2cpp_TypeInfo_var;
 IL2CPP_EXTERN_C RuntimeClass* U3CGoToHomeWithSoundU3Ed__15_t1CD28425872EAD5279F2B5F28BF5077B1591F136_il2cpp_TypeInfo_var;
 IL2CPP_EXTERN_C RuntimeClass* U3CLoadSceneAfterSoundU3Ed__16_t8F515CA283524DFF1FED3CAC25D3BE95DAED5CA5_il2cpp_TypeInfo_var;
@@ -452,6 +452,7 @@ IL2CPP_EXTERN_C RuntimeClass* UnityAction_1_tDCC99FBA001EBDDF07829A18E8358DF5B87
 IL2CPP_EXTERN_C RuntimeClass* UnityAction_2_t1C08AEB5AA4F72FEFAB7F303E33C8CFFF80A8C3A_il2cpp_TypeInfo_var;
 IL2CPP_EXTERN_C RuntimeClass* UnityAction_t11A1F3B953B365C072A5DCC32677EE1796A962A7_il2cpp_TypeInfo_var;
 IL2CPP_EXTERN_C RuntimeClass* Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2_il2cpp_TypeInfo_var;
+IL2CPP_EXTERN_C RuntimeClass* Vibration_t7916F940859FB83231F3C6CD2A017D1CA9B9B497_il2cpp_TypeInfo_var;
 IL2CPP_EXTERN_C RuntimeClass* WaitForSecondsRealtime_tA8CE0AAB4B0C872B843E7973637037D17682BA01_il2cpp_TypeInfo_var;
 IL2CPP_EXTERN_C RuntimeClass* WaitForSeconds_tF179DF251655B8DF044952E70A60DF4B358A3DD3_il2cpp_TypeInfo_var;
 IL2CPP_EXTERN_C RuntimeClass* WaitUntil_tA1CD487C5811E7C1F8C4ADA85DF5F4EFDC1D41BD_il2cpp_TypeInfo_var;
@@ -672,10 +673,10 @@ IL2CPP_EXTERN_C const RuntimeMethod* U3CAnimateChainsawU3Ed__14_System_Collectio
 IL2CPP_EXTERN_C const RuntimeMethod* U3CClickScaleEffectU3Ed__15_System_Collections_IEnumerator_Reset_m9357D1150FE9A03C92B6640014C3D2B15EA038FB_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* U3CDeactivateAfterRealtimeU3Ed__22_System_Collections_IEnumerator_Reset_m381E9274CE7A7170811892DA444146EAC46C2241_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* U3CDelayedInitU3Ed__11_System_Collections_IEnumerator_Reset_mF6D2C55A00B01CA629BF9414B204826AC7EB6287_RuntimeMethod_var;
-IL2CPP_EXTERN_C const RuntimeMethod* U3CDoKickbackAndGameOverU3Ed__66_System_Collections_IEnumerator_Reset_m9083774ACF22888E2F80B1FBB0367956D5D97510_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* U3CDoKickbackAndGameOverU3Ed__74_System_Collections_IEnumerator_Reset_m00946D5187558143E305B37F54191DF20701E65E_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* U3CFadeAndSwitchBGMU3Ed__16_System_Collections_IEnumerator_Reset_mF62F75F70619094BEED46CE148A7978F890F0DB6_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* U3CFadeOutBothU3Ed__17_System_Collections_IEnumerator_Reset_m39FFC908363171B7B72842265EA6B3B5BFC58B44_RuntimeMethod_var;
-IL2CPP_EXTERN_C const RuntimeMethod* U3CFirstHitWhenReadyU3Ed__59_System_Collections_IEnumerator_Reset_m619BDC6E883A8E2FF1ACE2AEE67D9A11F113D343_RuntimeMethod_var;
+IL2CPP_EXTERN_C const RuntimeMethod* U3CFirstHitWhenReadyU3Ed__67_System_Collections_IEnumerator_Reset_m6AF4D31BACAB56F21F8ED1F3B328AF4F7715245A_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* U3CGameOverFlowU3Ed__14_System_Collections_IEnumerator_Reset_m514068391625A5DBE146D7CC718B2E8FD6754AE0_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* U3CLoadSceneAfterSoundU3Ed__16_System_Collections_IEnumerator_Reset_m33F5827021D412B66CDEFFBC8C06B74B96F28001_RuntimeMethod_var;
 IL2CPP_EXTERN_C const RuntimeMethod* U3CLoadSceneCoroutineU3Ed__69_System_Collections_IEnumerator_Reset_mA7460368156CF6DCA23E097316DBBA130CC9AE83_RuntimeMethod_var;
@@ -971,7 +972,7 @@ struct U3CPlayBGM_DelayedU3Ed__14_t19D3E58CC08C5F35FEF8FD2A6DA3A6C95F7EB680  : p
 	BGMManager_tAC12D03592C5AEFC175199DBA4598C8F672EBC1F* ___U3CU3E4__this;
 	String_t* ___sceneName;
 };
-struct U3CFirstHitWhenReadyU3Ed__59_t102894791AFD41338F5ECDF2A07B86619C1D6E50  : public RuntimeObject
+struct U3CFirstHitWhenReadyU3Ed__67_t6CB1008F107E411B85A315AC365FB117E74A49C8  : public RuntimeObject
 {
 	int32_t ___U3CU3E1__state;
 	RuntimeObject* ___U3CU3E2__current;
@@ -1920,7 +1921,7 @@ struct WaitTimeoutMode_t5D7F389ED6302E051DC1078BEE2A96815706E615
 struct ButtonClickedEvent_t8EA72E90B3BD1392FB3B3EF167D5121C23569E4C  : public UnityEvent_tDC2C3548799DBC91D1E3F3DE60083A66F4751977
 {
 };
-struct U3CDoKickbackAndGameOverU3Ed__66_tC994EFE3DF8CEAFE8D0E73B50402FDD86DCBA0FF  : public RuntimeObject
+struct U3CDoKickbackAndGameOverU3Ed__74_t8FE0092F29843966DE6B063DBD5BEDF1FC92D767  : public RuntimeObject
 {
 	int32_t ___U3CU3E1__state;
 	RuntimeObject* ___U3CU3E2__current;
@@ -2727,6 +2728,14 @@ struct ChainSaw_Move_tF883D94E5CF5F48990BC7BEF800715DB9124DB2C  : public MonoBeh
 	float ___coolTime;
 	float ___coolTimer;
 	bool ___isOverhited;
+	float ___quickTapWindow;
+	float ___quickTapMultiplier;
+	float ___quickTapFlatBonus;
+	float ___idleDecayDelay;
+	float ___idleDecayMultiplier;
+	float ___holdElapsed;
+	bool ___wasHolding;
+	float ___timeSinceRelease;
 	float ___kickback;
 	float ___kickbackForce;
 	float ___gameOverDelay;
@@ -4087,7 +4096,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* ChainSaw_Move_FirstHitWhenRead
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Tree__ApplyChainsawDamage_mCD76942CE412712133108F28A87B16A440D23F74 (Tree__tFA987F454753111B5A228B5494D77012BF1E0C67* __this, float ___0_amount, const RuntimeMethod* method) ;
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR bool InteractableObject_get_IsAlive_m369CD18BA8EDA8C6845BEF5BD867C2735516206D_inline (InteractableObject_t5F65496032EB44595210068415BCC65C149B4181* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ChainSaw_Move_ActivateTreeEffect_mBE578874D4AF150CB44E3266D565B48177F36F7C (ChainSaw_Move_tF883D94E5CF5F48990BC7BEF800715DB9124DB2C* __this, bool ___0_ISHOLDING, bool ___1_goRight, const RuntimeMethod* method) ;
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CFirstHitWhenReadyU3Ed__59__ctor_mBD2EA351274A5EDD5C8D3DC3010E9F030B0CED8D (U3CFirstHitWhenReadyU3Ed__59_t102894791AFD41338F5ECDF2A07B86619C1D6E50* __this, int32_t ___0_U3CU3E1__state, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CFirstHitWhenReadyU3Ed__67__ctor_mA57E9E191BA84B6E5FCF29A25B0B43694EAAEA89 (U3CFirstHitWhenReadyU3Ed__67_t6CB1008F107E411B85A315AC365FB117E74A49C8* __this, int32_t ___0_U3CU3E1__state, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeAnimatorController_t6F7C753402B42EC23C163099CF935C5E0D7A7254* Animator_get_runtimeAnimatorController_mE10F46F893A630D1AE846EF66DC2769E3ECE5AB8 (Animator_t8A52E42AE54F76681838FE9E632683EF3952E883* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR AnimationClipU5BU5D_t48CE1A495BA95608745A065C735F2D5BB8DE5A0F* RuntimeAnimatorController_get_animationClips_mA8F51FF202C2C41A3E9C5366ABDEE35EDFBE8F93 (RuntimeAnimatorController_t6F7C753402B42EC23C163099CF935C5E0D7A7254* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* String_ToLowerInvariant_mBE32C93DE27C5353FEA3FA654FC1DDBE3D0EB0F2 (String_t* __this, const RuntimeMethod* method) ;
@@ -4149,7 +4158,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector3_t24C512C7B96BBABAD472002D
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 Vector3_get_normalized_m736BBF65D5CDA7A18414370D15B4DFCC1E466F07_inline (Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* ChainSaw_Move_DoKickbackAndGameOver_mF055614BC4FE05282853C3D65F05F73C37A00328 (ChainSaw_Move_tF883D94E5CF5F48990BC7BEF800715DB9124DB2C* __this, Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 ___0_direction, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ChainSaw_Move_TriggerOverhit_m3A1191DFFA4006E36D8567B90020AC385E1CE36A (ChainSaw_Move_tF883D94E5CF5F48990BC7BEF800715DB9124DB2C* __this, const RuntimeMethod* method) ;
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CDoKickbackAndGameOverU3Ed__66__ctor_m7B40CEE865A143EB0260CFA9DEDFE82DD0DDC114 (U3CDoKickbackAndGameOverU3Ed__66_tC994EFE3DF8CEAFE8D0E73B50402FDD86DCBA0FF* __this, int32_t ___0_U3CU3E1__state, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CDoKickbackAndGameOverU3Ed__74__ctor_m05399775D40DAC8B404E6465F8CD61E80F7A9795 (U3CDoKickbackAndGameOverU3Ed__74_t8FE0092F29843966DE6B063DBD5BEDF1FC92D767* __this, int32_t ___0_U3CU3E1__state, const RuntimeMethod* method) ;
 inline bool List_1_Remove_m7A8C3854B9EA690D94C1FE72C8AE8D36879742E0 (List_1_t7EECB4E7B1D0455D3404500CED8011EECF671834* __this, Tree__tFA987F454753111B5A228B5494D77012BF1E0C67* ___0_item, const RuntimeMethod* method)
 {
 	return ((  bool (*) (List_1_t7EECB4E7B1D0455D3404500CED8011EECF671834*, Tree__tFA987F454753111B5A228B5494D77012BF1E0C67*, const RuntimeMethod*))List_1_Remove_m4DFA48F4CEB9169601E75FC28517C5C06EFA5AD7_gshared)(__this, ___0_item, method);
@@ -4394,7 +4403,7 @@ inline TreeSO_tDE74CE7013A4DB01DBCF79961BFB3B03257A20A3* Resources_Load_TisTreeS
 	return ((  TreeSO_tDE74CE7013A4DB01DBCF79961BFB3B03257A20A3* (*) (String_t*, const RuntimeMethod*))Resources_Load_TisRuntimeObject_mD1AF6299B14F87ED1D1A6199A51480919F7C79D7_gshared)(___0_path, method);
 }
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void InteractableObject_OnDisable_m60911BA36F91161B854010A1E37FE53A3D86A5AF (InteractableObject_t5F65496032EB44595210068415BCC65C149B4181* __this, const RuntimeMethod* method) ;
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Vibration_Vibrate_mECBA7685F1028C51C41C1426179393EB1A1EE389 (int64_t ___0_durationMs, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Vibration_Vibrate_mD8756FE2552B06B31FEA6BF0A6681FFD63692BB7 (int64_t ___0_durationMs, int32_t ___1_amplitude, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GameManager_AddScore_m7F9C51FCFD3F61B8B6970D9D09D812790371B143 (GameManager_tFE129A0017AF5BBD30FDCD4403B9CCEAE064C6B6* __this, int32_t ___0_amount, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void GameManager_AddCoin_mBC1D686E569EE5A3E32D58B86C8B59F5105C7FDC (GameManager_tFE129A0017AF5BBD30FDCD4403B9CCEAE064C6B6* __this, int32_t ___0_amount, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PlayerPrefs_Save_m82567E045D69C838112EA204B60C144D4C1EA3AE (const RuntimeMethod* method) ;
@@ -5823,24 +5832,24 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ChainSaw_Move_Start_mFB840C3388D3B6897CB
 	}
 	int32_t V_0 = 0;
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:99>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:108>
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_0;
 		L_0 = Component_get_transform_m2919A1D81931E6932C7F06D4C2F0AB8DDA9A5371(__this, NULL);
 		NullCheck(L_0);
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_1;
 		L_1 = Transform_get_position_m69CD5FA214FDAE7BB701552943674846C220FDE1(L_0, NULL);
 		__this->___originPos = L_1;
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:100>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:109>
 		GameManager_tFE129A0017AF5BBD30FDCD4403B9CCEAE064C6B6* L_2;
 		L_2 = Singleton_1_get_Instance_m060D1CEFD55FBAA504AEB5D7B2AC01AD3E3F3B47(Singleton_1_get_Instance_m060D1CEFD55FBAA504AEB5D7B2AC01AD3E3F3B47_RuntimeMethod_var);
 		__this->___gameManager = L_2;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___gameManager), (void*)L_2);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:101>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:110>
 		SpriteRenderer_t1DD7FE258F072E1FA87D6577BA27225892B8047B* L_3;
 		L_3 = Component_GetComponent_TisSpriteRenderer_t1DD7FE258F072E1FA87D6577BA27225892B8047B_m6181F10C09FC1650DAE0EF2308D344A2F170AA45(__this, Component_GetComponent_TisSpriteRenderer_t1DD7FE258F072E1FA87D6577BA27225892B8047B_m6181F10C09FC1650DAE0EF2308D344A2F170AA45_RuntimeMethod_var);
 		__this->___spriteRenderer = L_3;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___spriteRenderer), (void*)L_3);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:102>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:111>
 		Animator_t8A52E42AE54F76681838FE9E632683EF3952E883* L_4 = __this->___chainsawAnimator;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_5;
@@ -5851,7 +5860,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ChainSaw_Move_Start_mFB840C3388D3B6897CB
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:102>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:111>
 		Animator_t8A52E42AE54F76681838FE9E632683EF3952E883* L_6;
 		L_6 = Component_GetComponent_TisAnimator_t8A52E42AE54F76681838FE9E632683EF3952E883_m1C9FCB4BBE56BEC6BDEF6E4BA1E5DFF91614D7CE(__this, Component_GetComponent_TisAnimator_t8A52E42AE54F76681838FE9E632683EF3952E883_m1C9FCB4BBE56BEC6BDEF6E4BA1E5DFF91614D7CE_RuntimeMethod_var);
 		__this->___chainsawAnimator = L_6;
@@ -5860,9 +5869,9 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ChainSaw_Move_Start_mFB840C3388D3B6897CB
 
 IL_0042:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:103>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:112>
 		ChainSaw_Move_ApplyBonusesFromGameManager_m30F10703660DDD7A1316F7E75664D17CC3ADDBF4(__this, NULL);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:105>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:114>
 		GameManager_tFE129A0017AF5BBD30FDCD4403B9CCEAE064C6B6* L_7 = __this->___gameManager;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_8;
@@ -5895,7 +5904,7 @@ IL_0042:
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:106>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:115>
 		SpriteRenderer_t1DD7FE258F072E1FA87D6577BA27225892B8047B* L_14 = __this->___spriteRenderer;
 		GameManager_tFE129A0017AF5BBD30FDCD4403B9CCEAE064C6B6* L_15 = __this->___gameManager;
 		NullCheck(L_15);
@@ -5906,11 +5915,11 @@ IL_0042:
 
 IL_008a:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:108>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:117>
 		ChainSaw_Move_InitOverrideKeys_m147C6FD3A1AAAEBC1032821466550FFFD212FDB8(__this, NULL);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:110>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:119>
 		V_0 = 0;
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:111>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:120>
 		GameManager_tFE129A0017AF5BBD30FDCD4403B9CCEAE064C6B6* L_17 = __this->___gameManager;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_18;
@@ -5933,7 +5942,7 @@ IL_008a:
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:112>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:121>
 		GameManager_tFE129A0017AF5BBD30FDCD4403B9CCEAE064C6B6* L_22 = __this->___gameManager;
 		NullCheck(L_22);
 		Sprite_tAFF74BC83CD68037494CB0B4F28CBDF8971CAB99* L_23 = L_22->___currentSkin;
@@ -5948,10 +5957,10 @@ IL_008a:
 
 IL_00c7:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:114>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:123>
 		int32_t L_26 = V_0;
 		ChainSaw_Move_ApplyGrade_mF05456DE59CABBE9FC34485472E31601B6DB27F8(__this, L_26, NULL);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:115>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:124>
 		return;
 	}
 }
@@ -5965,7 +5974,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ChainSaw_Move_ApplyBonusesFromGameManage
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:119>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:128>
 		GameManager_tFE129A0017AF5BBD30FDCD4403B9CCEAE064C6B6* L_0 = __this->___gameManager;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_1;
@@ -5976,56 +5985,56 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ChainSaw_Move_ApplyBonusesFromGameManage
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:119>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:128>
 		return;
 	}
 
 IL_000e:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:120>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:129>
 		float L_2 = __this->___damage;
 		GameManager_tFE129A0017AF5BBD30FDCD4403B9CCEAE064C6B6* L_3 = __this->___gameManager;
 		NullCheck(L_3);
 		float L_4;
 		L_4 = GameManager_get_damageBonus_m4F36109EF8B9AACA41CFC0C7ADC6BCFE3DAB2989(L_3, NULL);
 		__this->___damage = ((float)il2cpp_codegen_add(L_2, L_4));
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:121>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:130>
 		float L_5 = __this->___attackspeed;
 		GameManager_tFE129A0017AF5BBD30FDCD4403B9CCEAE064C6B6* L_6 = __this->___gameManager;
 		NullCheck(L_6);
 		float L_7;
 		L_7 = GameManager_get_attackSpeedBonus_mDC9D99754288B6E06F7E7D8A6B31DFE2A4C22065(L_6, NULL);
 		__this->___attackspeed = ((float)il2cpp_codegen_subtract(L_5, L_7));
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:122>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:131>
 		float L_8 = __this->___maxOverhit;
 		GameManager_tFE129A0017AF5BBD30FDCD4403B9CCEAE064C6B6* L_9 = __this->___gameManager;
 		NullCheck(L_9);
 		float L_10;
 		L_10 = GameManager_get_overhitBonus_mFFCAD32D50D98FDC85A71F44837FA7C112FC8AB3(L_9, NULL);
 		__this->___maxOverhit = ((float)il2cpp_codegen_add(L_8, L_10));
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:123>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:132>
 		float L_11 = __this->___kickback;
 		GameManager_tFE129A0017AF5BBD30FDCD4403B9CCEAE064C6B6* L_12 = __this->___gameManager;
 		NullCheck(L_12);
 		float L_13;
 		L_13 = GameManager_get_kickbackBonus_mB58578C56DE2EE513692B02CCAC4E5ED07F39D5B(L_12, NULL);
 		__this->___kickback = ((float)il2cpp_codegen_subtract(L_11, L_13));
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:125>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:134>
 		float L_14 = __this->___attackspeed;
 		float L_15;
 		L_15 = Mathf_Max_mF5379E63D2BBAC76D090748695D833934F8AD051_inline((0.00999999978f), L_14, NULL);
 		__this->___attackspeed = L_15;
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:126>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:135>
 		float L_16 = __this->___maxOverhit;
 		float L_17;
 		L_17 = Mathf_Max_mF5379E63D2BBAC76D090748695D833934F8AD051_inline((0.0f), L_16, NULL);
 		__this->___maxOverhit = L_17;
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:127>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:136>
 		float L_18 = __this->___kickback;
 		float L_19;
 		L_19 = Mathf_Clamp_mEB9AEA827D27D20FCC787F7375156AF46BB12BBF_inline(L_18, (0.0f), (100.0f), NULL);
 		__this->___kickback = L_19;
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:128>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:137>
 		return;
 	}
 }
@@ -6047,7 +6056,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ChainSaw_Move_ActivateTreeEffect_mBE5788
 	Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 G_B4_0;
 	memset((&G_B4_0), 0, sizeof(G_B4_0));
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:132>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:141>
 		bool L_0 = ___0_ISHOLDING;
 		if (!L_0)
 		{
@@ -6055,7 +6064,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ChainSaw_Move_ActivateTreeEffect_mBE5788
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:134>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:143>
 		bool L_1 = ___1_goRight;
 		if (L_1)
 		{
@@ -6083,7 +6092,7 @@ IL_0016:
 IL_0021:
 	{
 		V_0 = G_B4_0;
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:135>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:144>
 		List_1_t7BE9C297880B5B41D1E6B89174D4394BF535D206* L_6 = __this->___treeHitParticles;
 		if (!L_6)
 		{
@@ -6111,7 +6120,7 @@ IL_0021:
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:137>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:146>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_11 = __this->___currTreeHitParticle;
 		NullCheck(L_11);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_12;
@@ -6119,16 +6128,16 @@ IL_0021:
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_13 = V_0;
 		NullCheck(L_12);
 		Transform_set_position_mA1A817124BB41B685043DED2A9BA48CDF37C4156(L_12, L_13, NULL);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:138>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:147>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_14 = __this->___currTreeHitParticle;
 		NullCheck(L_14);
 		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_14, (bool)1, NULL);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:139>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:148>
 		double L_15 = __this->___timer;
 		float L_16;
 		L_16 = Time_get_deltaTime_mC3195000401F0FD167DD2F948FD2BC58330D0865(NULL);
 		__this->___timer = ((double)il2cpp_codegen_add(L_15, ((double)L_16)));
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:140>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:149>
 		double L_17 = __this->___timer;
 		float L_18 = __this->___treeEffectChangeDelay;
 		if ((!(((double)L_17) >= ((double)((double)L_18)))))
@@ -6137,21 +6146,21 @@ IL_0021:
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:142>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:151>
 		List_1_t7BE9C297880B5B41D1E6B89174D4394BF535D206* L_19 = __this->___treeHitParticles;
 		int32_t L_20 = __this->___treeEffectIndex;
 		NullCheck(L_19);
 		Sprite_tAFF74BC83CD68037494CB0B4F28CBDF8971CAB99* L_21;
 		L_21 = List_1_get_Item_m9F1FC9C6704A2B80B7E5AD5B3A8C88FAF4D55354(L_19, L_20, List_1_get_Item_m9F1FC9C6704A2B80B7E5AD5B3A8C88FAF4D55354_RuntimeMethod_var);
 		V_1 = L_21;
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:143>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:152>
 		int32_t L_22 = __this->___treeEffectIndex;
 		List_1_t7BE9C297880B5B41D1E6B89174D4394BF535D206* L_23 = __this->___treeHitParticles;
 		NullCheck(L_23);
 		int32_t L_24;
 		L_24 = List_1_get_Count_mF949A7522EA5DF1109EDAD6E4D8454EFDC54B63F_inline(L_23, List_1_get_Count_mF949A7522EA5DF1109EDAD6E4D8454EFDC54B63F_RuntimeMethod_var);
 		__this->___treeEffectIndex = ((int32_t)(((int32_t)il2cpp_codegen_add(L_22, 1))%L_24));
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:144>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:153>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_25 = __this->___currTreeHitParticle;
 		NullCheck(L_25);
 		SpriteRenderer_t1DD7FE258F072E1FA87D6577BA27225892B8047B* L_26;
@@ -6159,16 +6168,16 @@ IL_0021:
 		Sprite_tAFF74BC83CD68037494CB0B4F28CBDF8971CAB99* L_27 = V_1;
 		NullCheck(L_26);
 		SpriteRenderer_set_sprite_m7B176E33955108C60CAE21DFC153A0FAC674CB53(L_26, L_27, NULL);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:145>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:154>
 		__this->___timer = (0.0);
 		return;
 	}
 
 IL_00db:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:151>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:160>
 		__this->___timer = (0.0);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:152>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:161>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_28 = __this->___currTreeHitParticle;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_29;
@@ -6179,7 +6188,7 @@ IL_00db:
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:154>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:163>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_30 = __this->___currTreeHitParticle;
 		NullCheck(L_30);
 		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_30, (bool)0, NULL);
@@ -6187,7 +6196,7 @@ IL_00db:
 
 IL_0104:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:157>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:166>
 		return;
 	}
 }
@@ -6211,12 +6220,15 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ChainSaw_Move_Update_m9121CE7DE52529B729
 	Touch_t03E51455ED508492B3F278903A0114FA0E87B417 V_5;
 	memset((&V_5), 0, sizeof(V_5));
 	float V_6 = 0.0f;
+	float V_7 = 0.0f;
+	float V_8 = 0.0f;
+	float V_9 = 0.0f;
 	float G_B10_0 = 0.0f;
 	int32_t G_B22_0 = 0;
-	Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 G_B44_0;
-	memset((&G_B44_0), 0, sizeof(G_B44_0));
+	Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 G_B55_0;
+	memset((&G_B55_0), 0, sizeof(G_B55_0));
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:161>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:170>
 		bool L_0 = __this->___isGameOver;
 		if (!L_0)
 		{
@@ -6224,18 +6236,18 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ChainSaw_Move_Update_m9121CE7DE52529B729
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:163>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:172>
 		BackgroundManager_tF7A832AE2AAAB8B7AAE58992B00BA51EF459D7EB* L_1;
 		L_1 = Singleton_1_get_Instance_m9DA7CB3CE71E5A86F1F3EE29AB41FD58513E4737(Singleton_1_get_Instance_m9DA7CB3CE71E5A86F1F3EE29AB41FD58513E4737_RuntimeMethod_var);
 		NullCheck(L_1);
 		BackgroundManager_UpdateBackgroundState_m4F66254B2B45C0321D55D8FD9152C6CC942AFE6A(L_1, (bool)0, NULL);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:164>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:173>
 		return;
 	}
 
 IL_0014:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:166>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:175>
 		float L_2;
 		L_2 = Time_get_timeScale_m1F45A413D4EEA08B1E0988022512C137F6C1E616(NULL);
 		if ((!(((float)L_2) == ((float)(0.0f)))))
@@ -6244,13 +6256,13 @@ IL_0014:
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:166>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:175>
 		return;
 	}
 
 IL_0021:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:167>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:176>
 		GameOverManager_t9CE15CF06900552817539FFD96D3D9FAAEFBA4D8* L_3 = ((GameOverManager_t9CE15CF06900552817539FFD96D3D9FAAEFBA4D8_StaticFields*)il2cpp_codegen_static_fields_for(GameOverManager_t9CE15CF06900552817539FFD96D3D9FAAEFBA4D8_il2cpp_TypeInfo_var))->___Instance;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_4;
@@ -6273,13 +6285,13 @@ IL_0021:
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:168>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:177>
 		return;
 	}
 
 IL_0040:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:169>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:179>
 		float L_8 = __this->___maxOverhit;
 		if ((((float)L_8) <= ((float)(0.0f))))
 		{
@@ -6302,11 +6314,11 @@ IL_0061:
 
 IL_0066:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:170>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:180>
 		float L_12;
 		L_12 = Mathf_Clamp01_mA7E048DBDA832D399A581BE4D6DED9FA44CE0F14_inline(((float)(((float)il2cpp_codegen_subtract(G_B10_0, (0.5f)))/(0.5f))), NULL);
 		V_0 = L_12;
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:171>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:181>
 		SpriteRenderer_t1DD7FE258F072E1FA87D6577BA27225892B8047B* L_13 = __this->___spriteRenderer;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_14;
@@ -6317,7 +6329,7 @@ IL_0066:
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:171>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:181>
 		SpriteRenderer_t1DD7FE258F072E1FA87D6577BA27225892B8047B* L_15 = __this->___spriteRenderer;
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_16;
 		L_16 = Color_get_white_m068F5AF879B0FCA584E3693F762EA41BB65532C6_inline(NULL);
@@ -6332,7 +6344,7 @@ IL_0066:
 
 IL_00a0:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:173>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:183>
 		bool L_20 = __this->___isOverhited;
 		if (!L_20)
 		{
@@ -6340,7 +6352,7 @@ IL_00a0:
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:175>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:185>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_21 = __this->___currentSmoke;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_22;
@@ -6351,13 +6363,13 @@ IL_00a0:
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:175>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:185>
 		ChainSaw_Move_ShowSmoke_m714037068747A60B1CFA55273EE4FB23EF724876(__this, NULL);
 	}
 
 IL_00bf:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:177>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:186>
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_23;
 		L_23 = Component_get_transform_m2919A1D81931E6932C7F06D4C2F0AB8DDA9A5371(__this, NULL);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_24;
@@ -6373,14 +6385,14 @@ IL_00bf:
 		L_29 = Vector3_MoveTowards_m0363264647799F3173AC37F8E819F98298249B08_inline(L_25, L_26, ((float)il2cpp_codegen_multiply(L_27, L_28)), NULL);
 		NullCheck(L_23);
 		Transform_set_position_mA1A817124BB41B685043DED2A9BA48CDF37C4156(L_23, L_29, NULL);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:178>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:187>
 		ChainSaw_Move_SetClicked_mFDD88943D91804BEF5447358B9393FF9890284D3(__this, (bool)0, NULL);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:179>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:188>
 		float L_30 = __this->___coolTimer;
 		float L_31;
 		L_31 = Time_get_deltaTime_mC3195000401F0FD167DD2F948FD2BC58330D0865(NULL);
 		__this->___coolTimer = ((float)il2cpp_codegen_add(L_30, L_31));
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:180>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:189>
 		float L_32 = __this->___coolTimer;
 		float L_33 = __this->___coolTime;
 		if ((!(((float)L_32) >= ((float)L_33))))
@@ -6389,29 +6401,29 @@ IL_00bf:
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:182>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:191>
 		__this->___isOverhited = (bool)0;
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:183>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:192>
 		__this->___coolTimer = (0.0f);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:184>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:193>
 		__this->___overhit = (0.0f);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:185>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:194>
 		ChainSaw_Move_HideSmoke_mB69C45F87D20684AAC57891075134731CF1ED826(__this, NULL);
 	}
 
 IL_0136:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:187>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:196>
 		return;
 	}
 
 IL_0137:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:190>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:199>
 		V_1 = (bool)0;
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:191>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:200>
 		V_2 = (bool)0;
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:193>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:202>
 		int32_t L_34;
 		L_34 = Input_get_touchCount_m057388BFC67A0F4CA53764B1022867ED81D01E39(NULL);
 		if ((((int32_t)L_34) <= ((int32_t)0)))
@@ -6420,11 +6432,11 @@ IL_0137:
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:195>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:204>
 		Touch_t03E51455ED508492B3F278903A0114FA0E87B417 L_35;
 		L_35 = Input_GetTouch_m75D99FE801A94279874FA8DC6B6ADAD35F5123B1(0, NULL);
 		V_5 = L_35;
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:196>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:205>
 		int32_t L_36;
 		L_36 = Touch_get_phase_mB82409FB2BE1C32ABDBA6A72E52A099D28AB70B0((&V_5), NULL);
 		if ((((int32_t)L_36) == ((int32_t)3)))
@@ -6447,7 +6459,7 @@ IL_0164:
 IL_0165:
 	{
 		V_1 = (bool)G_B22_0;
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:197>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:206>
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_38;
 		L_38 = Touch_get_position_m41B9EB0F3F3E1BE98CEB388253A9E31979CB964A((&V_5), NULL);
 		float L_39 = L_38.___x;
@@ -6459,7 +6471,7 @@ IL_0165:
 
 IL_0186:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:199>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:208>
 		bool L_41;
 		L_41 = Input_GetMouseButton_m4995DD4A2D4F916565C1B1B5AAF7DF17C126B3EA(0, NULL);
 		if (!L_41)
@@ -6468,11 +6480,11 @@ IL_0186:
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:201>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:210>
 		int32_t L_42;
 		L_42 = Screen_get_height_m01A3102DE71EE1FBEA51D09D6B0261CF864FE8F9(NULL);
 		V_6 = ((float)il2cpp_codegen_multiply(((float)L_42), (0.800000012f)));
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:202>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:211>
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_43;
 		L_43 = Input_get_mousePosition_mFF21FBD2647DAE2A23BD4C45571CA95D05A0A42C(NULL);
 		float L_44 = L_43.___y;
@@ -6483,9 +6495,9 @@ IL_0186:
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:204>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:213>
 		V_1 = (bool)1;
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:205>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:214>
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_46;
 		L_46 = Input_get_mousePosition_mFF21FBD2647DAE2A23BD4C45571CA95D05A0A42C(NULL);
 		float L_47 = L_46.___x;
@@ -6496,19 +6508,21 @@ IL_0186:
 
 IL_01c8:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:209>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:218>
 		bool L_49 = V_1;
 		if (!L_49)
 		{
-			goto IL_0226;
+			goto IL_0234;
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:211>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:220>
+		__this->___timeSinceRelease = (0.0f);
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:222>
 		bool L_50 = __this->___isPlayingChainsawSound;
 		if (L_50)
 		{
-			goto IL_026d;
+			goto IL_028d;
 		}
 	}
 	{
@@ -6518,7 +6532,7 @@ IL_01c8:
 		L_52 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_51, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
 		if (!L_52)
 		{
-			goto IL_026d;
+			goto IL_028d;
 		}
 	}
 	{
@@ -6528,355 +6542,491 @@ IL_01c8:
 		L_54 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_53, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
 		if (!L_54)
 		{
-			goto IL_026d;
+			goto IL_028d;
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:213>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:224>
 		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_55 = __this->___audioSource;
 		AudioClip_t5D272C4EB4F2D3ED49F1C346DEA373CF6D585F20* L_56 = __this->___ChainsawLoadingSound;
 		NullCheck(L_55);
 		AudioSource_set_clip_mFF441895E274286C88D9C75ED5CA1B1B39528D70(L_55, L_56, NULL);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:214>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:225>
 		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_57 = __this->___audioSource;
 		NullCheck(L_57);
 		AudioSource_set_loop_m834A590939D8456008C0F897FD80B0ECFFB7FE56(L_57, (bool)1, NULL);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:215>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:226>
 		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_58 = __this->___audioSource;
 		NullCheck(L_58);
 		AudioSource_Play_m95DF07111C61D0E0F00257A00384D31531D590C3(L_58, NULL);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:216>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:227>
 		__this->___isPlayingChainsawSound = (bool)1;
-		goto IL_026d;
+		goto IL_028d;
 	}
 
-IL_0226:
+IL_0234:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:221>
-		bool L_59 = __this->___isPlayingChainsawSound;
-		if (!L_59)
-		{
-			goto IL_026d;
-		}
-	}
-	{
-		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_60 = __this->___audioSource;
-		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
-		bool L_61;
-		L_61 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_60, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:232>
+		float L_59 = __this->___timeSinceRelease;
+		float L_60;
+		L_60 = Time_get_deltaTime_mC3195000401F0FD167DD2F948FD2BC58330D0865(NULL);
+		__this->___timeSinceRelease = ((float)il2cpp_codegen_add(L_59, L_60));
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:234>
+		bool L_61 = __this->___isPlayingChainsawSound;
 		if (!L_61)
 		{
-			goto IL_026d;
+			goto IL_028d;
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:223>
 		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_62 = __this->___audioSource;
-		NullCheck(L_62);
-		AudioSource_Stop_m318F17F17A147C77FF6E0A5A7A6BE057DB90F537(L_62, NULL);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:224>
-		__this->___isPlayingChainsawSound = (bool)0;
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:225>
-		AudioClip_t5D272C4EB4F2D3ED49F1C346DEA373CF6D585F20* L_63 = __this->___ChainsawButtonUpSound;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
-		bool L_64;
-		L_64 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_63, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
-		if (!L_64)
+		bool L_63;
+		L_63 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_62, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
+		if (!L_63)
 		{
-			goto IL_026d;
+			goto IL_028d;
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:226>
-		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_65 = __this->___audioSource;
-		AudioClip_t5D272C4EB4F2D3ED49F1C346DEA373CF6D585F20* L_66 = __this->___ChainsawButtonUpSound;
-		NullCheck(L_65);
-		AudioSource_PlayOneShot_m098BCAE084AABB128BB19ED805D2D985E7B75112(L_65, L_66, NULL);
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:236>
+		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_64 = __this->___audioSource;
+		NullCheck(L_64);
+		AudioSource_Stop_m318F17F17A147C77FF6E0A5A7A6BE057DB90F537(L_64, NULL);
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:237>
+		__this->___isPlayingChainsawSound = (bool)0;
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:238>
+		AudioClip_t5D272C4EB4F2D3ED49F1C346DEA373CF6D585F20* L_65 = __this->___ChainsawButtonUpSound;
+		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
+		bool L_66;
+		L_66 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_65, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
+		if (!L_66)
+		{
+			goto IL_028d;
+		}
+	}
+	{
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:239>
+		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_67 = __this->___audioSource;
+		AudioClip_t5D272C4EB4F2D3ED49F1C346DEA373CF6D585F20* L_68 = __this->___ChainsawButtonUpSound;
+		NullCheck(L_67);
+		AudioSource_PlayOneShot_m098BCAE084AABB128BB19ED805D2D985E7B75112(L_67, L_68, NULL);
 	}
 
-IL_026d:
+IL_028d:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:230>
-		bool L_67 = V_1;
-		ChainSaw_Move_SetClicked_mFDD88943D91804BEF5447358B9393FF9890284D3(__this, L_67, NULL);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:232>
-		bool L_68 = V_1;
-		if (!L_68)
-		{
-			goto IL_02dc;
-		}
-	}
-	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:234>
-		float L_69 = __this->___overhit;
-		float L_70 = __this->___overhitRate;
-		float L_71;
-		L_71 = Time_get_deltaTime_mC3195000401F0FD167DD2F948FD2BC58330D0865(NULL);
-		__this->___overhit = ((float)il2cpp_codegen_add(L_69, ((float)il2cpp_codegen_multiply(((float)il2cpp_codegen_multiply(L_70, L_71)), (2.0f)))));
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:235>
-		float L_72 = __this->___overhit;
-		float L_73 = __this->___maxOverhit;
-		float L_74;
-		L_74 = Mathf_Min_m747CA71A9483CDB394B13BD0AD048EE17E48FFE4_inline(L_72, L_73, NULL);
-		__this->___overhit = L_74;
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:238>
-		float L_75 = __this->___overhit;
-		float L_76 = __this->___maxOverhit;
-		if ((!(((float)L_75) >= ((float)L_76))))
-		{
-			goto IL_031c;
-		}
-	}
-	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:240>
-		__this->___isOverhited = (bool)1;
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:241>
-		ChainSaw_Move_SetClicked_mFDD88943D91804BEF5447358B9393FF9890284D3(__this, (bool)0, NULL);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:242>
-		ChainSaw_Move_ShowSmoke_m714037068747A60B1CFA55273EE4FB23EF724876(__this, NULL);
 		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:243>
-		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_77 = __this->___currTreeHitParticle;
-		NullCheck(L_77);
-		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_77, (bool)0, NULL);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:244>
+		bool L_69 = V_1;
+		ChainSaw_Move_SetClicked_mFDD88943D91804BEF5447358B9393FF9890284D3(__this, L_69, NULL);
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:246>
+		bool L_70 = V_1;
+		if (!L_70)
+		{
+			goto IL_0322;
+		}
+	}
+	{
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:248>
+		float L_71 = __this->___holdElapsed;
+		float L_72;
+		L_72 = Time_get_deltaTime_mC3195000401F0FD167DD2F948FD2BC58330D0865(NULL);
+		__this->___holdElapsed = ((float)il2cpp_codegen_add(L_71, L_72));
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:251>
+		float L_73 = __this->___overhit;
+		float L_74 = __this->___overhitRate;
+		float L_75;
+		L_75 = Time_get_deltaTime_mC3195000401F0FD167DD2F948FD2BC58330D0865(NULL);
+		__this->___overhit = ((float)il2cpp_codegen_add(L_73, ((float)il2cpp_codegen_multiply(L_74, L_75))));
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:252>
+		float L_76 = __this->___overhit;
+		float L_77 = __this->___maxOverhit;
+		float L_78;
+		L_78 = Mathf_Min_m747CA71A9483CDB394B13BD0AD048EE17E48FFE4_inline(L_76, L_77, NULL);
+		__this->___overhit = L_78;
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:254>
+		float L_79 = __this->___overhit;
+		float L_80 = __this->___maxOverhit;
+		if ((!(((float)L_79) >= ((float)L_80))))
+		{
+			goto IL_0452;
+		}
+	}
+	{
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:256>
+		__this->___isOverhited = (bool)1;
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:257>
+		ChainSaw_Move_SetClicked_mFDD88943D91804BEF5447358B9393FF9890284D3(__this, (bool)0, NULL);
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:258>
+		ChainSaw_Move_ShowSmoke_m714037068747A60B1CFA55273EE4FB23EF724876(__this, NULL);
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:259>
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_81 = __this->___currTreeHitParticle;
+		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
+		bool L_82;
+		L_82 = Object_op_Implicit_m93896EF7D68FA113C42D3FE2BC6F661FC7EF514A(L_81, NULL);
+		if (!L_82)
+		{
+			goto IL_031a;
+		}
+	}
+	{
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:259>
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_83 = __this->___currTreeHitParticle;
+		NullCheck(L_83);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_83, (bool)0, NULL);
+	}
+
+IL_031a:
+	{
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:260>
+		bool L_84 = V_1;
+		__this->___wasHolding = L_84;
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:261>
 		return;
 	}
 
-IL_02dc:
+IL_0322:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:249>
-		BackgroundManager_tF7A832AE2AAAB8B7AAE58992B00BA51EF459D7EB* L_78;
-		L_78 = Singleton_1_get_Instance_m9DA7CB3CE71E5A86F1F3EE29AB41FD58513E4737(Singleton_1_get_Instance_m9DA7CB3CE71E5A86F1F3EE29AB41FD58513E4737_RuntimeMethod_var);
-		NullCheck(L_78);
-		BackgroundManager_UpdateBackgroundState_m4F66254B2B45C0321D55D8FD9152C6CC942AFE6A(L_78, (bool)0, NULL);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:250>
-		float L_79 = __this->___overhit;
-		float L_80 = __this->___overhitRate;
-		float L_81;
-		L_81 = Time_get_deltaTime_mC3195000401F0FD167DD2F948FD2BC58330D0865(NULL);
-		__this->___overhit = ((float)il2cpp_codegen_subtract(L_79, ((float)il2cpp_codegen_multiply(((float)il2cpp_codegen_multiply(L_80, L_81)), (6.0f)))));
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:251>
-		float L_82 = __this->___overhit;
-		float L_83;
-		L_83 = Mathf_Max_mF5379E63D2BBAC76D090748695D833934F8AD051_inline(L_82, (0.0f), NULL);
-		__this->___overhit = L_83;
-	}
-
-IL_031c:
-	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:254>
-		bool L_84 = V_1;
-		if (L_84)
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:267>
+		bool L_85 = __this->___wasHolding;
+		if (!L_85)
 		{
-			goto IL_0327;
+			goto IL_0404;
 		}
 	}
 	{
-		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_85 = __this->___originPos;
-		G_B44_0 = L_85;
-		goto IL_0338;
-	}
-
-IL_0327:
-	{
-		bool L_86 = V_2;
-		if (L_86)
+		float L_86 = __this->___holdElapsed;
+		if ((!(((float)L_86) > ((float)(0.0f)))))
 		{
-			goto IL_0332;
+			goto IL_0404;
 		}
 	}
 	{
-		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_87 = __this->___left;
-		G_B44_0 = L_87;
-		goto IL_0338;
-	}
-
-IL_0332:
-	{
-		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_88 = __this->___right;
-		G_B44_0 = L_88;
-	}
-
-IL_0338:
-	{
-		V_3 = G_B44_0;
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:255>
-		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_89;
-		L_89 = Component_get_transform_m2919A1D81931E6932C7F06D4C2F0AB8DDA9A5371(__this, NULL);
-		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_90;
-		L_90 = Component_get_transform_m2919A1D81931E6932C7F06D4C2F0AB8DDA9A5371(__this, NULL);
-		NullCheck(L_90);
-		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_91;
-		L_91 = Transform_get_position_m69CD5FA214FDAE7BB701552943674846C220FDE1(L_90, NULL);
-		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_92 = V_3;
-		float L_93 = __this->___moveSpeed;
-		float L_94;
-		L_94 = Time_get_deltaTime_mC3195000401F0FD167DD2F948FD2BC58330D0865(NULL);
-		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_95;
-		L_95 = Vector3_MoveTowards_m0363264647799F3173AC37F8E819F98298249B08_inline(L_91, L_92, ((float)il2cpp_codegen_multiply(L_93, L_94)), NULL);
-		NullCheck(L_89);
-		Transform_set_position_mA1A817124BB41B685043DED2A9BA48CDF37C4156(L_89, L_95, NULL);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:257>
-		ChainSaw_Move_CleanContacts_m7EE4F47B717B2DEB64BBF35D8822FEF5CC58022F(__this, NULL);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:258>
-		Tree__tFA987F454753111B5A228B5494D77012BF1E0C67* L_96;
-		L_96 = ChainSaw_Move_GetNearestTree_m1C3A1AE180C7E2DD3D84DC6F49B0BBD293C82814(__this, NULL);
-		V_4 = L_96;
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:260>
-		Tree__tFA987F454753111B5A228B5494D77012BF1E0C67* L_97 = V_4;
-		Tree__tFA987F454753111B5A228B5494D77012BF1E0C67* L_98 = __this->___currentTarget;
-		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
-		bool L_99;
-		L_99 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_97, L_98, NULL);
-		if (!L_99)
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:269>
+		float L_87 = __this->___holdElapsed;
+		float L_88 = __this->___quickTapWindow;
+		if ((!(((float)L_87) <= ((float)L_88))))
 		{
-			goto IL_03dd;
+			goto IL_03f9;
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:262>
-		Tree__tFA987F454753111B5A228B5494D77012BF1E0C67* L_100 = V_4;
-		__this->___currentTarget = L_100;
-		Il2CppCodeGenWriteBarrier((void**)(&__this->___currentTarget), (void*)L_100);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:264>
-		Coroutine_t85EA685566A254C23F3FD77AB5BDFFFF8799596B* L_101 = __this->___firstHitCo;
-		if (!L_101)
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:271>
+		float L_89 = __this->___overhitRate;
+		float L_90 = __this->___holdElapsed;
+		V_7 = ((float)il2cpp_codegen_multiply(L_89, L_90));
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:272>
+		float L_91 = V_7;
+		float L_92 = __this->___quickTapMultiplier;
+		float L_93;
+		L_93 = Mathf_Max_mF5379E63D2BBAC76D090748695D833934F8AD051_inline((1.0f), L_92, NULL);
+		V_8 = ((float)il2cpp_codegen_multiply(L_91, L_93));
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:273>
+		float L_94 = V_8;
+		float L_95 = V_7;
+		float L_96;
+		L_96 = Mathf_Max_mF5379E63D2BBAC76D090748695D833934F8AD051_inline((0.0f), ((float)il2cpp_codegen_subtract(L_94, L_95)), NULL);
+		V_9 = L_96;
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:275>
+		float L_97 = __this->___overhit;
+		float L_98 = V_9;
+		float L_99 = __this->___quickTapFlatBonus;
+		__this->___overhit = ((float)il2cpp_codegen_add(L_97, ((float)il2cpp_codegen_add(L_98, L_99))));
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:278>
+		float L_100 = __this->___overhit;
+		float L_101 = __this->___maxOverhit;
+		if ((!(((float)((float)il2cpp_codegen_add(L_100, (9.99999975E-05f)))) >= ((float)L_101))))
 		{
-			goto IL_03a1;
+			goto IL_03f9;
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:264>
-		Coroutine_t85EA685566A254C23F3FD77AB5BDFFFF8799596B* L_102 = __this->___firstHitCo;
-		MonoBehaviour_StopCoroutine_mB0FC91BE84203BD8E360B3FBAE5B958B4C5ED22A(__this, L_102, NULL);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:264>
-		__this->___firstHitCo = (Coroutine_t85EA685566A254C23F3FD77AB5BDFFFF8799596B*)NULL;
-		Il2CppCodeGenWriteBarrier((void**)(&__this->___firstHitCo), (void*)(Coroutine_t85EA685566A254C23F3FD77AB5BDFFFF8799596B*)NULL);
-	}
-
-IL_03a1:
-	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:266>
-		Tree__tFA987F454753111B5A228B5494D77012BF1E0C67* L_103 = __this->___currentTarget;
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:280>
+		float L_102 = __this->___maxOverhit;
+		__this->___overhit = L_102;
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:281>
+		__this->___isOverhited = (bool)1;
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:282>
+		ChainSaw_Move_SetClicked_mFDD88943D91804BEF5447358B9393FF9890284D3(__this, (bool)0, NULL);
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:283>
+		ChainSaw_Move_ShowSmoke_m714037068747A60B1CFA55273EE4FB23EF724876(__this, NULL);
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:284>
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_103 = __this->___currTreeHitParticle;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_104;
-		L_104 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_103, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
+		L_104 = Object_op_Implicit_m93896EF7D68FA113C42D3FE2BC6F661FC7EF514A(L_103, NULL);
 		if (!L_104)
 		{
-			goto IL_03dd;
-		}
-	}
-	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:268>
-		int32_t L_105 = __this->___fastHitGrants;
-		if ((((int32_t)L_105) <= ((int32_t)0)))
-		{
-			goto IL_03d2;
-		}
-	}
-	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:270>
-		Tree__tFA987F454753111B5A228B5494D77012BF1E0C67* L_106 = __this->___currentTarget;
-		RuntimeObject* L_107;
-		L_107 = ChainSaw_Move_FirstHitWhenReady_mCF6995DCE7C979E32970D2DD91FCFC93D939D25A(__this, L_106, NULL);
-		Coroutine_t85EA685566A254C23F3FD77AB5BDFFFF8799596B* L_108;
-		L_108 = MonoBehaviour_StartCoroutine_m4CAFF732AA28CD3BDC5363B44A863575530EC812(__this, L_107, NULL);
-		__this->___firstHitCo = L_108;
-		Il2CppCodeGenWriteBarrier((void**)(&__this->___firstHitCo), (void*)L_108);
-		goto IL_03dd;
-	}
-
-IL_03d2:
-	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:274>
-		__this->___damageTimer = (0.0f);
-	}
-
-IL_03dd:
-	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:279>
-		bool L_109 = V_1;
-		if (!L_109)
-		{
-			goto IL_0455;
-		}
-	}
-	{
-		Tree__tFA987F454753111B5A228B5494D77012BF1E0C67* L_110 = __this->___currentTarget;
-		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
-		bool L_111;
-		L_111 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_110, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
-		if (!L_111)
-		{
-			goto IL_0455;
-		}
-	}
-	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:281>
-		float L_112 = __this->___damageTimer;
-		float L_113;
-		L_113 = Time_get_deltaTime_mC3195000401F0FD167DD2F948FD2BC58330D0865(NULL);
-		__this->___damageTimer = ((float)il2cpp_codegen_add(L_112, L_113));
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:282>
-		float L_114 = __this->___damageTimer;
-		float L_115 = __this->___attackspeed;
-		if ((!(((float)L_114) >= ((float)L_115))))
-		{
-			goto IL_0460;
+			goto IL_03e6;
 		}
 	}
 	{
 		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:284>
-		Tree__tFA987F454753111B5A228B5494D77012BF1E0C67* L_116 = __this->___currentTarget;
-		float L_117 = __this->___damage;
-		NullCheck(L_116);
-		Tree__ApplyChainsawDamage_mCD76942CE412712133108F28A87B16A440D23F74(L_116, L_117, NULL);
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_105 = __this->___currTreeHitParticle;
+		NullCheck(L_105);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_105, (bool)0, NULL);
+	}
+
+IL_03e6:
+	{
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:285>
+		__this->___wasHolding = (bool)0;
 		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:286>
-		Tree__tFA987F454753111B5A228B5494D77012BF1E0C67* L_118 = __this->___currentTarget;
-		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
-		bool L_119;
-		L_119 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_118, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
-		if (!L_119)
-		{
-			goto IL_0448;
-		}
-	}
-	{
-		Tree__tFA987F454753111B5A228B5494D77012BF1E0C67* L_120 = __this->___currentTarget;
-		NullCheck(L_120);
-		bool L_121;
-		L_121 = InteractableObject_get_IsAlive_m369CD18BA8EDA8C6845BEF5BD867C2735516206D_inline(L_120, NULL);
-		if (L_121)
-		{
-			goto IL_0448;
-		}
-	}
-	{
+		__this->___holdElapsed = (0.0f);
 		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:287>
-		int32_t L_122 = __this->___fastHitGrants;
-		__this->___fastHitGrants = ((int32_t)il2cpp_codegen_add(L_122, 1));
+		return;
 	}
 
-IL_0448:
+IL_03f9:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:289>
-		__this->___damageTimer = (0.0f);
-		goto IL_0460;
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:291>
+		__this->___holdElapsed = (0.0f);
 	}
 
-IL_0455:
+IL_0404:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:294>
-		__this->___damageTimer = (0.0f);
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:295>
+		float L_106 = __this->___timeSinceRelease;
+		float L_107 = __this->___idleDecayDelay;
+		if ((!(((float)L_106) > ((float)L_107))))
+		{
+			goto IL_0452;
+		}
 	}
-
-IL_0460:
 	{
 		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:297>
-		bool L_123 = V_1;
-		bool L_124 = V_2;
-		ChainSaw_Move_ActivateTreeEffect_mBE578874D4AF150CB44E3266D565B48177F36F7C(__this, L_123, L_124, NULL);
+		float L_108 = __this->___overhit;
+		float L_109 = __this->___overhitRate;
+		float L_110;
+		L_110 = Time_get_deltaTime_mC3195000401F0FD167DD2F948FD2BC58330D0865(NULL);
+		float L_111 = __this->___idleDecayMultiplier;
+		float L_112;
+		L_112 = Mathf_Max_mF5379E63D2BBAC76D090748695D833934F8AD051_inline((0.0f), L_111, NULL);
+		__this->___overhit = ((float)il2cpp_codegen_subtract(L_108, ((float)il2cpp_codegen_multiply(((float)il2cpp_codegen_multiply(L_109, L_110)), L_112))));
 		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:298>
+		float L_113 = __this->___overhit;
+		float L_114;
+		L_114 = Mathf_Max_mF5379E63D2BBAC76D090748695D833934F8AD051_inline(L_113, (0.0f), NULL);
+		__this->___overhit = L_114;
+	}
+
+IL_0452:
+	{
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:302>
+		bool L_115 = V_1;
+		if (L_115)
+		{
+			goto IL_045d;
+		}
+	}
+	{
+		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_116 = __this->___originPos;
+		G_B55_0 = L_116;
+		goto IL_046e;
+	}
+
+IL_045d:
+	{
+		bool L_117 = V_2;
+		if (L_117)
+		{
+			goto IL_0468;
+		}
+	}
+	{
+		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_118 = __this->___left;
+		G_B55_0 = L_118;
+		goto IL_046e;
+	}
+
+IL_0468:
+	{
+		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_119 = __this->___right;
+		G_B55_0 = L_119;
+	}
+
+IL_046e:
+	{
+		V_3 = G_B55_0;
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:303>
+		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_120;
+		L_120 = Component_get_transform_m2919A1D81931E6932C7F06D4C2F0AB8DDA9A5371(__this, NULL);
+		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_121;
+		L_121 = Component_get_transform_m2919A1D81931E6932C7F06D4C2F0AB8DDA9A5371(__this, NULL);
+		NullCheck(L_121);
+		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_122;
+		L_122 = Transform_get_position_m69CD5FA214FDAE7BB701552943674846C220FDE1(L_121, NULL);
+		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_123 = V_3;
+		float L_124 = __this->___moveSpeed;
+		float L_125;
+		L_125 = Time_get_deltaTime_mC3195000401F0FD167DD2F948FD2BC58330D0865(NULL);
+		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_126;
+		L_126 = Vector3_MoveTowards_m0363264647799F3173AC37F8E819F98298249B08_inline(L_122, L_123, ((float)il2cpp_codegen_multiply(L_124, L_125)), NULL);
+		NullCheck(L_120);
+		Transform_set_position_mA1A817124BB41B685043DED2A9BA48CDF37C4156(L_120, L_126, NULL);
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:305>
+		ChainSaw_Move_CleanContacts_m7EE4F47B717B2DEB64BBF35D8822FEF5CC58022F(__this, NULL);
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:306>
+		Tree__tFA987F454753111B5A228B5494D77012BF1E0C67* L_127;
+		L_127 = ChainSaw_Move_GetNearestTree_m1C3A1AE180C7E2DD3D84DC6F49B0BBD293C82814(__this, NULL);
+		V_4 = L_127;
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:308>
+		Tree__tFA987F454753111B5A228B5494D77012BF1E0C67* L_128 = V_4;
+		Tree__tFA987F454753111B5A228B5494D77012BF1E0C67* L_129 = __this->___currentTarget;
+		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
+		bool L_130;
+		L_130 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_128, L_129, NULL);
+		if (!L_130)
+		{
+			goto IL_0513;
+		}
+	}
+	{
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:310>
+		Tree__tFA987F454753111B5A228B5494D77012BF1E0C67* L_131 = V_4;
+		__this->___currentTarget = L_131;
+		Il2CppCodeGenWriteBarrier((void**)(&__this->___currentTarget), (void*)L_131);
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:312>
+		Coroutine_t85EA685566A254C23F3FD77AB5BDFFFF8799596B* L_132 = __this->___firstHitCo;
+		if (!L_132)
+		{
+			goto IL_04d7;
+		}
+	}
+	{
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:312>
+		Coroutine_t85EA685566A254C23F3FD77AB5BDFFFF8799596B* L_133 = __this->___firstHitCo;
+		MonoBehaviour_StopCoroutine_mB0FC91BE84203BD8E360B3FBAE5B958B4C5ED22A(__this, L_133, NULL);
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:312>
+		__this->___firstHitCo = (Coroutine_t85EA685566A254C23F3FD77AB5BDFFFF8799596B*)NULL;
+		Il2CppCodeGenWriteBarrier((void**)(&__this->___firstHitCo), (void*)(Coroutine_t85EA685566A254C23F3FD77AB5BDFFFF8799596B*)NULL);
+	}
+
+IL_04d7:
+	{
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:314>
+		Tree__tFA987F454753111B5A228B5494D77012BF1E0C67* L_134 = __this->___currentTarget;
+		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
+		bool L_135;
+		L_135 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_134, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
+		if (!L_135)
+		{
+			goto IL_0513;
+		}
+	}
+	{
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:316>
+		int32_t L_136 = __this->___fastHitGrants;
+		if ((((int32_t)L_136) <= ((int32_t)0)))
+		{
+			goto IL_0508;
+		}
+	}
+	{
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:318>
+		Tree__tFA987F454753111B5A228B5494D77012BF1E0C67* L_137 = __this->___currentTarget;
+		RuntimeObject* L_138;
+		L_138 = ChainSaw_Move_FirstHitWhenReady_mCF6995DCE7C979E32970D2DD91FCFC93D939D25A(__this, L_137, NULL);
+		Coroutine_t85EA685566A254C23F3FD77AB5BDFFFF8799596B* L_139;
+		L_139 = MonoBehaviour_StartCoroutine_m4CAFF732AA28CD3BDC5363B44A863575530EC812(__this, L_138, NULL);
+		__this->___firstHitCo = L_139;
+		Il2CppCodeGenWriteBarrier((void**)(&__this->___firstHitCo), (void*)L_139);
+		goto IL_0513;
+	}
+
+IL_0508:
+	{
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:322>
+		__this->___damageTimer = (0.0f);
+	}
+
+IL_0513:
+	{
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:327>
+		bool L_140 = V_1;
+		if (!L_140)
+		{
+			goto IL_058b;
+		}
+	}
+	{
+		Tree__tFA987F454753111B5A228B5494D77012BF1E0C67* L_141 = __this->___currentTarget;
+		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
+		bool L_142;
+		L_142 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_141, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
+		if (!L_142)
+		{
+			goto IL_058b;
+		}
+	}
+	{
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:329>
+		float L_143 = __this->___damageTimer;
+		float L_144;
+		L_144 = Time_get_deltaTime_mC3195000401F0FD167DD2F948FD2BC58330D0865(NULL);
+		__this->___damageTimer = ((float)il2cpp_codegen_add(L_143, L_144));
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:330>
+		float L_145 = __this->___damageTimer;
+		float L_146 = __this->___attackspeed;
+		if ((!(((float)L_145) >= ((float)L_146))))
+		{
+			goto IL_0596;
+		}
+	}
+	{
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:332>
+		Tree__tFA987F454753111B5A228B5494D77012BF1E0C67* L_147 = __this->___currentTarget;
+		float L_148 = __this->___damage;
+		NullCheck(L_147);
+		Tree__ApplyChainsawDamage_mCD76942CE412712133108F28A87B16A440D23F74(L_147, L_148, NULL);
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:334>
+		Tree__tFA987F454753111B5A228B5494D77012BF1E0C67* L_149 = __this->___currentTarget;
+		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
+		bool L_150;
+		L_150 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_149, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
+		if (!L_150)
+		{
+			goto IL_057e;
+		}
+	}
+	{
+		Tree__tFA987F454753111B5A228B5494D77012BF1E0C67* L_151 = __this->___currentTarget;
+		NullCheck(L_151);
+		bool L_152;
+		L_152 = InteractableObject_get_IsAlive_m369CD18BA8EDA8C6845BEF5BD867C2735516206D_inline(L_151, NULL);
+		if (L_152)
+		{
+			goto IL_057e;
+		}
+	}
+	{
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:335>
+		int32_t L_153 = __this->___fastHitGrants;
+		__this->___fastHitGrants = ((int32_t)il2cpp_codegen_add(L_153, 1));
+	}
+
+IL_057e:
+	{
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:337>
+		__this->___damageTimer = (0.0f);
+		goto IL_0596;
+	}
+
+IL_058b:
+	{
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:342>
+		__this->___damageTimer = (0.0f);
+	}
+
+IL_0596:
+	{
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:345>
+		bool L_154 = V_1;
+		__this->___wasHolding = L_154;
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:347>
+		bool L_155 = V_1;
+		bool L_156 = V_2;
+		ChainSaw_Move_ActivateTreeEffect_mBE578874D4AF150CB44E3266D565B48177F36F7C(__this, L_155, L_156, NULL);
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:348>
 		return;
 	}
 }
@@ -6886,17 +7036,17 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* ChainSaw_Move_FirstHitWhenRead
 	static bool s_Il2CppMethodInitialized;
 	if (!s_Il2CppMethodInitialized)
 	{
-		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&U3CFirstHitWhenReadyU3Ed__59_t102894791AFD41338F5ECDF2A07B86619C1D6E50_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&U3CFirstHitWhenReadyU3Ed__67_t6CB1008F107E411B85A315AC365FB117E74A49C8_il2cpp_TypeInfo_var);
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		U3CFirstHitWhenReadyU3Ed__59_t102894791AFD41338F5ECDF2A07B86619C1D6E50* L_0 = (U3CFirstHitWhenReadyU3Ed__59_t102894791AFD41338F5ECDF2A07B86619C1D6E50*)il2cpp_codegen_object_new(U3CFirstHitWhenReadyU3Ed__59_t102894791AFD41338F5ECDF2A07B86619C1D6E50_il2cpp_TypeInfo_var);
-		U3CFirstHitWhenReadyU3Ed__59__ctor_mBD2EA351274A5EDD5C8D3DC3010E9F030B0CED8D(L_0, 0, NULL);
-		U3CFirstHitWhenReadyU3Ed__59_t102894791AFD41338F5ECDF2A07B86619C1D6E50* L_1 = L_0;
+		U3CFirstHitWhenReadyU3Ed__67_t6CB1008F107E411B85A315AC365FB117E74A49C8* L_0 = (U3CFirstHitWhenReadyU3Ed__67_t6CB1008F107E411B85A315AC365FB117E74A49C8*)il2cpp_codegen_object_new(U3CFirstHitWhenReadyU3Ed__67_t6CB1008F107E411B85A315AC365FB117E74A49C8_il2cpp_TypeInfo_var);
+		U3CFirstHitWhenReadyU3Ed__67__ctor_mA57E9E191BA84B6E5FCF29A25B0B43694EAAEA89(L_0, 0, NULL);
+		U3CFirstHitWhenReadyU3Ed__67_t6CB1008F107E411B85A315AC365FB117E74A49C8* L_1 = L_0;
 		NullCheck(L_1);
 		L_1->___U3CU3E4__this = __this;
 		Il2CppCodeGenWriteBarrier((void**)(&L_1->___U3CU3E4__this), (void*)__this);
-		U3CFirstHitWhenReadyU3Ed__59_t102894791AFD41338F5ECDF2A07B86619C1D6E50* L_2 = L_1;
+		U3CFirstHitWhenReadyU3Ed__67_t6CB1008F107E411B85A315AC365FB117E74A49C8* L_2 = L_1;
 		Tree__tFA987F454753111B5A228B5494D77012BF1E0C67* L_3 = ___0_t;
 		NullCheck(L_2);
 		L_2->___t = L_3;
@@ -6923,13 +7073,13 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ChainSaw_Move_InitOverrideKeys_m147C6FD3
 	String_t* V_3 = NULL;
 	RuntimeAnimatorController_t6F7C753402B42EC23C163099CF935C5E0D7A7254* G_B3_0 = NULL;
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:328>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:378>
 		__this->___idleKey = (AnimationClip_t00BD2F131D308A4AD2C6B0BF66644FC25FECE712*)NULL;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___idleKey), (void*)(AnimationClip_t00BD2F131D308A4AD2C6B0BF66644FC25FECE712*)NULL);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:329>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:379>
 		__this->___runKey = (AnimationClip_t00BD2F131D308A4AD2C6B0BF66644FC25FECE712*)NULL;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___runKey), (void*)(AnimationClip_t00BD2F131D308A4AD2C6B0BF66644FC25FECE712*)NULL);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:331>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:381>
 		Animator_t8A52E42AE54F76681838FE9E632683EF3952E883* L_0 = __this->___chainsawAnimator;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_1;
@@ -6956,7 +7106,7 @@ IL_001e:
 IL_0029:
 	{
 		V_0 = G_B3_0;
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:332>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:382>
 		RuntimeAnimatorController_t6F7C753402B42EC23C163099CF935C5E0D7A7254* L_4 = V_0;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_5;
@@ -6967,26 +7117,26 @@ IL_0029:
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:332>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:382>
 		return;
 	}
 
 IL_0034:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:334>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:384>
 		RuntimeAnimatorController_t6F7C753402B42EC23C163099CF935C5E0D7A7254* L_6 = V_0;
 		NullCheck(L_6);
 		AnimationClipU5BU5D_t48CE1A495BA95608745A065C735F2D5BB8DE5A0F* L_7;
 		L_7 = RuntimeAnimatorController_get_animationClips_mA8F51FF202C2C41A3E9C5366ABDEE35EDFBE8F93(L_6, NULL);
 		V_1 = L_7;
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:335>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:385>
 		V_2 = 0;
 		goto IL_00b5;
 	}
 
 IL_003f:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:337>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:387>
 		AnimationClipU5BU5D_t48CE1A495BA95608745A065C735F2D5BB8DE5A0F* L_8 = V_1;
 		int32_t L_9 = V_2;
 		NullCheck(L_8);
@@ -6999,7 +7149,7 @@ IL_003f:
 		String_t* L_13;
 		L_13 = String_ToLowerInvariant_mBE32C93DE27C5353FEA3FA654FC1DDBE3D0EB0F2(L_12, NULL);
 		V_3 = L_13;
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:338>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:388>
 		AnimationClip_t00BD2F131D308A4AD2C6B0BF66644FC25FECE712* L_14 = __this->___idleKey;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_15;
@@ -7032,7 +7182,7 @@ IL_003f:
 
 IL_0075:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:339>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:389>
 		AnimationClipU5BU5D_t48CE1A495BA95608745A065C735F2D5BB8DE5A0F* L_20 = V_1;
 		int32_t L_21 = V_2;
 		NullCheck(L_20);
@@ -7045,7 +7195,7 @@ IL_0075:
 
 IL_0080:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:340>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:390>
 		AnimationClip_t00BD2F131D308A4AD2C6B0BF66644FC25FECE712* L_24 = __this->___runKey;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_25;
@@ -7078,7 +7228,7 @@ IL_0080:
 
 IL_00a8:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:341>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:391>
 		AnimationClipU5BU5D_t48CE1A495BA95608745A065C735F2D5BB8DE5A0F* L_30 = V_1;
 		int32_t L_31 = V_2;
 		NullCheck(L_30);
@@ -7090,14 +7240,14 @@ IL_00a8:
 
 IL_00b1:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:335>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:385>
 		int32_t L_34 = V_2;
 		V_2 = ((int32_t)il2cpp_codegen_add(L_34, 1));
 	}
 
 IL_00b5:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:335>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:385>
 		int32_t L_35 = V_2;
 		AnimationClipU5BU5D_t48CE1A495BA95608745A065C735F2D5BB8DE5A0F* L_36 = V_1;
 		NullCheck(L_36);
@@ -7107,7 +7257,7 @@ IL_00b5:
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:344>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:394>
 		AnimationClip_t00BD2F131D308A4AD2C6B0BF66644FC25FECE712* L_37 = __this->___idleKey;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_38;
@@ -7138,7 +7288,7 @@ IL_00d7:
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:346>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:396>
 		AnimationClipU5BU5D_t48CE1A495BA95608745A065C735F2D5BB8DE5A0F* L_42 = V_1;
 		NullCheck(L_42);
 		int32_t L_43 = 0;
@@ -7159,14 +7309,14 @@ IL_00d7:
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:346>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:396>
 		AnimationClipU5BU5D_t48CE1A495BA95608745A065C735F2D5BB8DE5A0F* L_50 = V_1;
 		NullCheck(L_50);
 		int32_t L_51 = 0;
 		AnimationClip_t00BD2F131D308A4AD2C6B0BF66644FC25FECE712* L_52 = (L_50)->GetAt(static_cast<il2cpp_array_size_t>(L_51));
 		__this->___idleKey = L_52;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___idleKey), (void*)L_52);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:346>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:396>
 		AnimationClipU5BU5D_t48CE1A495BA95608745A065C735F2D5BB8DE5A0F* L_53 = V_1;
 		NullCheck(L_53);
 		int32_t L_54 = 1;
@@ -7178,14 +7328,14 @@ IL_00d7:
 
 IL_0102:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:347>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:397>
 		AnimationClipU5BU5D_t48CE1A495BA95608745A065C735F2D5BB8DE5A0F* L_56 = V_1;
 		NullCheck(L_56);
 		int32_t L_57 = 1;
 		AnimationClip_t00BD2F131D308A4AD2C6B0BF66644FC25FECE712* L_58 = (L_56)->GetAt(static_cast<il2cpp_array_size_t>(L_57));
 		__this->___idleKey = L_58;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___idleKey), (void*)L_58);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:347>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:397>
 		AnimationClipU5BU5D_t48CE1A495BA95608745A065C735F2D5BB8DE5A0F* L_59 = V_1;
 		NullCheck(L_59);
 		int32_t L_60 = 0;
@@ -7196,7 +7346,7 @@ IL_0102:
 
 IL_0114:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:349>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:399>
 		return;
 	}
 }
@@ -7215,7 +7365,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t ChainSaw_Move_ParseGradeFromName_mBCD
 	int32_t V_1 = 0;
 	int32_t V_2 = 0;
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:353>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:403>
 		String_t* L_0 = ___0_n;
 		bool L_1;
 		L_1 = String_IsNullOrEmpty_mEA9E3FB005AC28FE02E69FCF95A7B8456192B478(L_0, NULL);
@@ -7225,19 +7375,19 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t ChainSaw_Move_ParseGradeFromName_mBCD
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:353>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:403>
 		return 0;
 	}
 
 IL_000a:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:355>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:405>
 		String_t* L_2 = ___0_n;
 		il2cpp_codegen_runtime_class_init_inline(Regex_tE773142C2BE45C5D362B0F815AFF831707A51772_il2cpp_TypeInfo_var);
 		Match_tFBEBCF225BD8EA17BCE6CE3FE5C1BD8E3074105F* L_3;
 		L_3 = Regex_Match_mE3EC82B72BF82AA4B8749251C12C383047531972(L_2, _stringLiteralABAA6F7AFFD48A6399B023126536F7339A19EE39, NULL);
 		V_0 = L_3;
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:356>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:406>
 		Match_tFBEBCF225BD8EA17BCE6CE3FE5C1BD8E3074105F* L_4 = V_0;
 		NullCheck(L_4);
 		bool L_5;
@@ -7266,7 +7416,7 @@ IL_000a:
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:357>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:407>
 		int32_t L_11 = V_1;
 		int32_t L_12;
 		L_12 = Mathf_Clamp_m4DC36EEFDBE5F07C16249DA568023C5ECCFF0E7B_inline(L_11, 0, ((int32_t)9), NULL);
@@ -7275,13 +7425,13 @@ IL_000a:
 
 IL_0042:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:359>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:409>
 		String_t* L_13 = ___0_n;
 		il2cpp_codegen_runtime_class_init_inline(Regex_tE773142C2BE45C5D362B0F815AFF831707A51772_il2cpp_TypeInfo_var);
 		Match_tFBEBCF225BD8EA17BCE6CE3FE5C1BD8E3074105F* L_14;
 		L_14 = Regex_Match_mE3EC82B72BF82AA4B8749251C12C383047531972(L_13, _stringLiteral939E89563A1E70BDAA1990AE5BF814599A2731A5, NULL);
 		V_0 = L_14;
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:360>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:410>
 		Match_tFBEBCF225BD8EA17BCE6CE3FE5C1BD8E3074105F* L_15 = V_0;
 		NullCheck(L_15);
 		bool L_16;
@@ -7310,7 +7460,7 @@ IL_0042:
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:361>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:411>
 		int32_t L_22 = V_2;
 		int32_t L_23;
 		L_23 = Mathf_Clamp_m4DC36EEFDBE5F07C16249DA568023C5ECCFF0E7B_inline(L_22, 0, ((int32_t)9), NULL);
@@ -7319,7 +7469,7 @@ IL_0042:
 
 IL_007a:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:363>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:413>
 		return 0;
 	}
 }
@@ -7356,7 +7506,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ChainSaw_Move_ApplyGrade_mF05456DE59CABB
 	AnimationClip_t00BD2F131D308A4AD2C6B0BF66644FC25FECE712* G_B10_0 = NULL;
 	String_t* G_B20_0 = NULL;
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:368>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:418>
 		Animator_t8A52E42AE54F76681838FE9E632683EF3952E883* L_0 = __this->___chainsawAnimator;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_1;
@@ -7367,18 +7517,18 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ChainSaw_Move_ApplyGrade_mF05456DE59CABB
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:368>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:418>
 		return;
 	}
 
 IL_000e:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:370>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:420>
 		int32_t L_2 = ___0_grade;
 		int32_t L_3;
 		L_3 = Mathf_Clamp_m4DC36EEFDBE5F07C16249DA568023C5ECCFF0E7B_inline(L_2, 0, ((int32_t)9), NULL);
 		___0_grade = L_3;
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:371>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:421>
 		int32_t L_4 = ___0_grade;
 		int32_t L_5 = __this->___appliedGrade;
 		if ((!(((uint32_t)L_4) == ((uint32_t)L_5))))
@@ -7387,13 +7537,13 @@ IL_000e:
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:371>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:421>
 		return;
 	}
 
 IL_0023:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:373>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:423>
 		AnimationClipU5BU5D_t48CE1A495BA95608745A065C735F2D5BB8DE5A0F* L_6 = __this->___idleByGrade;
 		NullCheck(L_6);
 		int32_t L_7 = ___0_grade;
@@ -7420,7 +7570,7 @@ IL_0031:
 IL_0039:
 	{
 		V_0 = G_B7_0;
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:374>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:424>
 		AnimationClipU5BU5D_t48CE1A495BA95608745A065C735F2D5BB8DE5A0F* L_12 = __this->___runByGrade;
 		NullCheck(L_12);
 		int32_t L_13 = ___0_grade;
@@ -7447,7 +7597,7 @@ IL_0048:
 IL_0050:
 	{
 		V_1 = G_B10_0;
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:375>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:425>
 		AnimationClip_t00BD2F131D308A4AD2C6B0BF66644FC25FECE712* L_18 = V_0;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_19;
@@ -7468,13 +7618,13 @@ IL_0050:
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:375>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:425>
 		return;
 	}
 
 IL_0064:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:377>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:427>
 		AnimatorOverrideController_tF78BD58B30BB0D767E7A96F8428EA66F2DFD5493* L_22 = __this->___aoc;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_23;
@@ -7501,7 +7651,7 @@ IL_0064:
 
 IL_008a:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:378>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:428>
 		Animator_t8A52E42AE54F76681838FE9E632683EF3952E883* L_28 = __this->___chainsawAnimator;
 		NullCheck(L_28);
 		RuntimeAnimatorController_t6F7C753402B42EC23C163099CF935C5E0D7A7254* L_29;
@@ -7514,23 +7664,23 @@ IL_008a:
 
 IL_00a0:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:380>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:430>
 		List_1_t8C97BACA6AE04395A984EF3FE95CB39BB1781797* L_31 = (List_1_t8C97BACA6AE04395A984EF3FE95CB39BB1781797*)il2cpp_codegen_object_new(List_1_t8C97BACA6AE04395A984EF3FE95CB39BB1781797_il2cpp_TypeInfo_var);
 		List_1__ctor_mA99B38B910EF987A3EF5A38F9EED1FDF18ABC8A7(L_31, List_1__ctor_mA99B38B910EF987A3EF5A38F9EED1FDF18ABC8A7_RuntimeMethod_var);
 		V_2 = L_31;
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:381>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:431>
 		AnimatorOverrideController_tF78BD58B30BB0D767E7A96F8428EA66F2DFD5493* L_32 = __this->___aoc;
 		List_1_t8C97BACA6AE04395A984EF3FE95CB39BB1781797* L_33 = V_2;
 		NullCheck(L_32);
 		AnimatorOverrideController_GetOverrides_m4C9F72BECAE151033F913C00A016E7A4A8D4E860(L_32, L_33, NULL);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:383>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:433>
 		V_3 = 0;
 		goto IL_0158;
 	}
 
 IL_00b9:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:385>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:435>
 		List_1_t8C97BACA6AE04395A984EF3FE95CB39BB1781797* L_34 = V_2;
 		int32_t L_35 = V_3;
 		NullCheck(L_34);
@@ -7540,7 +7690,7 @@ IL_00b9:
 		AnimationClip_t00BD2F131D308A4AD2C6B0BF66644FC25FECE712* L_37;
 		L_37 = KeyValuePair_2_get_Key_mC04D86A491ABCCDEAB4037F4ED57AAF190E1DF1C_inline((&V_6), KeyValuePair_2_get_Key_mC04D86A491ABCCDEAB4037F4ED57AAF190E1DF1C_RuntimeMethod_var);
 		V_4 = L_37;
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:386>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:436>
 		AnimationClip_t00BD2F131D308A4AD2C6B0BF66644FC25FECE712* L_38 = V_4;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_39;
@@ -7571,7 +7721,7 @@ IL_00dc:
 IL_00e8:
 	{
 		V_5 = G_B20_0;
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:388>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:438>
 		AnimationClip_t00BD2F131D308A4AD2C6B0BF66644FC25FECE712* L_44 = V_1;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_45;
@@ -7604,7 +7754,7 @@ IL_00e8:
 
 IL_010f:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:390>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:440>
 		List_1_t8C97BACA6AE04395A984EF3FE95CB39BB1781797* L_50 = V_2;
 		int32_t L_51 = V_3;
 		AnimationClip_t00BD2F131D308A4AD2C6B0BF66644FC25FECE712* L_52 = V_4;
@@ -7614,13 +7764,13 @@ IL_010f:
 		KeyValuePair_2__ctor_m991BEFFBBFBEF60300BDC3FCD7557D21C47DBE49((&L_54), L_52, L_53, KeyValuePair_2__ctor_m991BEFFBBFBEF60300BDC3FCD7557D21C47DBE49_RuntimeMethod_var);
 		NullCheck(L_50);
 		List_1_set_Item_mF24BBDE6FCDCCDB9A0CAB9D2B8F3A22B8A8293AD(L_50, L_51, L_54, List_1_set_Item_mF24BBDE6FCDCCDB9A0CAB9D2B8F3A22B8A8293AD_RuntimeMethod_var);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:391>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:441>
 		goto IL_0154;
 	}
 
 IL_0120:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:394>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:444>
 		AnimationClip_t00BD2F131D308A4AD2C6B0BF66644FC25FECE712* L_55 = V_0;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_56;
@@ -7653,7 +7803,7 @@ IL_0120:
 
 IL_0145:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:396>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:446>
 		List_1_t8C97BACA6AE04395A984EF3FE95CB39BB1781797* L_61 = V_2;
 		int32_t L_62 = V_3;
 		AnimationClip_t00BD2F131D308A4AD2C6B0BF66644FC25FECE712* L_63 = V_4;
@@ -7667,14 +7817,14 @@ IL_0145:
 
 IL_0154:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:383>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:433>
 		int32_t L_66 = V_3;
 		V_3 = ((int32_t)il2cpp_codegen_add(L_66, 1));
 	}
 
 IL_0158:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:383>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:433>
 		int32_t L_67 = V_3;
 		List_1_t8C97BACA6AE04395A984EF3FE95CB39BB1781797* L_68 = V_2;
 		NullCheck(L_68);
@@ -7686,20 +7836,20 @@ IL_0158:
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:401>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:451>
 		AnimatorOverrideController_tF78BD58B30BB0D767E7A96F8428EA66F2DFD5493* L_70 = __this->___aoc;
 		List_1_t8C97BACA6AE04395A984EF3FE95CB39BB1781797* L_71 = V_2;
 		NullCheck(L_70);
 		AnimatorOverrideController_ApplyOverrides_m4882D28731BA7F28095DC1994375E38255F2DA90(L_70, L_71, NULL);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:402>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:452>
 		Animator_t8A52E42AE54F76681838FE9E632683EF3952E883* L_72 = __this->___chainsawAnimator;
 		AnimatorOverrideController_tF78BD58B30BB0D767E7A96F8428EA66F2DFD5493* L_73 = __this->___aoc;
 		NullCheck(L_72);
 		Animator_set_runtimeAnimatorController_m505ACBA1D2E59814239EF3760A9F537D03301311(L_72, L_73, NULL);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:403>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:453>
 		int32_t L_74 = ___0_grade;
 		__this->___appliedGrade = L_74;
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:404>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:454>
 		return;
 	}
 }
@@ -7719,7 +7869,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ChainSaw_Move_NormalizeAnimSpeeds_m012C7
 	float G_B6_0 = 0.0f;
 	float G_B10_0 = 0.0f;
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:408>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:458>
 		Animator_t8A52E42AE54F76681838FE9E632683EF3952E883* L_0 = __this->___chainsawAnimator;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_1;
@@ -7730,13 +7880,13 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ChainSaw_Move_NormalizeAnimSpeeds_m012C7
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:408>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:458>
 		return;
 	}
 
 IL_000e:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:409>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:459>
 		AnimationClip_t00BD2F131D308A4AD2C6B0BF66644FC25FECE712* L_2 = ___0_idleClip;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_3;
@@ -7776,7 +7926,7 @@ IL_002a:
 IL_0032:
 	{
 		V_0 = G_B6_0;
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:410>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:460>
 		AnimationClip_t00BD2F131D308A4AD2C6B0BF66644FC25FECE712* L_9 = ___1_runClip;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_10;
@@ -7816,17 +7966,17 @@ IL_004f:
 IL_0058:
 	{
 		V_1 = G_B10_0;
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:411>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:461>
 		Animator_t8A52E42AE54F76681838FE9E632683EF3952E883* L_16 = __this->___chainsawAnimator;
 		float L_17 = V_0;
 		NullCheck(L_16);
 		Animator_SetFloat_m10C78733FAFC7AFEDBDACC48B7C66D3A35A0A7FE(L_16, _stringLiteral5B12E3F5FF34FB7CFEB2878ED7F3289E7FC68EA8, L_17, NULL);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:412>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:462>
 		Animator_t8A52E42AE54F76681838FE9E632683EF3952E883* L_18 = __this->___chainsawAnimator;
 		float L_19 = V_1;
 		NullCheck(L_18);
 		Animator_SetFloat_m10C78733FAFC7AFEDBDACC48B7C66D3A35A0A7FE(L_18, _stringLiteralA8FD3D9F6A55F68695FC69ADB822241520AEF2FE, L_19, NULL);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:413>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:463>
 		return;
 	}
 }
@@ -7841,7 +7991,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ChainSaw_Move_SetClicked_mFDD88943D91804
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:417>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:467>
 		Animator_t8A52E42AE54F76681838FE9E632683EF3952E883* L_0 = __this->___bgAnimator;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_1;
@@ -7852,7 +8002,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ChainSaw_Move_SetClicked_mFDD88943D91804
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:417>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:467>
 		Animator_t8A52E42AE54F76681838FE9E632683EF3952E883* L_2 = __this->___bgAnimator;
 		il2cpp_codegen_runtime_class_init_inline(ChainSaw_Move_tF883D94E5CF5F48990BC7BEF800715DB9124DB2C_il2cpp_TypeInfo_var);
 		int32_t L_3 = ((ChainSaw_Move_tF883D94E5CF5F48990BC7BEF800715DB9124DB2C_StaticFields*)il2cpp_codegen_static_fields_for(ChainSaw_Move_tF883D94E5CF5F48990BC7BEF800715DB9124DB2C_il2cpp_TypeInfo_var))->___ClickedHash;
@@ -7863,7 +8013,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ChainSaw_Move_SetClicked_mFDD88943D91804
 
 IL_001e:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:418>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:468>
 		Animator_t8A52E42AE54F76681838FE9E632683EF3952E883* L_5 = __this->___chainsawAnimator;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_6;
@@ -7874,7 +8024,7 @@ IL_001e:
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:418>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:468>
 		Animator_t8A52E42AE54F76681838FE9E632683EF3952E883* L_7 = __this->___chainsawAnimator;
 		il2cpp_codegen_runtime_class_init_inline(ChainSaw_Move_tF883D94E5CF5F48990BC7BEF800715DB9124DB2C_il2cpp_TypeInfo_var);
 		int32_t L_8 = ((ChainSaw_Move_tF883D94E5CF5F48990BC7BEF800715DB9124DB2C_StaticFields*)il2cpp_codegen_static_fields_for(ChainSaw_Move_tF883D94E5CF5F48990BC7BEF800715DB9124DB2C_il2cpp_TypeInfo_var))->___ClickedHash;
@@ -7885,7 +8035,7 @@ IL_001e:
 
 IL_003c:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:419>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:469>
 		return;
 	}
 }
@@ -7908,13 +8058,13 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ChainSaw_Move_OnTriggerEnter2D_m250CA345
 	Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 V_2;
 	memset((&V_2), 0, sizeof(V_2));
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:423>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:473>
 		Collider2D_t6A17BA7734600EF3F26588E9ED903617D5B8EB52* L_0 = ___0_other;
 		NullCheck(L_0);
 		Tree__tFA987F454753111B5A228B5494D77012BF1E0C67* L_1;
 		L_1 = Component_GetComponent_TisTree__tFA987F454753111B5A228B5494D77012BF1E0C67_mBB5A71B5C260BEFD2F59BE01613BF33DB9A65792(L_0, Component_GetComponent_TisTree__tFA987F454753111B5A228B5494D77012BF1E0C67_mBB5A71B5C260BEFD2F59BE01613BF33DB9A65792_RuntimeMethod_var);
 		V_0 = L_1;
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:424>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:474>
 		Tree__tFA987F454753111B5A228B5494D77012BF1E0C67* L_2 = V_0;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_3;
@@ -7936,7 +8086,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ChainSaw_Move_OnTriggerEnter2D_m250CA345
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:425>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:475>
 		List_1_t7EECB4E7B1D0455D3404500CED8011EECF671834* L_7 = __this->___contacts;
 		Tree__tFA987F454753111B5A228B5494D77012BF1E0C67* L_8 = V_0;
 		NullCheck(L_7);
@@ -7945,7 +8095,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ChainSaw_Move_OnTriggerEnter2D_m250CA345
 
 IL_002a:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:427>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:477>
 		Collider2D_t6A17BA7734600EF3F26588E9ED903617D5B8EB52* L_9 = ___0_other;
 		NullCheck(L_9);
 		bool L_10;
@@ -7963,10 +8113,10 @@ IL_002a:
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:429>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:479>
 		float L_12;
 		L_12 = Random_Range_m5236C99A7D8AE6AC9190592DC66016652A2D2494((0.0f), (100.0f), NULL);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:430>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:480>
 		float L_13 = __this->___kickback;
 		float L_14;
 		L_14 = Mathf_Clamp_mEB9AEA827D27D20FCC787F7375156AF46BB12BBF_inline(L_13, (0.0f), (100.0f), NULL);
@@ -7976,7 +8126,7 @@ IL_002a:
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:432>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:482>
 		KickbackUI_t43EA8073148294E1A580C9A23417DBC7D9179B77* L_15 = __this->___kickbackUI;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_16;
@@ -7987,7 +8137,7 @@ IL_002a:
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:434>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:484>
 		KickbackUI_t43EA8073148294E1A580C9A23417DBC7D9179B77* L_17 = __this->___kickbackUI;
 		NullCheck(L_17);
 		KickbackUI_Show_m8E7C9658B46CE4BB39C2C5EC0579EB19D90CC5B8(L_17, (-1.0f), NULL);
@@ -7995,7 +8145,7 @@ IL_002a:
 
 IL_0086:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:436>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:486>
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_18;
 		L_18 = Component_get_transform_m2919A1D81931E6932C7F06D4C2F0AB8DDA9A5371(__this, NULL);
 		NullCheck(L_18);
@@ -8014,7 +8164,7 @@ IL_0086:
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_24;
 		L_24 = Vector3_get_normalized_m736BBF65D5CDA7A18414370D15B4DFCC1E466F07_inline((&V_2), NULL);
 		V_1 = L_24;
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:437>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:487>
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_25 = V_1;
 		RuntimeObject* L_26;
 		L_26 = ChainSaw_Move_DoKickbackAndGameOver_mF055614BC4FE05282853C3D65F05F73C37A00328(__this, L_25, NULL);
@@ -8025,13 +8175,13 @@ IL_0086:
 
 IL_00b9:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:441>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:491>
 		ChainSaw_Move_TriggerOverhit_m3A1191DFFA4006E36D8567B90020AC385E1CE36A(__this, NULL);
 	}
 
 IL_00bf:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:444>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:494>
 		return;
 	}
 }
@@ -8041,17 +8191,17 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* ChainSaw_Move_DoKickbackAndGam
 	static bool s_Il2CppMethodInitialized;
 	if (!s_Il2CppMethodInitialized)
 	{
-		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&U3CDoKickbackAndGameOverU3Ed__66_tC994EFE3DF8CEAFE8D0E73B50402FDD86DCBA0FF_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&U3CDoKickbackAndGameOverU3Ed__74_t8FE0092F29843966DE6B063DBD5BEDF1FC92D767_il2cpp_TypeInfo_var);
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		U3CDoKickbackAndGameOverU3Ed__66_tC994EFE3DF8CEAFE8D0E73B50402FDD86DCBA0FF* L_0 = (U3CDoKickbackAndGameOverU3Ed__66_tC994EFE3DF8CEAFE8D0E73B50402FDD86DCBA0FF*)il2cpp_codegen_object_new(U3CDoKickbackAndGameOverU3Ed__66_tC994EFE3DF8CEAFE8D0E73B50402FDD86DCBA0FF_il2cpp_TypeInfo_var);
-		U3CDoKickbackAndGameOverU3Ed__66__ctor_m7B40CEE865A143EB0260CFA9DEDFE82DD0DDC114(L_0, 0, NULL);
-		U3CDoKickbackAndGameOverU3Ed__66_tC994EFE3DF8CEAFE8D0E73B50402FDD86DCBA0FF* L_1 = L_0;
+		U3CDoKickbackAndGameOverU3Ed__74_t8FE0092F29843966DE6B063DBD5BEDF1FC92D767* L_0 = (U3CDoKickbackAndGameOverU3Ed__74_t8FE0092F29843966DE6B063DBD5BEDF1FC92D767*)il2cpp_codegen_object_new(U3CDoKickbackAndGameOverU3Ed__74_t8FE0092F29843966DE6B063DBD5BEDF1FC92D767_il2cpp_TypeInfo_var);
+		U3CDoKickbackAndGameOverU3Ed__74__ctor_m05399775D40DAC8B404E6465F8CD61E80F7A9795(L_0, 0, NULL);
+		U3CDoKickbackAndGameOverU3Ed__74_t8FE0092F29843966DE6B063DBD5BEDF1FC92D767* L_1 = L_0;
 		NullCheck(L_1);
 		L_1->___U3CU3E4__this = __this;
 		Il2CppCodeGenWriteBarrier((void**)(&L_1->___U3CU3E4__this), (void*)__this);
-		U3CDoKickbackAndGameOverU3Ed__66_tC994EFE3DF8CEAFE8D0E73B50402FDD86DCBA0FF* L_2 = L_1;
+		U3CDoKickbackAndGameOverU3Ed__74_t8FE0092F29843966DE6B063DBD5BEDF1FC92D767* L_2 = L_1;
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_3 = ___0_direction;
 		NullCheck(L_2);
 		L_2->___direction = L_3;
@@ -8062,7 +8212,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* ChainSaw_Move_DoKickbackAndGam
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ChainSaw_Move_TriggerOverhit_m3A1191DFFA4006E36D8567B90020AC385E1CE36A (ChainSaw_Move_tF883D94E5CF5F48990BC7BEF800715DB9124DB2C* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:479>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:527>
 		bool L_0 = __this->___isOverhited;
 		if (!L_0)
 		{
@@ -8070,24 +8220,24 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ChainSaw_Move_TriggerOverhit_m3A1191DFFA
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:479>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:527>
 		return;
 	}
 
 IL_0009:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:480>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:528>
 		float L_1 = __this->___maxOverhit;
 		__this->___overhit = L_1;
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:481>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:529>
 		__this->___isOverhited = (bool)1;
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:482>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:530>
 		__this->___coolTimer = (0.0f);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:483>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:531>
 		ChainSaw_Move_SetClicked_mFDD88943D91804BEF5447358B9393FF9890284D3(__this, (bool)0, NULL);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:484>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:532>
 		ChainSaw_Move_ShowSmoke_m714037068747A60B1CFA55273EE4FB23EF724876(__this, NULL);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:485>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:533>
 		return;
 	}
 }
@@ -8104,13 +8254,13 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ChainSaw_Move_OnTriggerExit2D_m7E072FFB3
 	}
 	Tree__tFA987F454753111B5A228B5494D77012BF1E0C67* V_0 = NULL;
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:489>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:537>
 		Collider2D_t6A17BA7734600EF3F26588E9ED903617D5B8EB52* L_0 = ___0_other;
 		NullCheck(L_0);
 		Tree__tFA987F454753111B5A228B5494D77012BF1E0C67* L_1;
 		L_1 = Component_GetComponent_TisTree__tFA987F454753111B5A228B5494D77012BF1E0C67_mBB5A71B5C260BEFD2F59BE01613BF33DB9A65792(L_0, Component_GetComponent_TisTree__tFA987F454753111B5A228B5494D77012BF1E0C67_mBB5A71B5C260BEFD2F59BE01613BF33DB9A65792_RuntimeMethod_var);
 		V_0 = L_1;
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:490>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:538>
 		Tree__tFA987F454753111B5A228B5494D77012BF1E0C67* L_2 = V_0;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_3;
@@ -8121,13 +8271,13 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ChainSaw_Move_OnTriggerExit2D_m7E072FFB3
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:492>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:540>
 		List_1_t7EECB4E7B1D0455D3404500CED8011EECF671834* L_4 = __this->___contacts;
 		Tree__tFA987F454753111B5A228B5494D77012BF1E0C67* L_5 = V_0;
 		NullCheck(L_4);
 		bool L_6;
 		L_6 = List_1_Remove_m7A8C3854B9EA690D94C1FE72C8AE8D36879742E0(L_4, L_5, List_1_Remove_m7A8C3854B9EA690D94C1FE72C8AE8D36879742E0_RuntimeMethod_var);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:493>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:541>
 		Tree__tFA987F454753111B5A228B5494D77012BF1E0C67* L_7 = __this->___currentTarget;
 		Tree__tFA987F454753111B5A228B5494D77012BF1E0C67* L_8 = V_0;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
@@ -8139,16 +8289,16 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ChainSaw_Move_OnTriggerExit2D_m7E072FFB3
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:495>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:543>
 		__this->___currentTarget = (Tree__tFA987F454753111B5A228B5494D77012BF1E0C67*)NULL;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___currentTarget), (void*)(Tree__tFA987F454753111B5A228B5494D77012BF1E0C67*)NULL);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:496>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:544>
 		__this->___damageTimer = (0.0f);
 	}
 
 IL_003d:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:499>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:547>
 		return;
 	}
 }
@@ -8166,7 +8316,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ChainSaw_Move_CleanContacts_m7EE4F47B717
 	}
 	int32_t V_0 = 0;
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:503>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:551>
 		List_1_t7EECB4E7B1D0455D3404500CED8011EECF671834* L_0 = __this->___contacts;
 		NullCheck(L_0);
 		int32_t L_1;
@@ -8177,7 +8327,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ChainSaw_Move_CleanContacts_m7EE4F47B717
 
 IL_0010:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:505>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:553>
 		List_1_t7EECB4E7B1D0455D3404500CED8011EECF671834* L_2 = __this->___contacts;
 		int32_t L_3 = V_0;
 		NullCheck(L_2);
@@ -8211,7 +8361,7 @@ IL_0010:
 
 IL_003c:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:506>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:554>
 		List_1_t7EECB4E7B1D0455D3404500CED8011EECF671834* L_11 = __this->___contacts;
 		int32_t L_12 = V_0;
 		NullCheck(L_11);
@@ -8220,14 +8370,14 @@ IL_003c:
 
 IL_0048:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:503>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:551>
 		int32_t L_13 = V_0;
 		V_0 = ((int32_t)il2cpp_codegen_subtract(L_13, 1));
 	}
 
 IL_004c:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:503>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:551>
 		int32_t L_14 = V_0;
 		if ((((int32_t)L_14) >= ((int32_t)0)))
 		{
@@ -8235,7 +8385,7 @@ IL_004c:
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:508>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:556>
 		return;
 	}
 }
@@ -8263,18 +8413,18 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Tree__tFA987F454753111B5A228B5494D77012BF1E0C
 	Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 V_6;
 	memset((&V_6), 0, sizeof(V_6));
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:512>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:560>
 		V_0 = (Tree__tFA987F454753111B5A228B5494D77012BF1E0C67*)NULL;
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:513>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:561>
 		V_1 = (std::numeric_limits<float>::infinity());
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:514>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:562>
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_0;
 		L_0 = Component_get_transform_m2919A1D81931E6932C7F06D4C2F0AB8DDA9A5371(__this, NULL);
 		NullCheck(L_0);
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_1;
 		L_1 = Transform_get_position_m69CD5FA214FDAE7BB701552943674846C220FDE1(L_0, NULL);
 		V_2 = L_1;
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:516>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:564>
 		List_1_t7EECB4E7B1D0455D3404500CED8011EECF671834* L_2 = __this->___contacts;
 		NullCheck(L_2);
 		Enumerator_t1987A6D63F5EBEB6A812A1ED013A9B6AD9A29290 L_3;
@@ -8299,11 +8449,11 @@ FINALLY_0068:
 
 IL_0022_1:
 			{
-				//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:516>
+				//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:564>
 				Tree__tFA987F454753111B5A228B5494D77012BF1E0C67* L_4;
 				L_4 = Enumerator_get_Current_m648DD9B12D29E91279A8415033CB78DEA5EE4A1F_inline((&V_3), Enumerator_get_Current_m648DD9B12D29E91279A8415033CB78DEA5EE4A1F_RuntimeMethod_var);
 				V_4 = L_4;
-				//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:518>
+				//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:566>
 				Tree__tFA987F454753111B5A228B5494D77012BF1E0C67* L_5 = V_4;
 				il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 				bool L_6;
@@ -8314,7 +8464,7 @@ IL_0022_1:
 				}
 			}
 			{
-				//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:519>
+				//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:567>
 				Tree__tFA987F454753111B5A228B5494D77012BF1E0C67* L_7 = V_4;
 				NullCheck(L_7);
 				Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_8;
@@ -8329,7 +8479,7 @@ IL_0022_1:
 				float L_12;
 				L_12 = Vector3_get_sqrMagnitude_m43C27DEC47C4811FB30AB474FF2131A963B66FC8_inline((&V_6), NULL);
 				V_5 = L_12;
-				//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:520>
+				//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:568>
 				float L_13 = V_5;
 				float L_14 = V_1;
 				if ((!(((float)L_13) < ((float)L_14))))
@@ -8338,17 +8488,17 @@ IL_0022_1:
 				}
 			}
 			{
-				//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:522>
+				//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:570>
 				float L_15 = V_5;
 				V_1 = L_15;
-				//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:523>
+				//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:571>
 				Tree__tFA987F454753111B5A228B5494D77012BF1E0C67* L_16 = V_4;
 				V_0 = L_16;
 			}
 
 IL_005d_1:
 			{
-				//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:516>
+				//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:564>
 				bool L_17;
 				L_17 = Enumerator_MoveNext_mF0F38383CDADCEB0371EC2050BA8E8834790011B((&V_3), Enumerator_MoveNext_mF0F38383CDADCEB0371EC2050BA8E8834790011B_RuntimeMethod_var);
 				if (L_17)
@@ -8368,7 +8518,7 @@ IL_005d_1:
 
 IL_0076:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:526>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:574>
 		Tree__tFA987F454753111B5A228B5494D77012BF1E0C67* L_18 = V_0;
 		return L_18;
 	}
@@ -8377,9 +8527,9 @@ IL_0076:
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ChainSaw_Move_OnDisable_mA6DDC28A57C7F25B4B0E91246333B27A5931290B (ChainSaw_Move_tF883D94E5CF5F48990BC7BEF800715DB9124DB2C* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:531>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:579>
 		ChainSaw_Move_SetClicked_mFDD88943D91804BEF5447358B9393FF9890284D3(__this, (bool)0, NULL);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:532>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:580>
 		Coroutine_t85EA685566A254C23F3FD77AB5BDFFFF8799596B* L_0 = __this->___firstHitCo;
 		if (!L_0)
 		{
@@ -8387,19 +8537,19 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ChainSaw_Move_OnDisable_mA6DDC28A57C7F25
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:532>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:580>
 		Coroutine_t85EA685566A254C23F3FD77AB5BDFFFF8799596B* L_1 = __this->___firstHitCo;
 		MonoBehaviour_StopCoroutine_mB0FC91BE84203BD8E360B3FBAE5B958B4C5ED22A(__this, L_1, NULL);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:532>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:580>
 		__this->___firstHitCo = (Coroutine_t85EA685566A254C23F3FD77AB5BDFFFF8799596B*)NULL;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___firstHitCo), (void*)(Coroutine_t85EA685566A254C23F3FD77AB5BDFFFF8799596B*)NULL);
 	}
 
 IL_0022:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:533>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:581>
 		ChainSaw_Move_HideSmoke_mB69C45F87D20684AAC57891075134731CF1ED826(__this, NULL);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:534>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:582>
 		return;
 	}
 }
@@ -8427,7 +8577,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ChainSaw_Move_ShowSmoke_m714037068747A60
 	Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 G_B18_0;
 	memset((&G_B18_0), 0, sizeof(G_B18_0));
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:538>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:586>
 		bool L_0 = __this->___smokeSpawned;
 		if (!L_0)
 		{
@@ -8435,15 +8585,15 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ChainSaw_Move_ShowSmoke_m714037068747A60
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:538>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:586>
 		return;
 	}
 
 IL_0009:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:539>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:587>
 		__this->___smokeSpawned = (bool)1;
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:540>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:588>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_1 = __this->___smokePrefab;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_2;
@@ -8454,13 +8604,13 @@ IL_0009:
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:540>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:588>
 		return;
 	}
 
 IL_001f:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:542>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:590>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_3 = __this->___currentSmoke;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_4;
@@ -8483,13 +8633,13 @@ IL_001f:
 
 IL_003b:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:542>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:590>
 		return;
 	}
 
 IL_003c:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:544>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:592>
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_7 = __this->___smokeAnchor;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_8;
@@ -8515,9 +8665,9 @@ IL_0052:
 IL_0058:
 	{
 		V_0 = G_B10_0;
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:545>
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:546>
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:547>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:593>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:594>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:595>
 		bool L_11 = __this->___smokeFollow;
 		if (L_11)
 		{
@@ -8549,7 +8699,7 @@ IL_0074:
 IL_0080:
 	{
 		V_1 = G_B13_0;
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:549>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:597>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_19 = __this->___smokePrefab;
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_20 = V_1;
 		Quaternion_tDA59F214EF07D7700B26E40E562F267AF7306974 L_21;
@@ -8559,7 +8709,7 @@ IL_0080:
 		L_22 = Object_Instantiate_TisGameObject_t76FEDD663AB33C991A9C9A23129337651094216F_m831D2F71DF2AA6C93AFDFEFA04CF2CFC5FBBCDB4(L_19, L_20, L_21, Object_Instantiate_TisGameObject_t76FEDD663AB33C991A9C9A23129337651094216F_m831D2F71DF2AA6C93AFDFEFA04CF2CFC5FBBCDB4_RuntimeMethod_var);
 		__this->___currentSmoke = L_22;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___currentSmoke), (void*)L_22);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:550>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:598>
 		bool L_23 = __this->___smokeFollow;
 		if (!L_23)
 		{
@@ -8567,7 +8717,7 @@ IL_0080:
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:551>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:599>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_24 = __this->___currentSmoke;
 		NullCheck(L_24);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_25;
@@ -8579,7 +8729,7 @@ IL_0080:
 
 IL_00b2:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:553>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:601>
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_27 = __this->___smokeLocalOffset;
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_28;
 		memset((&L_28), 0, sizeof(L_28));
@@ -8587,9 +8737,9 @@ IL_00b2:
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_29;
 		L_29 = Vector3_op_Addition_m78C0EC70CB66E8DCAC225743D82B268DAEE92067_inline(L_27, L_28, NULL);
 		V_2 = L_29;
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:554>
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:555>
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:556>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:602>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:603>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:604>
 		bool L_30 = __this->___smokeFollow;
 		if (L_30)
 		{
@@ -8621,7 +8771,7 @@ IL_00e8:
 IL_00ef:
 	{
 		V_3 = G_B18_0;
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:558>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:606>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_38 = __this->___smokePrefab;
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_39 = V_3;
 		Quaternion_tDA59F214EF07D7700B26E40E562F267AF7306974 L_40;
@@ -8631,7 +8781,7 @@ IL_00ef:
 		L_41 = Object_Instantiate_TisGameObject_t76FEDD663AB33C991A9C9A23129337651094216F_m831D2F71DF2AA6C93AFDFEFA04CF2CFC5FBBCDB4(L_38, L_39, L_40, Object_Instantiate_TisGameObject_t76FEDD663AB33C991A9C9A23129337651094216F_m831D2F71DF2AA6C93AFDFEFA04CF2CFC5FBBCDB4_RuntimeMethod_var);
 		__this->___secondSmoke = L_41;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___secondSmoke), (void*)L_41);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:559>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:607>
 		bool L_42 = __this->___smokeFollow;
 		if (!L_42)
 		{
@@ -8639,7 +8789,7 @@ IL_00ef:
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:560>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:608>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_43 = __this->___secondSmoke;
 		NullCheck(L_43);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_44;
@@ -8651,14 +8801,14 @@ IL_00ef:
 
 IL_0121:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:562>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:610>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_46 = __this->___currentSmoke;
 		NullCheck(L_46);
 		ParticleSystem_tB19986EE308BD63D36FB6025EEEAFBEDB97C67C1* L_47;
 		L_47 = GameObject_GetComponentInChildren_TisParticleSystem_tB19986EE308BD63D36FB6025EEEAFBEDB97C67C1_m4D58B1A61AC6006F3EB95D60B23DAACE124D5114(L_46, GameObject_GetComponentInChildren_TisParticleSystem_tB19986EE308BD63D36FB6025EEEAFBEDB97C67C1_m4D58B1A61AC6006F3EB95D60B23DAACE124D5114_RuntimeMethod_var);
 		__this->___currentSmokePS = L_47;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___currentSmokePS), (void*)L_47);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:563>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:611>
 		ParticleSystem_tB19986EE308BD63D36FB6025EEEAFBEDB97C67C1* L_48 = __this->___currentSmokePS;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_49;
@@ -8669,7 +8819,7 @@ IL_0121:
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:563>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:611>
 		ParticleSystem_tB19986EE308BD63D36FB6025EEEAFBEDB97C67C1* L_50 = __this->___currentSmokePS;
 		NullCheck(L_50);
 		ParticleSystem_Play_mD943E601BFE16CB9BB5D1F5E6AED5C36F5F11EF5(L_50, NULL);
@@ -8677,14 +8827,14 @@ IL_0121:
 
 IL_014b:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:565>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:613>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_51 = __this->___secondSmoke;
 		NullCheck(L_51);
 		ParticleSystem_tB19986EE308BD63D36FB6025EEEAFBEDB97C67C1* L_52;
 		L_52 = GameObject_GetComponentInChildren_TisParticleSystem_tB19986EE308BD63D36FB6025EEEAFBEDB97C67C1_m4D58B1A61AC6006F3EB95D60B23DAACE124D5114(L_51, GameObject_GetComponentInChildren_TisParticleSystem_tB19986EE308BD63D36FB6025EEEAFBEDB97C67C1_m4D58B1A61AC6006F3EB95D60B23DAACE124D5114_RuntimeMethod_var);
 		__this->___secondSmokePS = L_52;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___secondSmokePS), (void*)L_52);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:566>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:614>
 		ParticleSystem_tB19986EE308BD63D36FB6025EEEAFBEDB97C67C1* L_53 = __this->___secondSmokePS;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_54;
@@ -8695,7 +8845,7 @@ IL_014b:
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:566>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:614>
 		ParticleSystem_tB19986EE308BD63D36FB6025EEEAFBEDB97C67C1* L_55 = __this->___secondSmokePS;
 		NullCheck(L_55);
 		ParticleSystem_Play_mD943E601BFE16CB9BB5D1F5E6AED5C36F5F11EF5(L_55, NULL);
@@ -8703,7 +8853,7 @@ IL_014b:
 
 IL_0175:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:567>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:615>
 		return;
 	}
 }
@@ -8717,7 +8867,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ChainSaw_Move_HideSmoke_mB69C45F87D20684
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:571>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:619>
 		ParticleSystem_tB19986EE308BD63D36FB6025EEEAFBEDB97C67C1* L_0 = __this->___currentSmokePS;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_1;
@@ -8728,7 +8878,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ChainSaw_Move_HideSmoke_mB69C45F87D20684
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:572>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:620>
 		ParticleSystem_tB19986EE308BD63D36FB6025EEEAFBEDB97C67C1* L_2 = __this->___currentSmokePS;
 		NullCheck(L_2);
 		ParticleSystem_Stop_mB5761CB85083F593FFEC3D27931CACF1855A6326(L_2, (bool)1, 1, NULL);
@@ -8736,7 +8886,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ChainSaw_Move_HideSmoke_mB69C45F87D20684
 
 IL_001b:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:573>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:621>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_3 = __this->___currentSmoke;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_4;
@@ -8747,7 +8897,7 @@ IL_001b:
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:574>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:622>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_5 = __this->___currentSmoke;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		Object_Destroy_mE97D0A766419A81296E8D4E5C23D01D3FE91ACBB(L_5, NULL);
@@ -8755,7 +8905,7 @@ IL_001b:
 
 IL_0034:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:576>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:624>
 		ParticleSystem_tB19986EE308BD63D36FB6025EEEAFBEDB97C67C1* L_6 = __this->___secondSmokePS;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_7;
@@ -8766,7 +8916,7 @@ IL_0034:
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:577>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:625>
 		ParticleSystem_tB19986EE308BD63D36FB6025EEEAFBEDB97C67C1* L_8 = __this->___secondSmokePS;
 		NullCheck(L_8);
 		ParticleSystem_Stop_mB5761CB85083F593FFEC3D27931CACF1855A6326(L_8, (bool)1, 1, NULL);
@@ -8774,7 +8924,7 @@ IL_0034:
 
 IL_004f:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:578>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:626>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_9 = __this->___secondSmoke;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_10;
@@ -8785,7 +8935,7 @@ IL_004f:
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:579>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:627>
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_11 = __this->___secondSmoke;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		Object_Destroy_mE97D0A766419A81296E8D4E5C23D01D3FE91ACBB(L_11, NULL);
@@ -8793,21 +8943,21 @@ IL_004f:
 
 IL_0068:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:581>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:629>
 		__this->___currentSmoke = (GameObject_t76FEDD663AB33C991A9C9A23129337651094216F*)NULL;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___currentSmoke), (void*)(GameObject_t76FEDD663AB33C991A9C9A23129337651094216F*)NULL);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:582>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:630>
 		__this->___secondSmoke = (GameObject_t76FEDD663AB33C991A9C9A23129337651094216F*)NULL;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___secondSmoke), (void*)(GameObject_t76FEDD663AB33C991A9C9A23129337651094216F*)NULL);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:583>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:631>
 		__this->___currentSmokePS = (ParticleSystem_tB19986EE308BD63D36FB6025EEEAFBEDB97C67C1*)NULL;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___currentSmokePS), (void*)(ParticleSystem_tB19986EE308BD63D36FB6025EEEAFBEDB97C67C1*)NULL);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:584>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:632>
 		__this->___secondSmokePS = (ParticleSystem_tB19986EE308BD63D36FB6025EEEAFBEDB97C67C1*)NULL;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___secondSmokePS), (void*)(ParticleSystem_tB19986EE308BD63D36FB6025EEEAFBEDB97C67C1*)NULL);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:585>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:633>
 		__this->___smokeSpawned = (bool)0;
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:586>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:634>
 		return;
 	}
 }
@@ -8851,29 +9001,39 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ChainSaw_Move__ctor_m2206408D3F8EFB518E5
 		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:30>
 		__this->___coolTime = (5.0f);
 		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:35>
-		__this->___kickback = (100.0f);
+		__this->___quickTapWindow = (0.5f);
 		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:36>
-		__this->___kickbackForce = (3.0f);
+		__this->___quickTapMultiplier = (2.0f);
 		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:37>
+		__this->___quickTapFlatBonus = (1.0f);
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:38>
+		__this->___idleDecayDelay = (0.200000003f);
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:39>
+		__this->___idleDecayMultiplier = (6.0f);
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:46>
+		__this->___kickback = (100.0f);
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:47>
+		__this->___kickbackForce = (3.0f);
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:48>
 		__this->___gameOverDelay = (1.5f);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:51>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:62>
 		AnimationClipU5BU5D_t48CE1A495BA95608745A065C735F2D5BB8DE5A0F* L_3 = (AnimationClipU5BU5D_t48CE1A495BA95608745A065C735F2D5BB8DE5A0F*)(AnimationClipU5BU5D_t48CE1A495BA95608745A065C735F2D5BB8DE5A0F*)SZArrayNew(AnimationClipU5BU5D_t48CE1A495BA95608745A065C735F2D5BB8DE5A0F_il2cpp_TypeInfo_var, (uint32_t)((int32_t)10));
 		__this->___idleByGrade = L_3;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___idleByGrade), (void*)L_3);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:52>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:63>
 		AnimationClipU5BU5D_t48CE1A495BA95608745A065C735F2D5BB8DE5A0F* L_4 = (AnimationClipU5BU5D_t48CE1A495BA95608745A065C735F2D5BB8DE5A0F*)(AnimationClipU5BU5D_t48CE1A495BA95608745A065C735F2D5BB8DE5A0F*)SZArrayNew(AnimationClipU5BU5D_t48CE1A495BA95608745A065C735F2D5BB8DE5A0F_il2cpp_TypeInfo_var, (uint32_t)((int32_t)10));
 		__this->___runByGrade = L_4;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___runByGrade), (void*)L_4);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:55>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:66>
 		__this->___appliedGrade = (-1);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:70>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:81>
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_5;
 		memset((&L_5), 0, sizeof(L_5));
 		Vector3__ctor_m376936E6B999EF1ECBE57D990A386303E2283DE0_inline((&L_5), (0.200000003f), (0.150000006f), (0.0f), NULL);
 		__this->___smokeLocalOffset = L_5;
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:71>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:82>
 		__this->___smokeFollow = (bool)1;
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:91>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:101>
 		__this->___treeEffectChangeDelay = (0.200000003f);
 		MonoBehaviour__ctor_m592DB0105CA0BC97AA1C5F4AD27B12D68A3B7C1E(__this, NULL);
 		return;
@@ -8890,7 +9050,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ChainSaw_Move__cctor_mD05336011EEE622107
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:60>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:71>
 		int32_t L_0;
 		L_0 = Animator_StringToHash_mD67B872C411BE37641F49D7AA1DBD45B67F63E3A(_stringLiteralC1EBBA863C4CF7E0932C8325E2A21E01AD33310F, NULL);
 		((ChainSaw_Move_tF883D94E5CF5F48990BC7BEF800715DB9124DB2C_StaticFields*)il2cpp_codegen_static_fields_for(ChainSaw_Move_tF883D94E5CF5F48990BC7BEF800715DB9124DB2C_il2cpp_TypeInfo_var))->___ClickedHash = L_0;
@@ -8906,7 +9066,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ChainSaw_Move__cctor_mD05336011EEE622107
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
 // Method Definition Index: 52085
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CDoKickbackAndGameOverU3Ed__66__ctor_m7B40CEE865A143EB0260CFA9DEDFE82DD0DDC114 (U3CDoKickbackAndGameOverU3Ed__66_tC994EFE3DF8CEAFE8D0E73B50402FDD86DCBA0FF* __this, int32_t ___0_U3CU3E1__state, const RuntimeMethod* method) 
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CDoKickbackAndGameOverU3Ed__74__ctor_m05399775D40DAC8B404E6465F8CD61E80F7A9795 (U3CDoKickbackAndGameOverU3Ed__74_t8FE0092F29843966DE6B063DBD5BEDF1FC92D767* __this, int32_t ___0_U3CU3E1__state, const RuntimeMethod* method) 
 {
 	{
 		Object__ctor_mE837C6B9FA8C6D5D109F4B2EC885D79919AC0EA2(__this, NULL);
@@ -8916,14 +9076,14 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CDoKickbackAndGameOverU3Ed__66__ctor_m
 	}
 }
 // Method Definition Index: 52086
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CDoKickbackAndGameOverU3Ed__66_System_IDisposable_Dispose_m4D0F6D3BC5FF8541A5FB55901E104120105A8E03 (U3CDoKickbackAndGameOverU3Ed__66_tC994EFE3DF8CEAFE8D0E73B50402FDD86DCBA0FF* __this, const RuntimeMethod* method) 
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CDoKickbackAndGameOverU3Ed__74_System_IDisposable_Dispose_m805053DD22DB1E0BE4C74E4DD48DE90746F6CD11 (U3CDoKickbackAndGameOverU3Ed__74_t8FE0092F29843966DE6B063DBD5BEDF1FC92D767* __this, const RuntimeMethod* method) 
 {
 	{
 		return;
 	}
 }
 // Method Definition Index: 52087
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CDoKickbackAndGameOverU3Ed__66_MoveNext_m8DF3E63925BEA5C4023789F736134E0DDF8A30D7 (U3CDoKickbackAndGameOverU3Ed__66_tC994EFE3DF8CEAFE8D0E73B50402FDD86DCBA0FF* __this, const RuntimeMethod* method) 
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CDoKickbackAndGameOverU3Ed__74_MoveNext_mDA2E1E9A51ED8B902F5173DEDE1636F689F7551D (U3CDoKickbackAndGameOverU3Ed__74_t8FE0092F29843966DE6B063DBD5BEDF1FC92D767* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
 	if (!s_Il2CppMethodInitialized)
@@ -8949,7 +9109,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CDoKickbackAndGameOverU3Ed__66_MoveNex
 		int32_t L_3 = V_0;
 		if ((((int32_t)L_3) == ((int32_t)1)))
 		{
-			goto IL_011a;
+			goto IL_0127;
 		}
 	}
 	{
@@ -8959,170 +9119,187 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CDoKickbackAndGameOverU3Ed__66_MoveNex
 IL_001a:
 	{
 		__this->___U3CU3E1__state = (-1);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:450>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:498>
 		ChainSaw_Move_tF883D94E5CF5F48990BC7BEF800715DB9124DB2C* L_4 = V_1;
 		NullCheck(L_4);
 		L_4->___isGameOver = (bool)1;
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:451>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:499>
 		ChainSaw_Move_tF883D94E5CF5F48990BC7BEF800715DB9124DB2C* L_5 = V_1;
 		NullCheck(L_5);
 		ChainSaw_Move_SetClicked_mFDD88943D91804BEF5447358B9393FF9890284D3(L_5, (bool)0, NULL);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:453>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:501>
 		ChainSaw_Move_tF883D94E5CF5F48990BC7BEF800715DB9124DB2C* L_6 = V_1;
 		NullCheck(L_6);
 		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_7 = L_6->___currTreeHitParticle;
-		NullCheck(L_7);
-		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_7, (bool)0, NULL);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:455>
-		ChainSaw_Move_tF883D94E5CF5F48990BC7BEF800715DB9124DB2C* L_8 = V_1;
-		NullCheck(L_8);
-		bool L_9 = L_8->___isPlayingChainsawSound;
-		if (!L_9)
+		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
+		bool L_8;
+		L_8 = Object_op_Implicit_m93896EF7D68FA113C42D3FE2BC6F661FC7EF514A(L_7, NULL);
+		if (!L_8)
 		{
-			goto IL_0063;
+			goto IL_0048;
 		}
 	}
 	{
-		ChainSaw_Move_tF883D94E5CF5F48990BC7BEF800715DB9124DB2C* L_10 = V_1;
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:501>
+		ChainSaw_Move_tF883D94E5CF5F48990BC7BEF800715DB9124DB2C* L_9 = V_1;
+		NullCheck(L_9);
+		GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* L_10 = L_9->___currTreeHitParticle;
 		NullCheck(L_10);
-		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_11 = L_10->___audioSource;
-		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
-		bool L_12;
-		L_12 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_11, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
+		GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(L_10, (bool)0, NULL);
+	}
+
+IL_0048:
+	{
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:503>
+		ChainSaw_Move_tF883D94E5CF5F48990BC7BEF800715DB9124DB2C* L_11 = V_1;
+		NullCheck(L_11);
+		bool L_12 = L_11->___isPlayingChainsawSound;
 		if (!L_12)
 		{
-			goto IL_0063;
+			goto IL_0070;
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:457>
 		ChainSaw_Move_tF883D94E5CF5F48990BC7BEF800715DB9124DB2C* L_13 = V_1;
 		NullCheck(L_13);
 		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_14 = L_13->___audioSource;
-		NullCheck(L_14);
-		AudioSource_Stop_m318F17F17A147C77FF6E0A5A7A6BE057DB90F537(L_14, NULL);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:458>
-		ChainSaw_Move_tF883D94E5CF5F48990BC7BEF800715DB9124DB2C* L_15 = V_1;
-		NullCheck(L_15);
-		L_15->___isPlayingChainsawSound = (bool)0;
-	}
-
-IL_0063:
-	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:460>
-		ChainSaw_Move_tF883D94E5CF5F48990BC7BEF800715DB9124DB2C* L_16 = V_1;
-		NullCheck(L_16);
-		AudioClip_t5D272C4EB4F2D3ED49F1C346DEA373CF6D585F20* L_17 = L_16->___KickBackSound;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
-		bool L_18;
-		L_18 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_17, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
-		if (!L_18)
+		bool L_15;
+		L_15 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_14, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
+		if (!L_15)
 		{
-			goto IL_0090;
+			goto IL_0070;
 		}
 	}
 	{
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:505>
+		ChainSaw_Move_tF883D94E5CF5F48990BC7BEF800715DB9124DB2C* L_16 = V_1;
+		NullCheck(L_16);
+		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_17 = L_16->___audioSource;
+		NullCheck(L_17);
+		AudioSource_Stop_m318F17F17A147C77FF6E0A5A7A6BE057DB90F537(L_17, NULL);
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:506>
+		ChainSaw_Move_tF883D94E5CF5F48990BC7BEF800715DB9124DB2C* L_18 = V_1;
+		NullCheck(L_18);
+		L_18->___isPlayingChainsawSound = (bool)0;
+	}
+
+IL_0070:
+	{
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:508>
 		ChainSaw_Move_tF883D94E5CF5F48990BC7BEF800715DB9124DB2C* L_19 = V_1;
 		NullCheck(L_19);
-		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_20 = L_19->___audioSource;
+		AudioClip_t5D272C4EB4F2D3ED49F1C346DEA373CF6D585F20* L_20 = L_19->___KickBackSound;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_21;
 		L_21 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_20, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
 		if (!L_21)
 		{
-			goto IL_0090;
+			goto IL_009d;
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:461>
 		ChainSaw_Move_tF883D94E5CF5F48990BC7BEF800715DB9124DB2C* L_22 = V_1;
 		NullCheck(L_22);
 		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_23 = L_22->___audioSource;
-		ChainSaw_Move_tF883D94E5CF5F48990BC7BEF800715DB9124DB2C* L_24 = V_1;
-		NullCheck(L_24);
-		AudioClip_t5D272C4EB4F2D3ED49F1C346DEA373CF6D585F20* L_25 = L_24->___KickBackSound;
-		NullCheck(L_23);
-		AudioSource_PlayOneShot_m098BCAE084AABB128BB19ED805D2D985E7B75112(L_23, L_25, NULL);
+		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
+		bool L_24;
+		L_24 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_23, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
+		if (!L_24)
+		{
+			goto IL_009d;
+		}
 	}
-
-IL_0090:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:463>
-		__this->___U3CtimerU3E5__2 = (0.0f);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:464>
-		ChainSaw_Move_tF883D94E5CF5F48990BC7BEF800715DB9124DB2C* L_26 = V_1;
-		NullCheck(L_26);
-		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_27;
-		L_27 = Component_get_transform_m2919A1D81931E6932C7F06D4C2F0AB8DDA9A5371(L_26, NULL);
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:509>
+		ChainSaw_Move_tF883D94E5CF5F48990BC7BEF800715DB9124DB2C* L_25 = V_1;
+		NullCheck(L_25);
+		AudioSource_t871AC2272F896738252F04EE949AEF5B241D3299* L_26 = L_25->___audioSource;
+		ChainSaw_Move_tF883D94E5CF5F48990BC7BEF800715DB9124DB2C* L_27 = V_1;
 		NullCheck(L_27);
-		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_28;
-		L_28 = Transform_get_position_m69CD5FA214FDAE7BB701552943674846C220FDE1(L_27, NULL);
-		__this->___U3CstartPosU3E5__3 = L_28;
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:465>
-		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_29 = __this->___U3CstartPosU3E5__3;
-		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_30 = __this->___direction;
-		ChainSaw_Move_tF883D94E5CF5F48990BC7BEF800715DB9124DB2C* L_31 = V_1;
-		NullCheck(L_31);
-		float L_32 = L_31->___kickbackForce;
-		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_33;
-		L_33 = Vector3_op_Multiply_m87BA7C578F96C8E49BB07088DAAC4649F83B0353_inline(L_30, L_32, NULL);
-		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_34;
-		L_34 = Vector3_op_Addition_m78C0EC70CB66E8DCAC225743D82B268DAEE92067_inline(L_29, L_33, NULL);
-		__this->___U3CtargetPosU3E5__4 = L_34;
-		goto IL_0121;
+		AudioClip_t5D272C4EB4F2D3ED49F1C346DEA373CF6D585F20* L_28 = L_27->___KickBackSound;
+		NullCheck(L_26);
+		AudioSource_PlayOneShot_m098BCAE084AABB128BB19ED805D2D985E7B75112(L_26, L_28, NULL);
 	}
 
-IL_00d0:
+IL_009d:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:469>
-		ChainSaw_Move_tF883D94E5CF5F48990BC7BEF800715DB9124DB2C* L_35 = V_1;
-		NullCheck(L_35);
-		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_36;
-		L_36 = Component_get_transform_m2919A1D81931E6932C7F06D4C2F0AB8DDA9A5371(L_35, NULL);
-		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_37 = __this->___U3CstartPosU3E5__3;
-		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_38 = __this->___U3CtargetPosU3E5__4;
-		float L_39 = __this->___U3CtimerU3E5__2;
-		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_40;
-		L_40 = Vector3_Lerp_m3A906D0530A94FAABB94F0F905E84D99BE85C3F8_inline(L_37, L_38, ((float)(L_39/(0.300000012f))), NULL);
-		NullCheck(L_36);
-		Transform_set_position_mA1A817124BB41B685043DED2A9BA48CDF37C4156(L_36, L_40, NULL);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:470>
-		float L_41 = __this->___U3CtimerU3E5__2;
-		float L_42;
-		L_42 = Time_get_deltaTime_mC3195000401F0FD167DD2F948FD2BC58330D0865(NULL);
-		__this->___U3CtimerU3E5__2 = ((float)il2cpp_codegen_add(L_41, L_42));
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:471>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:511>
+		__this->___U3CtimerU3E5__2 = (0.0f);
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:512>
+		ChainSaw_Move_tF883D94E5CF5F48990BC7BEF800715DB9124DB2C* L_29 = V_1;
+		NullCheck(L_29);
+		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_30;
+		L_30 = Component_get_transform_m2919A1D81931E6932C7F06D4C2F0AB8DDA9A5371(L_29, NULL);
+		NullCheck(L_30);
+		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_31;
+		L_31 = Transform_get_position_m69CD5FA214FDAE7BB701552943674846C220FDE1(L_30, NULL);
+		__this->___U3CstartPosU3E5__3 = L_31;
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:513>
+		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_32 = __this->___U3CstartPosU3E5__3;
+		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_33 = __this->___direction;
+		ChainSaw_Move_tF883D94E5CF5F48990BC7BEF800715DB9124DB2C* L_34 = V_1;
+		NullCheck(L_34);
+		float L_35 = L_34->___kickbackForce;
+		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_36;
+		L_36 = Vector3_op_Multiply_m87BA7C578F96C8E49BB07088DAAC4649F83B0353_inline(L_33, L_35, NULL);
+		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_37;
+		L_37 = Vector3_op_Addition_m78C0EC70CB66E8DCAC225743D82B268DAEE92067_inline(L_32, L_36, NULL);
+		__this->___U3CtargetPosU3E5__4 = L_37;
+		goto IL_012e;
+	}
+
+IL_00dd:
+	{
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:517>
+		ChainSaw_Move_tF883D94E5CF5F48990BC7BEF800715DB9124DB2C* L_38 = V_1;
+		NullCheck(L_38);
+		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* L_39;
+		L_39 = Component_get_transform_m2919A1D81931E6932C7F06D4C2F0AB8DDA9A5371(L_38, NULL);
+		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_40 = __this->___U3CstartPosU3E5__3;
+		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_41 = __this->___U3CtargetPosU3E5__4;
+		float L_42 = __this->___U3CtimerU3E5__2;
+		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_43;
+		L_43 = Vector3_Lerp_m3A906D0530A94FAABB94F0F905E84D99BE85C3F8_inline(L_40, L_41, ((float)(L_42/(0.300000012f))), NULL);
+		NullCheck(L_39);
+		Transform_set_position_mA1A817124BB41B685043DED2A9BA48CDF37C4156(L_39, L_43, NULL);
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:518>
+		float L_44 = __this->___U3CtimerU3E5__2;
+		float L_45;
+		L_45 = Time_get_deltaTime_mC3195000401F0FD167DD2F948FD2BC58330D0865(NULL);
+		__this->___U3CtimerU3E5__2 = ((float)il2cpp_codegen_add(L_44, L_45));
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:519>
 		__this->___U3CU3E2__current = NULL;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___U3CU3E2__current), (void*)NULL);
 		__this->___U3CU3E1__state = 1;
 		return (bool)1;
 	}
 
-IL_011a:
+IL_0127:
 	{
 		__this->___U3CU3E1__state = (-1);
 	}
 
-IL_0121:
+IL_012e:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:467>
-		float L_43 = __this->___U3CtimerU3E5__2;
-		if ((((float)L_43) < ((float)(0.300000012f))))
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:515>
+		float L_46 = __this->___U3CtimerU3E5__2;
+		if ((((float)L_46) < ((float)(0.300000012f))))
 		{
-			goto IL_00d0;
+			goto IL_00dd;
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:474>
-		GameOverManager_t9CE15CF06900552817539FFD96D3D9FAAEFBA4D8* L_44 = ((GameOverManager_t9CE15CF06900552817539FFD96D3D9FAAEFBA4D8_StaticFields*)il2cpp_codegen_static_fields_for(GameOverManager_t9CE15CF06900552817539FFD96D3D9FAAEFBA4D8_il2cpp_TypeInfo_var))->___Instance;
-		NullCheck(L_44);
-		GameOverManager_TriggerGameOver_mFBF96710178C18391A085D209B5C471A98A2E2B5(L_44, NULL);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:475>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:522>
+		GameOverManager_t9CE15CF06900552817539FFD96D3D9FAAEFBA4D8* L_47 = ((GameOverManager_t9CE15CF06900552817539FFD96D3D9FAAEFBA4D8_StaticFields*)il2cpp_codegen_static_fields_for(GameOverManager_t9CE15CF06900552817539FFD96D3D9FAAEFBA4D8_il2cpp_TypeInfo_var))->___Instance;
+		NullCheck(L_47);
+		GameOverManager_TriggerGameOver_mFBF96710178C18391A085D209B5C471A98A2E2B5(L_47, NULL);
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:523>
 		return (bool)0;
 	}
 }
 // Method Definition Index: 52088
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CDoKickbackAndGameOverU3Ed__66_System_Collections_Generic_IEnumeratorU3CSystem_ObjectU3E_get_Current_m10A631F43B5D955B5D649590321E2923F3D8B558 (U3CDoKickbackAndGameOverU3Ed__66_tC994EFE3DF8CEAFE8D0E73B50402FDD86DCBA0FF* __this, const RuntimeMethod* method) 
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CDoKickbackAndGameOverU3Ed__74_System_Collections_Generic_IEnumeratorU3CSystem_ObjectU3E_get_Current_m52C758FF93883D3CC02B8C4AA1D8C406E9A46C39 (U3CDoKickbackAndGameOverU3Ed__74_t8FE0092F29843966DE6B063DBD5BEDF1FC92D767* __this, const RuntimeMethod* method) 
 {
 	{
 		RuntimeObject* L_0 = __this->___U3CU3E2__current;
@@ -9130,16 +9307,16 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CDoKickbackAndGameOverU3Ed__
 	}
 }
 // Method Definition Index: 52089
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CDoKickbackAndGameOverU3Ed__66_System_Collections_IEnumerator_Reset_m9083774ACF22888E2F80B1FBB0367956D5D97510 (U3CDoKickbackAndGameOverU3Ed__66_tC994EFE3DF8CEAFE8D0E73B50402FDD86DCBA0FF* __this, const RuntimeMethod* method) 
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CDoKickbackAndGameOverU3Ed__74_System_Collections_IEnumerator_Reset_m00946D5187558143E305B37F54191DF20701E65E (U3CDoKickbackAndGameOverU3Ed__74_t8FE0092F29843966DE6B063DBD5BEDF1FC92D767* __this, const RuntimeMethod* method) 
 {
 	{
 		NotSupportedException_t1429765983D409BD2986508963C98D214E4EBF4A* L_0 = (NotSupportedException_t1429765983D409BD2986508963C98D214E4EBF4A*)il2cpp_codegen_object_new(((RuntimeClass*)il2cpp_codegen_initialize_runtime_metadata_inline((uintptr_t*)&NotSupportedException_t1429765983D409BD2986508963C98D214E4EBF4A_il2cpp_TypeInfo_var)));
 		NotSupportedException__ctor_m1398D0CDE19B36AA3DE9392879738C1EA2439CDF(L_0, NULL);
-		IL2CPP_RAISE_MANAGED_EXCEPTION(L_0, ((RuntimeMethod*)il2cpp_codegen_initialize_runtime_metadata_inline((uintptr_t*)&U3CDoKickbackAndGameOverU3Ed__66_System_Collections_IEnumerator_Reset_m9083774ACF22888E2F80B1FBB0367956D5D97510_RuntimeMethod_var)));
+		IL2CPP_RAISE_MANAGED_EXCEPTION(L_0, ((RuntimeMethod*)il2cpp_codegen_initialize_runtime_metadata_inline((uintptr_t*)&U3CDoKickbackAndGameOverU3Ed__74_System_Collections_IEnumerator_Reset_m00946D5187558143E305B37F54191DF20701E65E_RuntimeMethod_var)));
 	}
 }
 // Method Definition Index: 52090
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CDoKickbackAndGameOverU3Ed__66_System_Collections_IEnumerator_get_Current_mDFC61477CA7FE72BBC159D3D7FF4B28AE802C5F4 (U3CDoKickbackAndGameOverU3Ed__66_tC994EFE3DF8CEAFE8D0E73B50402FDD86DCBA0FF* __this, const RuntimeMethod* method) 
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CDoKickbackAndGameOverU3Ed__74_System_Collections_IEnumerator_get_Current_mA9AC0A25E1625618EF3C4995C41C288CE5BFB6FB (U3CDoKickbackAndGameOverU3Ed__74_t8FE0092F29843966DE6B063DBD5BEDF1FC92D767* __this, const RuntimeMethod* method) 
 {
 	{
 		RuntimeObject* L_0 = __this->___U3CU3E2__current;
@@ -9155,7 +9332,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CDoKickbackAndGameOverU3Ed__
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
 // Method Definition Index: 52091
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CFirstHitWhenReadyU3Ed__59__ctor_mBD2EA351274A5EDD5C8D3DC3010E9F030B0CED8D (U3CFirstHitWhenReadyU3Ed__59_t102894791AFD41338F5ECDF2A07B86619C1D6E50* __this, int32_t ___0_U3CU3E1__state, const RuntimeMethod* method) 
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CFirstHitWhenReadyU3Ed__67__ctor_mA57E9E191BA84B6E5FCF29A25B0B43694EAAEA89 (U3CFirstHitWhenReadyU3Ed__67_t6CB1008F107E411B85A315AC365FB117E74A49C8* __this, int32_t ___0_U3CU3E1__state, const RuntimeMethod* method) 
 {
 	{
 		Object__ctor_mE837C6B9FA8C6D5D109F4B2EC885D79919AC0EA2(__this, NULL);
@@ -9165,14 +9342,14 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CFirstHitWhenReadyU3Ed__59__ctor_mBD2E
 	}
 }
 // Method Definition Index: 52092
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CFirstHitWhenReadyU3Ed__59_System_IDisposable_Dispose_mFBEA00C0C7C42AE138B666F0162E8087A77BFF23 (U3CFirstHitWhenReadyU3Ed__59_t102894791AFD41338F5ECDF2A07B86619C1D6E50* __this, const RuntimeMethod* method) 
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CFirstHitWhenReadyU3Ed__67_System_IDisposable_Dispose_m30B2090AF1054F51E2EA639CAFB240BE3E7DDA90 (U3CFirstHitWhenReadyU3Ed__67_t6CB1008F107E411B85A315AC365FB117E74A49C8* __this, const RuntimeMethod* method) 
 {
 	{
 		return;
 	}
 }
 // Method Definition Index: 52093
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CFirstHitWhenReadyU3Ed__59_MoveNext_m0784F0712E57195C99C1571F50CEF85AC3745F97 (U3CFirstHitWhenReadyU3Ed__59_t102894791AFD41338F5ECDF2A07B86619C1D6E50* __this, const RuntimeMethod* method) 
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CFirstHitWhenReadyU3Ed__67_MoveNext_m5AC8C794683A838AA31BAA316B0E73C11DC3D9B4 (U3CFirstHitWhenReadyU3Ed__67_t6CB1008F107E411B85A315AC365FB117E74A49C8* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
 	if (!s_Il2CppMethodInitialized)
@@ -9213,7 +9390,7 @@ IL_0017:
 
 IL_0020:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:308>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:358>
 		__this->___U3CU3E2__current = NULL;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___U3CU3E2__current), (void*)NULL);
 		__this->___U3CU3E1__state = 1;
@@ -9227,11 +9404,11 @@ IL_0030:
 
 IL_0037:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:302>
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:303>
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:304>
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:305>
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:306>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:352>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:353>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:354>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:355>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:356>
 		Tree__tFA987F454753111B5A228B5494D77012BF1E0C67* L_4 = __this->___t;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_5;
@@ -9289,7 +9466,7 @@ IL_0037:
 
 IL_007e:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:311>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:361>
 		Tree__tFA987F454753111B5A228B5494D77012BF1E0C67* L_16 = __this->___t;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_17;
@@ -9323,7 +9500,7 @@ IL_007e:
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:313>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:363>
 		ChainSaw_Move_tF883D94E5CF5F48990BC7BEF800715DB9124DB2C* L_24 = V_1;
 		NullCheck(L_24);
 		int32_t L_25 = L_24->___fastHitGrants;
@@ -9333,7 +9510,7 @@ IL_007e:
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:313>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:363>
 		ChainSaw_Move_tF883D94E5CF5F48990BC7BEF800715DB9124DB2C* L_26 = V_1;
 		ChainSaw_Move_tF883D94E5CF5F48990BC7BEF800715DB9124DB2C* L_27 = V_1;
 		NullCheck(L_27);
@@ -9344,14 +9521,14 @@ IL_007e:
 
 IL_00c3:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:315>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:365>
 		Tree__tFA987F454753111B5A228B5494D77012BF1E0C67* L_29 = __this->___t;
 		ChainSaw_Move_tF883D94E5CF5F48990BC7BEF800715DB9124DB2C* L_30 = V_1;
 		NullCheck(L_30);
 		float L_31 = L_30->___damage;
 		NullCheck(L_29);
 		Tree__ApplyChainsawDamage_mCD76942CE412712133108F28A87B16A440D23F74(L_29, L_31, NULL);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:317>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:367>
 		Tree__tFA987F454753111B5A228B5494D77012BF1E0C67* L_32 = __this->___t;
 		NullCheck(L_32);
 		bool L_33;
@@ -9362,7 +9539,7 @@ IL_00c3:
 		}
 	}
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:318>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:368>
 		ChainSaw_Move_tF883D94E5CF5F48990BC7BEF800715DB9124DB2C* L_34 = V_1;
 		ChainSaw_Move_tF883D94E5CF5F48990BC7BEF800715DB9124DB2C* L_35 = V_1;
 		NullCheck(L_35);
@@ -9373,7 +9550,7 @@ IL_00c3:
 
 IL_00ef:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:320>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:370>
 		ChainSaw_Move_tF883D94E5CF5F48990BC7BEF800715DB9124DB2C* L_37 = V_1;
 		NullCheck(L_37);
 		L_37->___damageTimer = (0.0f);
@@ -9381,17 +9558,17 @@ IL_00ef:
 
 IL_00fa:
 	{
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:323>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:373>
 		ChainSaw_Move_tF883D94E5CF5F48990BC7BEF800715DB9124DB2C* L_38 = V_1;
 		NullCheck(L_38);
 		L_38->___firstHitCo = (Coroutine_t85EA685566A254C23F3FD77AB5BDFFFF8799596B*)NULL;
 		Il2CppCodeGenWriteBarrier((void**)(&L_38->___firstHitCo), (void*)(Coroutine_t85EA685566A254C23F3FD77AB5BDFFFF8799596B*)NULL);
-		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:324>
+		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/ChainSaw_Move.cs:374>
 		return (bool)0;
 	}
 }
 // Method Definition Index: 52094
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CFirstHitWhenReadyU3Ed__59_System_Collections_Generic_IEnumeratorU3CSystem_ObjectU3E_get_Current_m7BAD64F69519C913988B106063B834215D0C17B8 (U3CFirstHitWhenReadyU3Ed__59_t102894791AFD41338F5ECDF2A07B86619C1D6E50* __this, const RuntimeMethod* method) 
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CFirstHitWhenReadyU3Ed__67_System_Collections_Generic_IEnumeratorU3CSystem_ObjectU3E_get_Current_mFC470ACC1C926550261DF460C47C7D437C3F8367 (U3CFirstHitWhenReadyU3Ed__67_t6CB1008F107E411B85A315AC365FB117E74A49C8* __this, const RuntimeMethod* method) 
 {
 	{
 		RuntimeObject* L_0 = __this->___U3CU3E2__current;
@@ -9399,16 +9576,16 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CFirstHitWhenReadyU3Ed__59_S
 	}
 }
 // Method Definition Index: 52095
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CFirstHitWhenReadyU3Ed__59_System_Collections_IEnumerator_Reset_m619BDC6E883A8E2FF1ACE2AEE67D9A11F113D343 (U3CFirstHitWhenReadyU3Ed__59_t102894791AFD41338F5ECDF2A07B86619C1D6E50* __this, const RuntimeMethod* method) 
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CFirstHitWhenReadyU3Ed__67_System_Collections_IEnumerator_Reset_m6AF4D31BACAB56F21F8ED1F3B328AF4F7715245A (U3CFirstHitWhenReadyU3Ed__67_t6CB1008F107E411B85A315AC365FB117E74A49C8* __this, const RuntimeMethod* method) 
 {
 	{
 		NotSupportedException_t1429765983D409BD2986508963C98D214E4EBF4A* L_0 = (NotSupportedException_t1429765983D409BD2986508963C98D214E4EBF4A*)il2cpp_codegen_object_new(((RuntimeClass*)il2cpp_codegen_initialize_runtime_metadata_inline((uintptr_t*)&NotSupportedException_t1429765983D409BD2986508963C98D214E4EBF4A_il2cpp_TypeInfo_var)));
 		NotSupportedException__ctor_m1398D0CDE19B36AA3DE9392879738C1EA2439CDF(L_0, NULL);
-		IL2CPP_RAISE_MANAGED_EXCEPTION(L_0, ((RuntimeMethod*)il2cpp_codegen_initialize_runtime_metadata_inline((uintptr_t*)&U3CFirstHitWhenReadyU3Ed__59_System_Collections_IEnumerator_Reset_m619BDC6E883A8E2FF1ACE2AEE67D9A11F113D343_RuntimeMethod_var)));
+		IL2CPP_RAISE_MANAGED_EXCEPTION(L_0, ((RuntimeMethod*)il2cpp_codegen_initialize_runtime_metadata_inline((uintptr_t*)&U3CFirstHitWhenReadyU3Ed__67_System_Collections_IEnumerator_Reset_m6AF4D31BACAB56F21F8ED1F3B328AF4F7715245A_RuntimeMethod_var)));
 	}
 }
 // Method Definition Index: 52096
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CFirstHitWhenReadyU3Ed__59_System_Collections_IEnumerator_get_Current_mD5B205C005E8BCBD51272EC0AF59F13820EF0E42 (U3CFirstHitWhenReadyU3Ed__59_t102894791AFD41338F5ECDF2A07B86619C1D6E50* __this, const RuntimeMethod* method) 
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CFirstHitWhenReadyU3Ed__67_System_Collections_IEnumerator_get_Current_mF2F0F2C7A18BC1B8DB26741FE613594F0B804DA4 (U3CFirstHitWhenReadyU3Ed__67_t6CB1008F107E411B85A315AC365FB117E74A49C8* __this, const RuntimeMethod* method) 
 {
 	{
 		RuntimeObject* L_0 = __this->___U3CU3E2__current;
@@ -13538,6 +13715,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Tree__OnFelled_m47AECBA5BA0C098CECA78A86
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&TweenSettingsExtensions_SetLink_TisTweenerCore_3_t392C54729BB024F5802F8E205C583653C4E886E3_m75D7E755823F4EFE7B38F480123939BEF001E094_RuntimeMethod_var);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&TweenSettingsExtensions_SetLink_TisTweenerCore_3_tC0593021331EF2AF46590E2184F512C0D38FD4C3_m1509A6CF5A741EDF732F0255E8ED88D69844B029_RuntimeMethod_var);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&TweenSettingsExtensions_SetLink_TisTweenerCore_3_tCD82DFC45FB71C681FA8659EA63A7D7D16BFFE77_m92317D8B890ABF2B40E293AD34F6E8B192B4852F_RuntimeMethod_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Vibration_t7916F940859FB83231F3C6CD2A017D1CA9B9B497_il2cpp_TypeInfo_var);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral03AAD8C7AF75F2BC7E6804BCCD8F77F6CFDE12D9);
 		s_Il2CppMethodInitialized = true;
 	}
@@ -13553,7 +13731,8 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Tree__OnFelled_m47AECBA5BA0C098CECA78A86
 	{
 		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/In-game/Tree.cs:94>
 		int32_t L_0 = __this->___vibrationDurationMs;
-		Vibration_Vibrate_mECBA7685F1028C51C41C1426179393EB1A1EE389(((int64_t)L_0), NULL);
+		il2cpp_codegen_runtime_class_init_inline(Vibration_t7916F940859FB83231F3C6CD2A017D1CA9B9B497_il2cpp_TypeInfo_var);
+		Vibration_Vibrate_mD8756FE2552B06B31FEA6BF0A6681FFD63692BB7(((int64_t)L_0), (-1), NULL);
 		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/In-game/Tree.cs:95>
 		int32_t L_1 = __this->___vibrationDurationMs;
 		int32_t L_2 = L_1;
@@ -13574,7 +13753,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Tree__OnFelled_m47AECBA5BA0C098CECA78A86
 		L_8 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_7, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
 		if (!L_8)
 		{
-			goto IL_004e;
+			goto IL_004f;
 		}
 	}
 	{
@@ -13584,7 +13763,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Tree__OnFelled_m47AECBA5BA0C098CECA78A86
 		L_10 = ShortcutExtensions_DOKill_m3F197E779AB6CA95FF3C4C2DD547B4B493E42D46(L_9, (bool)0, NULL);
 	}
 
-IL_004e:
+IL_004f:
 	{
 		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/In-game/Tree.cs:101>
 		GameManager_tFE129A0017AF5BBD30FDCD4403B9CCEAE064C6B6* L_11;
@@ -13594,7 +13773,7 @@ IL_004e:
 		L_12 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_11, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
 		if (!L_12)
 		{
-			goto IL_007b;
+			goto IL_007c;
 		}
 	}
 	{
@@ -13613,7 +13792,7 @@ IL_004e:
 		PlayerPrefs_Save_m82567E045D69C838112EA204B60C144D4C1EA3AE(NULL);
 	}
 
-IL_007b:
+IL_007c:
 	{
 		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/In-game/Tree.cs:108>
 		float L_16 = __this->___launchDuration;
@@ -13674,20 +13853,20 @@ IL_007b:
 		L_42 = Random_get_value_m2CEA87FADF5222EF9E13D32695F15E2BA282E24B(NULL);
 		if ((((float)L_42) > ((float)(0.5f))))
 		{
-			goto IL_0124;
+			goto IL_0125;
 		}
 	}
 	{
 		G_B7_0 = (-1.0f);
-		goto IL_0129;
+		goto IL_012a;
 	}
 
-IL_0124:
+IL_0125:
 	{
 		G_B7_0 = (1.0f);
 	}
 
-IL_0129:
+IL_012a:
 	{
 		V_5 = G_B7_0;
 		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/In-game/Tree.cs:117>
@@ -13724,7 +13903,7 @@ IL_0129:
 		bool L_58 = __this->___shrinkOnLaunch;
 		if (!L_58)
 		{
-			goto IL_01a6;
+			goto IL_01a7;
 		}
 	}
 	{
@@ -13745,7 +13924,7 @@ IL_0129:
 		L_66 = TweenSettingsExtensions_SetLink_TisTweenerCore_3_tCD82DFC45FB71C681FA8659EA63A7D7D16BFFE77_m92317D8B890ABF2B40E293AD34F6E8B192B4852F(L_64, L_65, TweenSettingsExtensions_SetLink_TisTweenerCore_3_tCD82DFC45FB71C681FA8659EA63A7D7D16BFFE77_m92317D8B890ABF2B40E293AD34F6E8B192B4852F_RuntimeMethod_var);
 	}
 
-IL_01a6:
+IL_01a7:
 	{
 		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/In-game/Tree.cs:124>
 		SpriteRenderer_t1DD7FE258F072E1FA87D6577BA27225892B8047B* L_67 = __this->___healthBar;
@@ -13754,7 +13933,7 @@ IL_01a6:
 		L_68 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_67, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
 		if (!L_68)
 		{
-			goto IL_01dc;
+			goto IL_01dd;
 		}
 	}
 	{
@@ -13773,7 +13952,7 @@ IL_01a6:
 		L_75 = TweenSettingsExtensions_SetLink_TisTweenerCore_3_tC0593021331EF2AF46590E2184F512C0D38FD4C3_m1509A6CF5A741EDF732F0255E8ED88D69844B029(L_72, L_74, TweenSettingsExtensions_SetLink_TisTweenerCore_3_tC0593021331EF2AF46590E2184F512C0D38FD4C3_m1509A6CF5A741EDF732F0255E8ED88D69844B029_RuntimeMethod_var);
 	}
 
-IL_01dc:
+IL_01dd:
 	{
 		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/In-game/Tree.cs:127>
 		float L_76 = ((InteractableObject_t5F65496032EB44595210068415BCC65C149B4181*)__this)->___releaseDelay;
@@ -13788,7 +13967,7 @@ IL_01dc:
 		L_80 = Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(L_79, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
 		if (!L_80)
 		{
-			goto IL_021b;
+			goto IL_021c;
 		}
 	}
 	{
@@ -13803,7 +13982,7 @@ IL_01dc:
 		GameOverManager_GameOverGoldAdd_m3FFC76BC4CAE0AD0778DE37D302D27EFAA86A9AF(L_82, L_83, NULL);
 	}
 
-IL_021b:
+IL_021c:
 	{
 		//<source_info:C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Assets/Scripts/In-game/Tree.cs:136>
 		CounterManager_t3C8E4AF488C40DA925FB7C2E5D51AAA86FF16933* L_84;

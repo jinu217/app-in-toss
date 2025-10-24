@@ -542,7 +542,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 8, y: -1525}
+  m_AnchoredPosition: {x: 8, y: -1540}
   m_SizeDelta: {x: 715, y: 555}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &429360449
@@ -2776,7 +2776,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -960}
+  m_AnchoredPosition: {x: 0, y: -975}
   m_SizeDelta: {x: 816.719, y: 47.717}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1940119367
@@ -3109,12 +3109,17 @@ MonoBehaviour:
   left: {x: -0.7, y: -1.8, z: 0}
   right: {x: 1.45, y: -1.8, z: 0}
   moveSpeed: 35
-  damage: 120
+  damage: 50
   attackspeed: 0.5
   overhit: 0
-  overhitRate: 5
+  overhitRate: 3
   maxOverhit: 20
   coolTime: 3
+  quickTapWindow: 0.5
+  quickTapMultiplier: 50
+  quickTapFlatBonus: 2.5
+  idleDecayDelay: 0.25
+  idleDecayMultiplier: 2.5
   kickback: 100
   kickbackForce: 3
   gameOverDelay: 1.5

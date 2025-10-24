@@ -31,9 +31,9 @@ static const int32_t s_InvokerIndices[5] =
 {
 	13520,
 	13309,
-	21383,
-	21514,
-	20951,
+	21384,
+	21515,
+	20952,
 };
 IL2CPP_EXTERN_C const Il2CppCodeGenModule g_UnityEngine_UnityConsentModule_CodeGenModule;
 const Il2CppCodeGenModule g_UnityEngine_UnityConsentModule_CodeGenModule = 

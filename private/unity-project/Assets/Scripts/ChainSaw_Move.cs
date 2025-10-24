@@ -31,6 +31,17 @@ public class ChainSaw_Move : MonoBehaviour
     private float coolTimer = 0f;
     private bool isOverhited = false;
 
+    [Header("퀵탭 보정(연타 지원)")]
+    [SerializeField] private float quickTapWindow = 0.5f;     // 이 시간 이내에 눌렀다 떼면 퀵탭
+    [SerializeField] private float quickTapMultiplier = 2f;    // 퀵탭이면 이번 홀드 누적을 배수로 보정
+    [SerializeField] private float quickTapFlatBonus = 1.0f;   // 퀵탭당 고정 추가치(최소 누적 보장)
+    [SerializeField] private float idleDecayDelay = 0.2f;      // 손 뗀 뒤 이 시간 동안 감소 유예
+    [SerializeField] private float idleDecayMultiplier = 6f;   // 유예 후 감소 계수
+
+    private float holdElapsed = 0f;        // 이번 홀드 지속시간
+    private bool  wasHolding = false;      // 직전 프레임 홀드 여부
+    private float timeSinceRelease = 0f;   // 손 뗀 후 경과시간
+
     [Header("킥백 설정")]
     public float kickback = 100f;
     public float kickbackForce = 3f;
@@ -70,16 +81,15 @@ public class ChainSaw_Move : MonoBehaviour
     [SerializeField] private Vector3 smokeLocalOffset = new Vector3(0.2f, 0.15f, 0f);
     [SerializeField] private bool smokeFollow = true;
     private GameObject currentSmoke;
-    private ParticleSystem currentSmokePS;   
+    private ParticleSystem currentSmokePS;
     private GameObject secondSmoke;
     private ParticleSystem secondSmokePS;
     private bool smokeSpawned;
-            
 
     [Header("사운드 설정")]
-    public AudioSource audioSource;              
-    public AudioClip ChainsawLoadingSound;      
-    public AudioClip ChainsawButtonUpSound;       
+    public AudioSource audioSource;
+    public AudioClip ChainsawLoadingSound;
+    public AudioClip ChainsawButtonUpSound;
     public AudioClip KickBackSound;
     private bool isPlayingChainsawSound = false;
 
@@ -89,7 +99,6 @@ public class ChainSaw_Move : MonoBehaviour
     [SerializeField] private List<Sprite> treeHitParticles;
     [SerializeField] private GameObject currTreeHitParticle;
     [SerializeField] private float treeEffectChangeDelay = 0.2f;
-
 
     double timer = 0;
     int treeEffectIndex = 0;
@@ -126,7 +135,7 @@ public class ChainSaw_Move : MonoBehaviour
         maxOverhit = Mathf.Max(0f, maxOverhit);
         kickback = Mathf.Clamp(kickback, 0f, 100f);
     }
-    
+
     void ActivateTreeEffect(bool ISHOLDING, bool goRight)
     {
         if (ISHOLDING)
@@ -166,6 +175,7 @@ public class ChainSaw_Move : MonoBehaviour
         if (Time.timeScale == 0f) return;
         if (GameOverManager.Instance != null && GameOverManager.Instance.gameOverPanel.activeSelf)
             return;
+
         float overheatRatio = maxOverhit <= 0f ? 0f : Mathf.Clamp01(overhit / maxOverhit);
         float heatBlend = Mathf.Clamp01((overheatRatio - 0.5f) / 0.5f);
         if (spriteRenderer) spriteRenderer.color = Color.Lerp(Color.white, Color.red, heatBlend);
@@ -173,7 +183,6 @@ public class ChainSaw_Move : MonoBehaviour
         if (isOverhited)
         {
             if (currentSmoke == null) ShowSmoke();
-
             transform.position = Vector3.MoveTowards(transform.position, originPos, moveSpeed * Time.deltaTime);
             SetClicked(false);
             coolTimer += Time.deltaTime;
@@ -208,6 +217,8 @@ public class ChainSaw_Move : MonoBehaviour
 
         if (holding)
         {
+            timeSinceRelease = 0f;
+
             if (!isPlayingChainsawSound && ChainsawLoadingSound != null && audioSource != null)
             {
                 audioSource.clip = ChainsawLoadingSound;
@@ -218,6 +229,8 @@ public class ChainSaw_Move : MonoBehaviour
         }
         else
         {
+            timeSinceRelease += Time.deltaTime;
+
             if (isPlayingChainsawSound && audioSource != null)
             {
                 audioSource.Stop();
@@ -229,26 +242,61 @@ public class ChainSaw_Move : MonoBehaviour
 
         SetClicked(holding);
 
+        // ===== 오버히트 누적/감소 + 퀵탭 보정 =====
         if (holding)
         {
-            overhit += overhitRate * Time.deltaTime * 2f;
+            holdElapsed += Time.deltaTime;
+
+            // 길게 누르는 동안 기본 누적(1배속)
+            overhit += overhitRate * Time.deltaTime;
             overhit = Mathf.Min(overhit, maxOverhit);
-            //UpdateBackgroundState(true);
 
             if (overhit >= maxOverhit)
             {
                 isOverhited = true;
                 SetClicked(false);
                 ShowSmoke();
-                currTreeHitParticle.SetActive(false);
+                if (currTreeHitParticle) currTreeHitParticle.SetActive(false);
+                wasHolding = holding;
                 return;
             }
         }
         else
         {
-            BackgroundManager.Instance.UpdateBackgroundState(false);
-            overhit -= overhitRate * Time.deltaTime * 6f;
-            overhit = Mathf.Max(overhit, 0f);
+            // 방금 손을 뗀 프레임: 퀵탭이면 이번 홀드 누적을 보정(배수) + 최소 보장치 추가
+            if (wasHolding && holdElapsed > 0f)
+            {
+                if (holdElapsed <= quickTapWindow)
+                {
+                    float baseAdded = overhitRate * holdElapsed; // 방금 홀드로 쌓인 기본량
+                    float desiredTotal = baseAdded * Mathf.Max(1f, quickTapMultiplier);
+                    float extra = Mathf.Max(0f, desiredTotal - baseAdded);
+
+                    overhit += extra + quickTapFlatBonus;
+
+                    // 🔥 부동소수 보정 포함해서 즉시 발동
+                    if (overhit + 1e-4f >= maxOverhit)
+                    {
+                        overhit = maxOverhit;
+                        isOverhited = true;
+                        SetClicked(false);
+                        ShowSmoke();
+                        if (currTreeHitParticle) currTreeHitParticle.SetActive(false);
+                        wasHolding = false;
+                        holdElapsed = 0f;
+                        return; // 감소 로직 타지 않도록 바로 종료
+                    }
+                }
+
+                holdElapsed = 0f;
+            }
+
+            // 연타 간격에서 깎이지 않도록 잠깐은 감소 유예
+            if (timeSinceRelease > idleDecayDelay)
+            {
+                overhit -= overhitRate * Time.deltaTime * Mathf.Max(0f, idleDecayMultiplier);
+                overhit = Mathf.Max(overhit, 0f);
+            }
         }
 
         Vector3 target = holding ? (goRight ? right : left) : originPos;
@@ -293,6 +341,8 @@ public class ChainSaw_Move : MonoBehaviour
         {
             damageTimer = 0f;
         }
+
+        wasHolding = holding;
 
         ActivateTreeEffect(holding, goRight);
     }
@@ -442,24 +492,22 @@ public class ChainSaw_Move : MonoBehaviour
             }
         }
     }
-    
-    
 
     private IEnumerator DoKickbackAndGameOver(Vector3 direction)
     {
         isGameOver = true;
         SetClicked(false);
 
-        currTreeHitParticle.SetActive(false);
+        if (currTreeHitParticle) currTreeHitParticle.SetActive(false);
 
         if (isPlayingChainsawSound && audioSource != null)
         {
-        audioSource.Stop();              // 전기톱 사운드 완전히 중지
-        isPlayingChainsawSound = false;  // 상태 초기화
+            audioSource.Stop();
+            isPlayingChainsawSound = false;
         }
         if (KickBackSound != null && audioSource != null)
             audioSource.PlayOneShot(KickBackSound);
-        
+
         float timer = 0f;
         Vector3 startPos = transform.position;
         Vector3 targetPos = startPos + direction * kickbackForce;
@@ -533,38 +581,38 @@ public class ChainSaw_Move : MonoBehaviour
         HideSmoke();
     }
 
-private void ShowSmoke()
+    private void ShowSmoke()
     {
-    if (smokeSpawned) return;
+        if (smokeSpawned) return;
         smokeSpawned = true;
-    if (smokePrefab == null) return;
+        if (smokePrefab == null) return;
 
-    if (currentSmoke != null || secondSmoke != null) return;
+        if (currentSmoke != null || secondSmoke != null) return;
 
-    Transform anchor = smokeAnchor != null ? smokeAnchor : transform;
-    Vector3 worldPos = smokeFollow
-        ? anchor.TransformPoint(smokeLocalOffset)
-        : anchor.position + smokeLocalOffset;
+        Transform anchor = smokeAnchor != null ? smokeAnchor : transform;
+        Vector3 worldPos = smokeFollow
+            ? anchor.TransformPoint(smokeLocalOffset)
+            : anchor.position + smokeLocalOffset;
 
-    currentSmoke = Instantiate(smokePrefab, worldPos, Quaternion.identity);
-    if (smokeFollow)
-        currentSmoke.transform.SetParent(anchor, worldPositionStays: true);
+        currentSmoke = Instantiate(smokePrefab, worldPos, Quaternion.identity);
+        if (smokeFollow)
+            currentSmoke.transform.SetParent(anchor, worldPositionStays: true);
 
-    Vector3 secondOffset = smokeLocalOffset + new Vector3(-0.7f, 1f, 0f);
-    Vector3 secondPos = smokeFollow
-        ? anchor.TransformPoint(secondOffset)
-        : anchor.position + secondOffset;
+        Vector3 secondOffset = smokeLocalOffset + new Vector3(-0.7f, 1f, 0f);
+        Vector3 secondPos = smokeFollow
+            ? anchor.TransformPoint(secondOffset)
+            : anchor.position + secondOffset;
 
-    secondSmoke = Instantiate(smokePrefab, secondPos, Quaternion.identity);
-    if (smokeFollow)
-        secondSmoke.transform.SetParent(anchor, worldPositionStays: true);
+        secondSmoke = Instantiate(smokePrefab, secondPos, Quaternion.identity);
+        if (smokeFollow)
+            secondSmoke.transform.SetParent(anchor, worldPositionStays: true);
 
-    currentSmokePS = currentSmoke.GetComponentInChildren<ParticleSystem>();
-    if (currentSmokePS != null) currentSmokePS.Play();
+        currentSmokePS = currentSmoke.GetComponentInChildren<ParticleSystem>();
+        if (currentSmokePS != null) currentSmokePS.Play();
 
-    secondSmokePS = secondSmoke.GetComponentInChildren<ParticleSystem>();
-    if (secondSmokePS != null) secondSmokePS.Play();
-}
+        secondSmokePS = secondSmoke.GetComponentInChildren<ParticleSystem>();
+        if (secondSmokePS != null) secondSmokePS.Play();
+    }
 
     private void HideSmoke()
     {
