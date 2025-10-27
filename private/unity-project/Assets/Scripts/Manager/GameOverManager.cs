@@ -1,58 +1,101 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
-using UnityEngine.SceneManagement;
+using System.Collections;
 
 public class GameOverManager : MonoBehaviour
 {
-    public static GameOverManager Instance;  // ✅ 다른 스크립트에서 접근 가능
+    public static GameOverManager Instance;
 
     [Header("UI Components")]
     public GameObject gameOverPanel;   // 전체 패널
-    public Image blackBackground;      // 어두운 배경 (불투명)
-    public TextMeshProUGUI scoreText;  // 점수 TMP 텍스트
+    public Image blackBackground;      // 어두운 배경
+    public TextMeshProUGUI scoreText;
+    public TextMeshProUGUI goldText;
     public AudioSource audioSource;
     public AudioClip gameOverSound;
+
     private bool isGameOver = false;
+
+    // (선택) 트리에서 개별적으로 더해주는 임시 누적치.
+    // 최종 표시는 GameManager 값을 사용한다.
+    int score;
+    int gold;
 
     void Awake()
     {
-        // ✅ 싱글톤 등록
-        if (Instance == null)
-        {
-            Instance = this;
-        }
-        else
-        {
-            Destroy(gameObject);
-            return;
-        }
+        if (Instance == null) Instance = this;
+        else { Destroy(gameObject); return; }
     }
 
     void Start()
     {
-        // 시작 시 UI 비활성화
-        gameOverPanel.SetActive(false);
-        blackBackground.gameObject.SetActive(false);
+        if (gameOverPanel) gameOverPanel.SetActive(false);
+        if (blackBackground) blackBackground.gameObject.SetActive(false);
+        score = 0;
+        gold  = 0;
     }
 
     public void TriggerGameOver()
     {
+        TriggerGameOver(2f);
+    }
+
+    public void TriggerGameOver(float delaySeconds)
+    {
         if (isGameOver) return;
         isGameOver = true;
 
-        // 게임 멈춤
-        Time.timeScale = 0f;
+        // ⛔ 바로 timeScale=0 하지 않는다. (연출/진동/코루틴 멈춤 방지)
+        StartCoroutine(GameOverFlow(delaySeconds));
+    }
 
-        // UI 표시
-        blackBackground.gameObject.SetActive(true);
-        gameOverPanel.SetActive(true);
-        
-        scoreText.text = "100";
+    private IEnumerator GameOverFlow(float delaySeconds)
+    {
+        // 언스케일드 지연 (게임 멈춰도 기다림)
+        if (delaySeconds > 0f)
+            yield return new WaitForSecondsRealtime(delaySeconds);
 
+        // 패널/배경 표시
+        if (blackBackground) blackBackground.gameObject.SetActive(true);
+        if (gameOverPanel)   gameOverPanel.SetActive(true);
+
+        // UI 텍스트는 GameManager의 실제 누적 값 사용
+        int finalScore = (GameManager.Instance != null) ? GameManager.Instance.score : score;
+        int finalGold  = (GameManager.Instance != null) ? GameManager.Instance.coin  : gold;
+
+        if (scoreText) scoreText.text = $"{finalScore}";
+        if (goldText)  goldText.text  = $"얻은코인 : {finalGold}";
+
+        // 효과음
         if (audioSource != null && gameOverSound != null)
-        {
             audioSource.PlayOneShot(gameOverSound);
+
+        // 일시정지 UI 비활성
+        var pm = Object.FindAnyObjectByType<puaseManager>();
+        if (pm != null)
+        {
+            if (pm.pausePanel) pm.pausePanel.SetActive(false);
+            if (pm.pauseButton) pm.pauseButton.interactable = false;
         }
+
+        // (선택) 저장 보강
+        PlayerPrefs.Save();
+
+        // 🔒 이제 게임 멈추기
+        Time.timeScale = 0f;
+    }
+
+    // 트리에서 호출하는 누적 메서드 (내부 카운터만 증가)
+    public void GameOverGoldAdd(int amount)
+    {
+        gold += amount;
+        // 여기서 GameManager에 다시 더하면 중복될 수 있으니 건드리지 않는다.
+    }
+
+    public void GameOverScoreAdd(int amount)
+    {
+        score += amount;
+        // 여기서 GameManager에 다시 더하면 중복될 수 있으니 건드리지 않는다.
     }
 }

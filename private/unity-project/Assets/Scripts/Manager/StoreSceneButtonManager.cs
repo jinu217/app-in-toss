@@ -12,12 +12,17 @@ public class StoreSceneButtonManager : MonoBehaviour
     public Button Power;
     public Button AttackSpeed;
 
+     public TextMeshProUGUI OverHeatLevelText;
+    public TextMeshProUGUI PowerLevelText;
+    public TextMeshProUGUI KickBackLevelText;
+    public TextMeshProUGUI AttackSpeedLevelText;
+
     public TextMeshProUGUI CoinText;
 
     public AudioSource audioSource;
     public AudioClip clickSound;
 
-    void Awake()
+    void Start()
     {
         HomeButton.onClick.AddListener(() => StartCoroutine(GoToHomeWithSound()));
         //HomeButton.onClick.AddListener(() => {PlayClickSound();GoToHome();});
@@ -32,6 +37,8 @@ public class StoreSceneButtonManager : MonoBehaviour
         UpdateUpgradeButtonText(Power, powerUpgradeCostTable, GameManager.Instance.damageLevel);
         UpdateUpgradeButtonText(AttackSpeed, speedUpgradeCostTable, GameManager.Instance.attackSpeedLevel);
 
+        ReloadTexts();
+        SkinManager.Instance.RefreshSkinButtons();
 
     }
     
@@ -43,7 +50,7 @@ public class StoreSceneButtonManager : MonoBehaviour
 
     void CoinUpdate()
     {
-        CoinText.text = "Gold: " + GameManager.Instance.coin.ToString();
+        CoinText.text = GameManager.Instance.coin.ToString();
     }
 
     IEnumerator GoToHomeWithSound()
@@ -51,10 +58,11 @@ public class StoreSceneButtonManager : MonoBehaviour
         if (audioSource != null && clickSound != null)
         {
             audioSource.PlayOneShot(clickSound);
-            yield return new WaitForSeconds(clickSound.length-0.05f);
+            yield return new WaitForSeconds(clickSound.length - 0.05f);
         }
 
-        SceneManager.LoadScene("StartingScene");
+        //SceneManager.LoadScene("StartingScene");
+        GameManager.Instance.LoadSceneAsyncWithDelay("StartingScene");
     }   
 
     // void GoToHome()
@@ -155,10 +163,47 @@ public class StoreSceneButtonManager : MonoBehaviour
     void UpdateUpgradeButtonText(Button button, int[] costTable, int level)
     {
         if (button == null || costTable == null) return;
+        if (level >= costTable.Length)
+        {
+            button.transform.GetChild(0).GetComponent<TMPro.TextMeshProUGUI>().text = "MAX";
+            button.interactable = false;
+            ReloadTexts();
+            return;
+        }
         int idx = Mathf.Clamp(level, 0, costTable.Length - 1);
         var textComp = button.transform.GetChild(0).GetComponent<TMPro.TextMeshProUGUI>();
         if (textComp != null)
             textComp.text = costTable[idx].ToString() + "G";
+
+        ReloadTexts();
+    }
+
+    void ReloadTexts()
+    {
+        if (OverHeatLevelText != null)
+        {
+            OverHeatLevelText.text = "과열 방지";
+            OverHeatLevelText.gameObject.transform.GetChild(0).GetComponent<TextMeshProUGUI>().text
+             = GameManager.Instance.overHeatLevel + "강 " + (GameManager.Instance.overhitBonus + 100) + "%";
+        }
+        if (KickBackLevelText != null)
+        {
+            KickBackLevelText.text = "킥백 방지";
+            KickBackLevelText.gameObject.transform.GetChild(0).GetComponent<TextMeshProUGUI>().text
+             = GameManager.Instance.kickbackLevel + "강 " + (GameManager.Instance.kickbackBonus + 100) + "%";
+        }
+        if (PowerLevelText != null)
+        {
+            PowerLevelText.text = "전기톱 위력강화";
+            PowerLevelText.gameObject.transform.GetChild(0).GetComponent<TextMeshProUGUI>().text
+             = GameManager.Instance.damageLevel + "강 " + (GameManager.Instance.damageBonus + 100) + "%";
+        }
+        if (AttackSpeedLevelText != null)
+        {
+            AttackSpeedLevelText.text = "공속 증가";
+            AttackSpeedLevelText.gameObject.transform.GetChild(0).GetComponent<TextMeshProUGUI>().text
+             = GameManager.Instance.attackSpeedLevel + "강 " + (GameManager.Instance.attackSpeedBonus + 100) + "%";
+        }
     }
 
 }

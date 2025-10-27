@@ -118,6 +118,10 @@ MonoBehaviour:
   spinEase: 9
   shrinkOnLaunch: 1
   shrinkEase: 26
+  debrisPrefab: {fileID: 7793456624738369923, guid: 38143ccdd325db44693326a4e6cb5376, type: 3}
+  debrisLifetime: 0.75
+  moveUpSpeed: 0.1
+  debrisOffset: {x: 0, y: 0, z: 0}
 --- !u!114 &8734383602358896757
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -164,7 +168,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0, y: 0.4321}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -174,5 +178,5 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 3.96, y: 7.02}
+  m_Size: {x: 4, y: 6}
   m_EdgeRadius: 0

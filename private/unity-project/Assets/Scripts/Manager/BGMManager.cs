@@ -39,11 +39,21 @@ public class BGMManager : MonoBehaviour
 
     private void Start()
     {
+        if (PlayerPrefs.GetInt("SoundOn", 1) == 0)
+        {
+            //SetVolume(0f);
+        }
+        SceneManager.sceneLoaded += OnSceneLoaded;
+        StartCoroutine(DelayedInit());
+    }
+    
+    public void BGStart()
+    {
         SceneManager.sceneLoaded += OnSceneLoaded;
         StartCoroutine(DelayedInit());
     }
 
-    private IEnumerator DelayedInit()
+    public IEnumerator DelayedInit()
     {
         yield return null;
         PlayBGMForScene(SceneManager.GetActiveScene().name);
@@ -65,7 +75,7 @@ public class BGMManager : MonoBehaviour
         PlayBGMForScene(sceneName);
     }
 
-    private void PlayBGMForScene(string sceneName)
+    public void PlayBGMForScene(string sceneName)
     {
         if (sceneName == currentScene) return;
         currentScene = sceneName;

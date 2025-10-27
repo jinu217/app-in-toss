@@ -1,0 +1,23 @@
+# ninja log v5
+0	2638	7829209550996242	GameActivity/CMakeFiles/game.dir/UGAApplication.cpp.o	2577cd587536a0dd
+118	340	7829209528095439	FramePacing/CMakeFiles/swappywrapper.dir/UnitySwappyWrapper.cpp.o	1ad37f18ae347c46
+342	574	7829209530223386	C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/5o103l5i/obj/arm64-v8a/libswappywrapper.so	f0648179fc30d765
+39	2041	7829209544827737	GameActivity/CMakeFiles/game.dir/UGAInputKeyEvent.cpp.o	31c88410552ff96e
+69	2059	7829209545163166	GameActivity/CMakeFiles/game.dir/UGAEntry.cpp.o	873744eeb510a8c5
+104	2372	7829209548296028	GameActivity/CMakeFiles/game.dir/UGASoftKeyboard.cpp.o	dfb0b73d167dc091
+26	2101	7829209545517193	GameActivity/CMakeFiles/game.dir/UGAConfiguration.cpp.o	b1ad7e2e857a8b24
+88	2237	7829209546977710	GameActivity/CMakeFiles/game.dir/UGAInputMotionEvent.cpp.o	2170486848f09440
+14	2196	7829209546587219	GameActivity/CMakeFiles/game.dir/UGADebug.cpp.o	d633ccfa60ef82e7
+52	2517	7829209549837581	GameActivity/CMakeFiles/game.dir/UGAInput.cpp.o	f41fb2d6d7e925af
+2638	2764	7829209552228944	C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/5o103l5i/obj/arm64-v8a/libgame.so	bc998b02e5aec0a4
+121	325	7829220941290518	FramePacing/CMakeFiles/swappywrapper.dir/UnitySwappyWrapper.cpp.o	1ad37f18ae347c46
+326	527	7829220943104866	C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/5o103l5i/obj/arm64-v8a/libswappywrapper.so	f0648179fc30d765
+46	1502	7829220952931041	GameActivity/CMakeFiles/game.dir/UGAEntry.cpp.o	873744eeb510a8c5
+19	1517	7829220953171800	GameActivity/CMakeFiles/game.dir/UGAConfiguration.cpp.o	b1ad7e2e857a8b24
+91	1544	7829220953485176	GameActivity/CMakeFiles/game.dir/UGAInputKeyEvent.cpp.o	31c88410552ff96e
+60	1583	7829220953857067	GameActivity/CMakeFiles/game.dir/UGAInputMotionEvent.cpp.o	2170486848f09440
+34	1594	7829220953963637	GameActivity/CMakeFiles/game.dir/UGADebug.cpp.o	d633ccfa60ef82e7
+72	1699	7829220955010999	GameActivity/CMakeFiles/game.dir/UGASoftKeyboard.cpp.o	dfb0b73d167dc091
+105	1879	7829220956828052	GameActivity/CMakeFiles/game.dir/UGAInput.cpp.o	f41fb2d6d7e925af
+6	1940	7829220957386401	GameActivity/CMakeFiles/game.dir/UGAApplication.cpp.o	2577cd587536a0dd
+1940	2058	7829220958610156	C:/toss_game/apps-in-toss-unity-webgl/private/unity-project/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/5o103l5i/obj/arm64-v8a/libgame.so	bc998b02e5aec0a4

@@ -105,8 +105,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f78f13fb9311c46aa984e3531ed71bcb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rock
-  maxHealth: 3
-  releaseDelay: 0
+  debrisPrefab: {fileID: 7793456624738369923, guid: 38143ccdd325db44693326a4e6cb5376, type: 3}
+  debrisLifetime: 0.75
+  moveUpSpeed: 0.0075
+  debrisOffset: {x: 0, y: 0.75, z: 0}
 --- !u!114 &2258998623770047060
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -153,7 +155,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0.05, y: 0.1}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -163,5 +165,5 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.935, y: 1.645069}
+  m_Size: {x: 1.5, y: 1.5}
   m_EdgeRadius: 0

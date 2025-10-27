@@ -6,7 +6,7 @@ public class Singleton<T> : MonoBehaviour where T : MonoBehaviour
 {
     protected virtual bool useDontDestroyOnLoad
     {
-        get { return true; }
+        get { return false; }
     }
 
     protected static T instance;
@@ -41,12 +41,15 @@ public class Singleton<T> : MonoBehaviour where T : MonoBehaviour
     {
         if (instance != null && instance != this)
         {
+            Debug.Log($"[Singleton] {typeof(T).Name} instance already exists. Destroying duplicate.");
             Destroy(gameObject);
             return;
         }
 
         instance = this as T;
 
+        Debug.Log($"[Singleton] {typeof(T).Name} Awake" + 
+                  (useDontDestroyOnLoad ? " with DontDestroyOnLoad" : " without DontDestroyOnLoad"));
         if (useDontDestroyOnLoad)
         {
             DontDestroyOnLoad(gameObject);
