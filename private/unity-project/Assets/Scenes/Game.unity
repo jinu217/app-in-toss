@@ -3112,14 +3112,14 @@ MonoBehaviour:
   damage: 100
   attackspeed: 0.5
   overhit: 0
-  overhitRate: 3
+  overhitRate: 3.2
   maxOverhit: 20
   coolTime: 3
-  quickTapWindow: 0.5
-  quickTapMultiplier: 50
-  quickTapFlatBonus: 2.5
-  idleDecayDelay: 0.25
-  idleDecayMultiplier: 2.5
+  quickTapWindow: 0.2
+  quickTapMultiplier: 20
+  quickTapFlatBonus: 2
+  idleDecayDelay: 0.2
+  idleDecayMultiplier: 2
   kickback: 100
   kickbackForce: 3
   gameOverDelay: 1.5
