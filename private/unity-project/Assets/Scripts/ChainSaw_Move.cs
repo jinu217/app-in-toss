@@ -263,6 +263,8 @@ public class ChainSaw_Move : MonoBehaviour
         }
         else
         {
+            BackgroundManager.Instance.UpdateBackgroundState(false);
+
             // 방금 손을 뗀 프레임: 퀵탭이면 이번 홀드 누적을 보정(배수) + 최소 보장치 추가
             if (wasHolding && holdElapsed > 0f)
             {

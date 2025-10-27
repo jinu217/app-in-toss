@@ -58,11 +58,14 @@ public class GameOverManager : MonoBehaviour
 
         // 패널/배경 표시
         if (blackBackground) blackBackground.gameObject.SetActive(true);
-        if (gameOverPanel)   gameOverPanel.SetActive(true);
+        if (gameOverPanel) gameOverPanel.SetActive(true);
 
         // UI 텍스트는 GameManager의 실제 누적 값 사용
+        // 골드는 게임 획득한 골드만을 표시함.
         int finalScore = (GameManager.Instance != null) ? GameManager.Instance.score : score;
-        int finalGold  = (GameManager.Instance != null) ? GameManager.Instance.coin  : gold;
+        //int finalGold  = (GameManager.Instance != null) ? GameManager.Instance.coin  : gold;
+        int finalGold = (GameManager.Instance != null) ? GameManager.Instance.inGameCoin : gold;
+
 
         if (scoreText) scoreText.text = $"{finalScore}";
         if (goldText)  goldText.text  = $"얻은코인 : {finalGold}";
@@ -80,7 +83,7 @@ public class GameOverManager : MonoBehaviour
         }
 
         // (선택) 저장 보강
-        PlayerPrefs.Save();
+        //PlayerPrefs.Save();
 
         // 🔒 이제 게임 멈추기
         Time.timeScale = 0f;

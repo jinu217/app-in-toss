@@ -97,12 +97,13 @@ public class Tree_ : InteractableObject
         transform.DOKill();
         if (healthBar != null) healthBar.DOKill();
 
-        // ✅ 점수/코인 즉시 반영
+        
+        // 즉시 반영하면 최적화 측면에서 불리할듯. 게임 종료시에 한꺼번에 전체 골드에 반영하고 playerprefs로 저장함.
+        // GameManager의 inGameCoin을 사용. 게임 로드시 coin에 더해지도록.
         if (GameManager.Instance != null)
         {
             GameManager.Instance.AddScore(1);
-            GameManager.Instance.AddCoin(gold);
-            PlayerPrefs.Save();
+            GameManager.Instance.AddInGameCoin(gold);
         }
 
         float duration = Mathf.Max(0.05f, launchDuration);

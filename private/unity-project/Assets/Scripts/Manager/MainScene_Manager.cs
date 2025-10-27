@@ -20,8 +20,8 @@ public class MainScene_Manager : MonoBehaviour
     public Sprite soundOffSprite;
 
     [Header("Player Data")]
-    public int coinAmount = 0;
-    public int highScore = 0;
+    //public int coinAmount = 0;
+    //public int highScore = 0;
     private bool isSoundOn;
 
     [Header("Audio")]
@@ -32,8 +32,8 @@ public class MainScene_Manager : MonoBehaviour
     void Start()
     {
         Debug.Log("SoundOn: " + PlayerPrefs.GetInt("SoundOn", 1));
-        coinAmount = GameManager.Instance.coin;
-        highScore = GameManager.Instance.maxScore;
+        //coinAmount = GameManager.Instance.coin;
+        //highScore = GameManager.Instance.maxScore;
         isSoundOn = PlayerPrefs.GetInt("SoundOn", 1) == 1;
 
         startButton.onClick.AddListener(() => StartCoroutine(LoadSceneAfterSound("Game", ChainsawButtonSound)));
@@ -44,7 +44,7 @@ public class MainScene_Manager : MonoBehaviour
         UpdateSoundUI();
         
         EntireSoundToggle(isSoundOn);
-        maxScoreText.text = highScore.ToString();
+        maxScoreText.text = GameManager.Instance.maxScore.ToString();
     }
 
     IEnumerator LoadSceneAfterSound(string sceneName, AudioClip clip)
@@ -59,12 +59,6 @@ public class MainScene_Manager : MonoBehaviour
         GameManager.Instance.LoadSceneAsyncWithDelay(sceneName);
     }
 
-    public void AddCoin(int amount)
-    {
-        coinAmount += amount;
-        PlayerPrefs.SetInt("Coin",coinAmount);
-        UpdateCoinUI();
-    }
 
     void ToggleSound()
     {
@@ -100,7 +94,7 @@ public class MainScene_Manager : MonoBehaviour
 
     void UpdateCoinUI()
     {
-        coinText.text = coinAmount.ToString();
+        coinText.text = GameManager.Instance.coin.ToString();
     }
 
     void UpdateSoundUI()
