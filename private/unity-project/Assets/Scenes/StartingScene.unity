@@ -2094,9 +2094,9 @@ MonoBehaviour:
   target: {fileID: 0}
   fromScale: 0
   toScale: 5
-  duration: 1.9
+  duration: 1.5
   unscaledTime: 1
-  staySeconds: 2.8
+  staySeconds: 2.5
   fadeOutDuration: 0.5
   bringToFront: 1
 --- !u!1001 &1065680243116368844
