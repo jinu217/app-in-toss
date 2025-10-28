@@ -27,20 +27,24 @@ public class ChainSaw_Move : MonoBehaviour
     public float overhit = 0f;
     public float overhitRate = 5f;
     public float maxOverhit = 20f;
+    public float coolRate = 6f;
     public float coolTime = 5f;
     private float coolTimer = 0f;
     private bool isOverhited = false;
 
-    [Header("퀵탭 보정(연타 지원)")]
-    [SerializeField] private float quickTapWindow = 0.5f;     // 이 시간 이내에 눌렀다 떼면 퀵탭
-    [SerializeField] private float quickTapMultiplier = 2f;    // 퀵탭이면 이번 홀드 누적을 배수로 보정
-    [SerializeField] private float quickTapFlatBonus = 1.0f;   // 퀵탭당 고정 추가치(최소 누적 보장)
-    [SerializeField] private float idleDecayDelay = 0.2f;      // 손 뗀 뒤 이 시간 동안 감소 유예
-    [SerializeField] private float idleDecayMultiplier = 6f;   // 유예 후 감소 계수
+    private float lastHoldDuration = 0f;
 
-    private float holdElapsed = 0f;        // 이번 홀드 지속시간
-    private bool  wasHolding = false;      // 직전 프레임 홀드 여부
-    private float timeSinceRelease = 0f;   // 손 뗀 후 경과시간
+
+    [Header("퀵탭 보정(연타 지원)")]
+    [SerializeField] private float quickTapWindow = 0.5f;     
+    [SerializeField] private float quickTapMultiplier = 2f;    
+    [SerializeField] private float quickTapFlatBonus = 1.0f;   
+    [SerializeField] private float quickTapcoolDelay = 0.2f;      
+    [SerializeField] private float quickTapcoolRate = 6f;   
+
+    private float holdElapsed = 0f;        
+    private bool  wasHolding = false;      
+    private float timeSinceRelease = 0f;   
 
     [Header("킥백 설정")]
     public float kickback = 100f;
@@ -242,12 +246,10 @@ public class ChainSaw_Move : MonoBehaviour
 
         SetClicked(holding);
 
-        // ===== 오버히트 누적/감소 + 퀵탭 보정 =====
         if (holding)
         {
             holdElapsed += Time.deltaTime;
 
-            // 길게 누르는 동안 기본 누적(1배속)
             overhit += overhitRate * Time.deltaTime;
             overhit = Mathf.Min(overhit, maxOverhit);
 
@@ -265,18 +267,16 @@ public class ChainSaw_Move : MonoBehaviour
         {
             BackgroundManager.Instance.UpdateBackgroundState(false);
 
-            // 방금 손을 뗀 프레임: 퀵탭이면 이번 홀드 누적을 보정(배수) + 최소 보장치 추가
             if (wasHolding && holdElapsed > 0f)
             {
                 if (holdElapsed <= quickTapWindow)
                 {
-                    float baseAdded = overhitRate * holdElapsed; // 방금 홀드로 쌓인 기본량
+                    float baseAdded = overhitRate * holdElapsed;
                     float desiredTotal = baseAdded * Mathf.Max(1f, quickTapMultiplier);
                     float extra = Mathf.Max(0f, desiredTotal - baseAdded);
 
                     overhit += extra + quickTapFlatBonus;
 
-                    // 🔥 부동소수 보정 포함해서 즉시 발동
                     if (overhit + 1e-4f >= maxOverhit)
                     {
                         overhit = maxOverhit;
@@ -286,17 +286,25 @@ public class ChainSaw_Move : MonoBehaviour
                         if (currTreeHitParticle) currTreeHitParticle.SetActive(false);
                         wasHolding = false;
                         holdElapsed = 0f;
-                        return; // 감소 로직 타지 않도록 바로 종료
+                        return;
                     }
                 }
 
+                lastHoldDuration = holdElapsed;
                 holdElapsed = 0f;
             }
 
-            // 연타 간격에서 깎이지 않도록 잠깐은 감소 유예
-            if (timeSinceRelease > idleDecayDelay)
+            if (timeSinceRelease > quickTapcoolDelay)
             {
-                overhit -= overhitRate * Time.deltaTime * Mathf.Max(0f, idleDecayMultiplier);
+                if (lastHoldDuration > quickTapWindow)
+                {
+                    overhit -= Time.deltaTime * coolRate;
+                }
+                else
+                {
+                    overhit -= Time.deltaTime * quickTapcoolRate;
+                }
+
                 overhit = Mathf.Max(overhit, 0f);
             }
         }

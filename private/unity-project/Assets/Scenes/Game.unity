@@ -1576,7 +1576,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1166315868
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3112,14 +3112,15 @@ MonoBehaviour:
   damage: 100
   attackspeed: 0.5
   overhit: 0
-  overhitRate: 3.2
+  overhitRate: 3.1
   maxOverhit: 20
+  coolRate: 11
   coolTime: 3
   quickTapWindow: 0.2
-  quickTapMultiplier: 20
-  quickTapFlatBonus: 2
-  idleDecayDelay: 0.2
-  idleDecayMultiplier: 2
+  quickTapMultiplier: 10
+  quickTapFlatBonus: 1
+  quickTapcoolDelay: 0.2
+  quickTapcoolRate: 6
   kickback: 100
   kickbackForce: 3
   gameOverDelay: 1.5
