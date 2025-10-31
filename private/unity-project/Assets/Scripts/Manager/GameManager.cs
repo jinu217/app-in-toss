@@ -11,10 +11,6 @@ public class GameManager : Singleton<GameManager>
         get { return true; }
     }
 
-    public override void Awake()
-    {
-        base.Awake();
-    }
     public GameObject LoadingScreen;
     public enum GameState
     {
@@ -123,6 +119,7 @@ public class GameManager : Singleton<GameManager>
     [SerializeField] private int inspector_score = 0;
     [SerializeField] private int inspector_maxScore = 0;
     [SerializeField] private int inspector_coin = 0;
+    [SerializeField] private int inspector_inGameCoin = 0;
 
     [SerializeField] private float loadingDelay = 0.5f;
 
@@ -136,6 +133,7 @@ public class GameManager : Singleton<GameManager>
     public int score { get => inspector_score; private set => inspector_score = value; }
     public int maxScore { get => inspector_maxScore; private set => inspector_maxScore = value; }
     public int coin { get => inspector_coin; private set => inspector_coin = value; }
+    public int inGameCoin { get => inspector_inGameCoin; private set => inspector_inGameCoin = value; }
 
     public GameState gameState { get; private set; } = GameState.MainMenu;
 
@@ -146,11 +144,12 @@ public class GameManager : Singleton<GameManager>
     int coinMultiplier = 1;
     int scoreMultiplier = 1;
 
-    void Start()
+    override public void Awake()
     {
+        base.Awake();
         LoadData();
         Initialize();
-        DontDestroyOnLoad(gameObject);
+        //DontDestroyOnLoad(gameObject);
 
     }
 
@@ -182,6 +181,7 @@ public class GameManager : Singleton<GameManager>
     {
         coin += amount * coinMultiplier;
         LocalDataManager.Instance.SaveData("coin", coin.ToString());
+        Debug.Log("Added Coins: " + amount + ", Total Coins: " + coin);
     }
     public bool MinusCoin(int amount)
     {
@@ -194,10 +194,15 @@ public class GameManager : Singleton<GameManager>
         LocalDataManager.Instance.SaveData("coin", coin.ToString());
         return true;
     }
+    public void AddInGameCoin(int amount)
+    {
+        inGameCoin += amount;
+    }
 
     public void Initialize()
     {
         score = 0;
+        inGameCoin = 0;
     }
 
     public void LoadData()
@@ -219,20 +224,25 @@ public class GameManager : Singleton<GameManager>
             Debug.LogWarning("LoadSceneAsyncWithDelay was called with an empty scene name.");
             return;
         }
+
+        //if (gameState == GameState.Playing && sceneName != "Game") 일단 주석처리. 큰 차이는 없을듯.
+        // 게임 종료시에 한꺼번에 전체 골드에 반영하고 playerprefs로 저장함.
+        AddCoin(inGameCoin);
+        
+
         if (sceneName == "StartingScene")
         {
-            // 점수 초기화
-            score = 0;
             gameState = GameState.MainMenu;
         }
         if (sceneName == "Game")
         {
             gameState = GameState.Playing;
         }
-        if( sceneName == "StoreScene")
+        if (sceneName == "StoreScene")
         {
             gameState = GameState.Store;
         }
+        Initialize();
         StartCoroutine(LoadSceneCoroutine(sceneName));
     }
 
