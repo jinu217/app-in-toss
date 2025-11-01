@@ -40,6 +40,8 @@ const UnityCanvas = () => {
 
     return () => {
       document.body.removeChild(script);
+      // @ts-expect-error -- cleanup binding
+      delete window.generateHapticFeedback;
     };
   }, []);
 
