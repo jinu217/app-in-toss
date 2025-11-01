@@ -1,9 +1,14 @@
 // src/UnityCanvas.tsx
 import { useEffect } from 'react';
+import { generateHapticFeedback } from '@apps-in-toss/web-framework';
 
 
 const UnityCanvas = () => {
   useEffect(() => {
+    // Bind generateHapticFeedback to window for Unity to access
+    // @ts-expect-error -- binding for Unity WebGL
+    window.generateHapticFeedback = generateHapticFeedback;
+
     const script = document.createElement('script');
     script.src = '/unity/Build/v1.0.2.loader.js';
 
@@ -35,6 +40,8 @@ const UnityCanvas = () => {
 
     return () => {
       document.body.removeChild(script);
+      // @ts-expect-error -- cleanup binding
+      delete window.generateHapticFeedback;
     };
   }, []);
 

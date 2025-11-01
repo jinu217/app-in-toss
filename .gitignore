@@ -25,6 +25,9 @@ dist-ssr
 
 .granite
 
+# Build artifacts
+*.ait
+
 # Unity Project Directory
 # private/unity-project/ 폴더에 대한 Git 무시 규칙
 
@@ -62,5 +65,7 @@ private/unity-project/*.csproj
 private/unity-project/*.sln.DotSettings.user
 
 # 🎯 Rider IDE 임시 파일
-private/unity-project/Assets/Plugins/
 private/unity-project/.idea_modules/
+
+# Allow Scripts/Plugins directory for custom Unity plugins
+!private/unity-project/Assets/Scripts/Plugins/
