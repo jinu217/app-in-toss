@@ -1,8 +1,10 @@
 // src/UnityCanvas.tsx
 import { useEffect } from 'react';
+import { generateHapticFeedback } from '@apps-in-toss/web-framework';
 
 const UnityCanvas = () => {
   useEffect(() => {
+<<<<<<< HEAD
     /** ==============================
      * 🔌 HAPTIC BRIDGE 등록
      * (Unity .jslib → 여기로 연결됨)
@@ -41,8 +43,14 @@ const UnityCanvas = () => {
     /** ==============================
      * 🎮 Unity 로드
      * ============================== */
+=======
+    // Bind generateHapticFeedback to window for Unity to access
+    // @ts-expect-error -- binding for Unity WebGL
+    window.generateHapticFeedback = generateHapticFeedback;
+
+>>>>>>> 99137266abcb794313c57e4e56da7fa5b8d59021
     const script = document.createElement('script');
-    script.src = '/unity/Build/app.loader.js';
+    script.src = '/unity/Build/v1.0.2.loader.js';
 
     script.onload = () => {
       const canvas = document.createElement('canvas');
@@ -53,6 +61,7 @@ const UnityCanvas = () => {
       const container = document.getElementById('unity-container');
       if (!container) return;
       container.appendChild(canvas);
+<<<<<<< HEAD
 
       // createUnityInstance는 loader.js에서 글로벌로 등록됨
       window
@@ -60,14 +69,21 @@ const UnityCanvas = () => {
           dataUrl: '/unity/Build/app.data.br',
           frameworkUrl: '/unity/Build/app.framework.js.br',
           codeUrl: '/unity/Build/app.wasm.br',
+=======
+      // @ts-expect-error -- UnityLoader is loaded from the script
+      window.createUnityInstance(canvas, {
+          dataUrl: '/unity/Build/v1.0.2.data',
+          frameworkUrl: '/unity/Build/v1.0.2.framework.js',
+          codeUrl: '/unity/Build/v1.0.2.wasm',
+>>>>>>> 99137266abcb794313c57e4e56da7fa5b8d59021
           streamingAssetsUrl: '/unity/StreamingAssets',
-          companyName: 'MyCompany',
-          productName: 'MyGame',
-          productVersion: '1.0',
-        })
-        .catch((err: any) => {
-          console.error('Unity 인스턴스 생성 실패:', err);
-        });
+          companyName: '잘못온치킨',
+          productName: '전기톱키우기',
+          productVersion: '1.0.2',
+      })
+      .catch((err: unknown) => {
+        console.error('Unity 인스턴스 생성 실패:', err);
+      });
     };
 
     document.body.appendChild(script);
@@ -75,7 +91,12 @@ const UnityCanvas = () => {
     /** 🔧 정리(cleanup) */
     return () => {
       document.body.removeChild(script);
+<<<<<<< HEAD
       delete window.AppsInToss_generateHaptic;
+=======
+      // @ts-expect-error -- cleanup binding
+      delete window.generateHapticFeedback;
+>>>>>>> 99137266abcb794313c57e4e56da7fa5b8d59021
     };
   }, []);
 
