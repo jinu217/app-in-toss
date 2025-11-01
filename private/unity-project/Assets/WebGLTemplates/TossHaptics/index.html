@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+  <title>Chainsaw</title>
+  <style>
+    html,body{height:100%;margin:0;background:#000}
+    #unity-canvas{width:100%;height:100%;display:block}
+  </style>
+
+  <!-- AppsInToss 진동 + 웹 진동 폴백(1회) -->
+  <script>
+    (function(){
+      let last=0, GAP=300, ONCE=60;
+      function throttle(){const n=Date.now(); if(n-last<GAP) return false; last=n; return true;}
+      window.AppsInToss_generateHaptic = async function(type){
+        try{
+          if(!throttle()) return;
+          const sdk = (window.generateHapticFeedback || window.AppsInToss?.generateHapticFeedback);
+          if(typeof sdk==='function'){ await sdk({type}); return; }
+          if(navigator.vibrate) navigator.vibrate(ONCE);
+        }catch(e){ console.warn('[HAPTIC]', e); }
+      };
+    })();
+  </script>
+
+  <!-- ✅ 반드시: Unity 로더 먼저 -->
+  <script src="Build/{{{ LOADER_FILENAME }}}"></script>
+</head>
+<body>
+  <canvas id="unity-canvas"></canvas>
+
+  <script>
+    createUnityInstance(document.querySelector("#unity-canvas"), {
+      dataUrl: "Build/{{{ DATA_FILENAME }}}",
+      frameworkUrl: "Build/{{{ FRAMEWORK_FILENAME }}}",
+      codeUrl: "Build/{{{ CODE_FILENAME }}}",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: "{{{ COMPANY_NAME }}}",
+      productName: "{{{ PRODUCT_NAME }}}",
+      productVersion: "{{{ PRODUCT_VERSION }}}",
+      showBanner: (msg,type)=>console.log(msg)
+    });
+  </script>
+</body>
+</html>
