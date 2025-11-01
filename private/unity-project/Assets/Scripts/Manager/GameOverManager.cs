@@ -14,6 +14,8 @@ public class GameOverManager : MonoBehaviour
     public TextMeshProUGUI goldText;
     public AudioSource audioSource;
     public AudioClip gameOverSound;
+    public AudioClip clickSound;
+    public Button RewardButton;
 
     private bool isGameOver = false;
 
@@ -30,12 +32,33 @@ public class GameOverManager : MonoBehaviour
 
     void Start()
     {
+        RewardButton.onClick.AddListener(() => PlayClickSoundAnd(GoldReward));
         if (gameOverPanel) gameOverPanel.SetActive(false);
         if (blackBackground) blackBackground.gameObject.SetActive(false);
         score = 0;
         gold  = 0;
     }
 
+    void PlayClickSoundAnd(System.Action action)
+    {
+        if (audioSource != null && clickSound != null)
+            audioSource.PlayOneShot(clickSound);
+
+        action?.Invoke();
+    }
+
+    public void GoldReward()
+    {
+        if (GoogleAdsManager.Instance != null)
+        {
+            GoogleAdsManager.Instance.ShowAds();
+        }
+        else
+        {
+            Debug.LogError("instance 에러");
+        }
+    }
+    
     public void TriggerGameOver()
     {
         TriggerGameOver(2f);

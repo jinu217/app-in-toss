@@ -3,9 +3,24 @@ using GoogleMobileAds.Api;
 using System;
 
 public class GoogleAdsManager : MonoBehaviour
-{
+{   
+    public static GoogleAdsManager Instance { get; private set; }
     private RewardedAd rewardedAd;
     private string adUnitId = "ca-app-pub-3940256099942544/5224354917"; // 테스트용 리워드 광고 ID
+
+    private void Awake()
+    {
+        if (Instance == null)
+        {
+            Instance = this;
+            DontDestroyOnLoad(gameObject);
+        }
+        else
+        {
+            Destroy(gameObject);
+            return;
+        }
+    }
 
     void Start()
     {
@@ -26,37 +41,45 @@ public class GoogleAdsManager : MonoBehaviour
             if (error != null || ad == null)
             {
                 Debug.LogError("Rewarded Ad Load Failed: " + error);
+                rewardedAd = null;
                 return;
             }
 
             Debug.Log("Rewarded Ad Loaded Successfully!");
             rewardedAd = ad;
 
-            // ✅ 이벤트 등록 (UserEarnedReward 제외)
             rewardedAd.OnAdFullScreenContentOpened += () => Debug.Log("리워드 광고 열림");
             rewardedAd.OnAdFullScreenContentClosed += () => {
-                Debug.Log("리워드 광고 닫힘 — 다시 로드");
                 LoadRewardedAd();
             };
-            rewardedAd.OnAdFullScreenContentFailed += (AdError error) => Debug.LogError("광고 표시 실패: " + error);
+            rewardedAd.OnAdFullScreenContentFailed += (AdError error) =>
+            {
+                Debug.LogError("⚠️ 광고 표시 실패: " + error);
+                LoadRewardedAd();
+            };
         });
     }
 
     public void ShowAds()
     {
-        if (rewardedAd != null)
+        if (Instance == null)
         {
-            rewardedAd.Show((Reward reward) =>
-            {
-                Debug.Log($"🎁 리워드 획득! Type: {reward.Type}, Amount: {reward.Amount}");
-                HandleUserEarnedReward(reward);
-            });
+            Debug.LogError("❌ GoogleAdsManager.Instance is NULL!");
+            return;
         }
-        else
+
+        if (rewardedAd == null)
         {
-            Debug.LogWarning("리워드 광고가 아직 로드되지 않음 — 다시 로드합니다.");
+            Debug.LogWarning("⚠️ 리워드 광고가 아직 로드되지 않음 — 다시 로드합니다.");
             LoadRewardedAd();
+            return;
         }
+
+        rewardedAd.Show((Reward reward) =>
+        {
+            Debug.Log($"🎁 리워드 획득! Type: {reward.Type}, Amount: {reward.Amount}");
+            HandleUserEarnedReward(reward);
+        });
     }
 
     private void HandleUserEarnedReward(Reward reward)
