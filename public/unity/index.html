@@ -1,133 +1,99 @@
 <!DOCTYPE html>
-<html lang="en-us">
-  <head>
-    <meta charset="utf-8">
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <title>Unity Web Player | 전기톱 키우기</title>
-    <link rel="shortcut icon" href="TemplateData/favicon.ico">
-    <link rel="stylesheet" href="TemplateData/style.css">
-  </head>
-  <body>
-    <div id="unity-container" class="unity-desktop">
-      <canvas id="unity-canvas" width=960 height=600 tabindex="-1"></canvas>
-      <div id="unity-loading-bar">
-        <div id="unity-logo"></div>
-        <div id="unity-progress-bar-empty">
-          <div id="unity-progress-bar-full"></div>
-        </div>
-      </div>
-      <div id="unity-warning"> </div>
-      <div id="unity-footer">
-        <div id="unity-logo-title-footer"></div>
-        <div id="unity-fullscreen-button"></div>
-        <div id="unity-build-title">전기톱 키우기</div>
-      </div>
-    </div>
-    <script>
-      var canvas = document.querySelector("#unity-canvas");
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+  <title>전기톱 키우기</title>
+  <style>
+    html,body { height:100%; margin:0; background:#000; }
+    #unity-canvas { width:100%; height:100%; display:block; }
+  </style>
 
-      // Shows a temporary message banner/ribbon for a few seconds, or
-      // a permanent error message on top of the canvas if type=='error'.
-      // If type=='warning', a yellow highlight color is used.
-      // Modify or remove this function to customize the visually presented
-      // way that non-critical warnings and error messages are presented to the
-      // user.
-      function unityShowBanner(msg, type) {
-        var warningBanner = document.querySelector("#unity-warning");
-        function updateBannerVisibility() {
-          warningBanner.style.display = warningBanner.children.length ? 'block' : 'none';
-        }
-        var div = document.createElement('div');
-        div.innerHTML = msg;
-        warningBanner.appendChild(div);
-        if (type == 'error') div.style = 'background: red; padding: 10px;';
-        else {
-          if (type == 'warning') div.style = 'background: yellow; padding: 10px;';
-          setTimeout(function() {
-            warningBanner.removeChild(div);
-            updateBannerVisibility();
-          }, 5000);
-        }
-        updateBannerVisibility();
+  <!-- 🔌 HAPTIC BRIDGE: 큐 기반 처리 (연속 클릭 시 누락 최소화) -->
+  <script>
+  (function(){
+    // 🧩 조정 가능한 파라미터
+    const MODE       = 'queue';   // 'queue' = 모두 재생, 'coalesce' = 근접 이벤트 합치기
+    const GAP_MS     = 120;       // 최소 간격(ms)
+    const PULSE_MS   = 50;        // 웹 폴백 진동 길이(ms)
+    const MAX_QUEUE  = 20;        // 큐 상한
+
+    let q = 0;                   // 대기 작업 수
+    let pumping = false;         // 펌프 동작 중 여부
+    let lastAt = 0;              // 마지막 진동 시각
+    let visible = true;          // 페이지가 활성 상태인지
+
+    document.addEventListener('visibilitychange', () => {
+      visible = !document.hidden;
+    });
+
+    async function playOnce(type){
+      const sdk = window.generateHapticFeedback || window.AppsInToss?.generateHapticFeedback;
+      if (typeof sdk === 'function') {
+        try { await sdk({ type: type || 'tickWeak' }); } catch(e){ /* 무시 */ }
+        return;
       }
+      if (navigator.vibrate) {
+        navigator.vibrate(0);          // 재시작 보장
+        navigator.vibrate(PULSE_MS);   // 한 번만 짧게
+      }
+    }
 
-      var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/v1.0.2.loader.js";
-      var config = {
-        arguments: [],
-        dataUrl: buildUrl + "/v1.0.2.data",
-        frameworkUrl: buildUrl + "/v1.0.2.framework.js",
-        codeUrl: buildUrl + "/v1.0.2.wasm",
-        streamingAssetsUrl: "StreamingAssets",
-        companyName: "잘못온치킨",
-        productName: "전기톱 키우기",
-        productVersion: "1.0.2",
-        showBanner: unityShowBanner,
-        // errorHandler: function(err, url, line) {
-        //    alert("error " + err + " occurred at line " + line);
-        //    // Return 'true' if you handled this error and don't want Unity
-        //    // to process it further, 'false' otherwise.
-        //    return true;
-        // },
+    function pump(type){
+      if (pumping) return;
+      pumping = true;
+
+      const loop = () => {
+        if (!visible) { pumping = false; return; }
+
+        if (MODE === 'queue' && q <= 0) { pumping = false; return; }
+
+        const now = Date.now();
+        const since = now - lastAt;
+        const wait = since < GAP_MS ? (GAP_MS - since) : 0;
+
+        setTimeout(async () => {
+          if (MODE === 'queue') { if (q <= 0) { pumping = false; return; } q--; }
+          if (MODE === 'coalesce' && (Date.now() - lastAt) < GAP_MS) { requestAnimationFrame(loop); return; }
+
+          await playOnce(type);
+          lastAt = Date.now();
+          requestAnimationFrame(loop);
+        }, wait);
       };
 
-      // By default, Unity keeps WebGL canvas render target size matched with
-      // the DOM size of the canvas element (scaled by window.devicePixelRatio)
-      // Set this to false if you want to decouple this synchronization from
-      // happening inside the engine, and you would instead like to size up
-      // the canvas DOM size and WebGL render target sizes yourself.
-      // config.matchWebGLToCanvasSize = false;
+      requestAnimationFrame(loop);
+    }
 
-      // If you would like all file writes inside Unity Application.persistentDataPath
-      // directory to automatically persist so that the contents are remembered when
-      // the user revisits the site the next time, uncomment the following line:
-      // config.autoSyncPersistentDataPath = true;
-      // This autosyncing is currently not the default behavior to avoid regressing
-      // existing user projects that might rely on the earlier manual
-      // JS_FileSystem_Sync() behavior, but in future Unity version, this will be
-      // expected to change.
-
-      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
-        // Mobile device style: fill the whole browser client area with the game canvas:
-
-        var meta = document.createElement('meta');
-        meta.name = 'viewport';
-        meta.content = 'width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes';
-        document.getElementsByTagName('head')[0].appendChild(meta);
-        document.querySelector("#unity-container").className = "unity-mobile";
-        canvas.className = "unity-mobile";
-
-        // To lower canvas resolution on mobile devices to gain some
-        // performance, uncomment the following line:
-        // config.devicePixelRatio = 1;
-
-
+    // Unity(.jslib) → 여기로 호출됨
+    window.AppsInToss_generateHaptic = function(type){
+      if (MODE === 'coalesce') {
+        if (Date.now() - lastAt < GAP_MS) return; // 근접 이벤트는 무시
       } else {
-        // Desktop style: Render the game canvas in a window that can be maximized to fullscreen:
-        canvas.style.width = "960px";
-        canvas.style.height = "600px";
+        if (q < MAX_QUEUE) q++;
       }
+      pump(type);
+    };
+  })();
+  </script>
 
-      document.querySelector("#unity-loading-bar").style.display = "block";
+  <!-- Unity 로더 -->
+  <script src="Build/v1.2.loader.js"></script>
+</head>
 
-      var script = document.createElement("script");
-      script.src = loaderUrl;
-      script.onload = () => {
-        createUnityInstance(canvas, config, (progress) => {
-          document.querySelector("#unity-progress-bar-full").style.width = 100 * progress + "%";
-              }).then((unityInstance) => {
-                document.querySelector("#unity-loading-bar").style.display = "none";
-                document.querySelector("#unity-fullscreen-button").onclick = () => {
-                  unityInstance.SetFullscreen(1);
-                };
-
-              }).catch((message) => {
-                alert(message);
-              });
-            };
-
-      document.body.appendChild(script);
-
-    </script>
-  </body>
+<body>
+  <canvas id="unity-canvas"></canvas>
+  <script>
+    createUnityInstance(document.querySelector("#unity-canvas"), {
+      dataUrl: "Build/v1.2.data",
+      frameworkUrl: "Build/v1.2.framework.js",
+      codeUrl: "Build/v1.2.wasm",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: "잘못온치킨",
+      productName: "전기톱 키우기",
+      productVersion: "1.2",
+      showBanner: (msg, type)=>console.log(msg)
+    });
+  </script>
+</body>
 </html>

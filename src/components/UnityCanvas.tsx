@@ -1,6 +1,6 @@
 // src/UnityCanvas.tsx
 import { useEffect } from 'react';
-import { generateHapticFeedback } from '@apps-in-toss/web-framework';
+import { generateHapticFeedback, submitGameCenterLeaderBoardScore, openGameCenterLeaderboard } from '@apps-in-toss/web-framework';
 
 
 const UnityCanvas = () => {
@@ -8,9 +8,13 @@ const UnityCanvas = () => {
     // Bind generateHapticFeedback to window for Unity to access
     // @ts-expect-error -- binding for Unity WebGL
     window.generateHapticFeedback = generateHapticFeedback;
+    // @ts-expect-error -- binding for Unity WebGL
+    window.submitGameCenterLeaderBoardScore = submitGameCenterLeaderBoardScore;
+    // @ts-expect-error -- binding for Unity WebGL
+    window.openGameCenterLeaderboard = openGameCenterLeaderboard;
 
     const script = document.createElement('script');
-    script.src = '/unity/Build/v1.0.2.loader.js';
+    script.src = '/unity/Build/v1.2.loader.js';
 
     script.onload = () => {
       const canvas = document.createElement('canvas');
@@ -23,13 +27,13 @@ const UnityCanvas = () => {
       container.appendChild(canvas);
       // @ts-expect-error -- UnityLoader is loaded from the script
       window.createUnityInstance(canvas, {
-          dataUrl: '/unity/Build/v1.0.2.data',
-          frameworkUrl: '/unity/Build/v1.0.2.framework.js',
-          codeUrl: '/unity/Build/v1.0.2.wasm',
+          dataUrl: '/unity/Build/v1.2.data',
+          frameworkUrl: '/unity/Build/v1.2.framework.js',
+          codeUrl: '/unity/Build/v1.2.wasm',
           streamingAssetsUrl: '/unity/StreamingAssets',
           companyName: '잘못온치킨',
           productName: '전기톱키우기',
-          productVersion: '1.0.2',
+          productVersion: '1.2',
       })
       .catch((err: unknown) => {
         console.error('Unity 인스턴스 생성 실패:', err);
@@ -42,6 +46,10 @@ const UnityCanvas = () => {
       document.body.removeChild(script);
       // @ts-expect-error -- cleanup binding
       delete window.generateHapticFeedback;
+      // @ts-expect-error -- cleanup binding
+      delete window.submitGameCenterLeaderBoardScore;
+      // @ts-expect-error -- cleanup binding
+      delete window.openGameCenterLeaderboard;
     };
   }, []);
 
