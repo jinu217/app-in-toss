@@ -1,9 +1,5 @@
 fileFormatVersion: 2
-<<<<<<<< HEAD:private/unity-project/Assets/Plugins.meta
 guid: 1caf82f9c47b7466bb8f0ea7b074c432
-========
-guid: cf18adf469bdb4441ba14f06329b58e7
->>>>>>>> f30a7f8 (ui 추가):private/unity-project/Assets/Sprites/UI.meta
 folderAsset: yes
 DefaultImporter:
   externalObjects: {}
