@@ -155,6 +155,7 @@ public class GameManager : Singleton<GameManager>
 
     void Update()
     {
+#if UNITY_EDITOR
         if (Input.GetKeyDown(KeyCode.D))
         {
             PlayerPrefs.DeleteAll();
@@ -165,6 +166,7 @@ public class GameManager : Singleton<GameManager>
             AddCoin(10000);
             Debug.Log("Added 10000 Coins");
         }
+#endif
     }
 
     public void AddScore(int amount)
@@ -213,7 +215,9 @@ public class GameManager : Singleton<GameManager>
         damageLevel = LocalDataManager.Instance.LoadData("damageLevel") != null ? int.Parse(LocalDataManager.Instance.LoadData("damageLevel")) : 0;
         kickbackLevel = LocalDataManager.Instance.LoadData("kickbackLevel") != null ? int.Parse(LocalDataManager.Instance.LoadData("kickbackLevel")) : 0;
         attackSpeedLevel = LocalDataManager.Instance.LoadData("attackSpeedLevel") != null ? int.Parse(LocalDataManager.Instance.LoadData("attackSpeedLevel")) : 0;
+
     }
+
 
 
     // 비동기로 씬을 호출하는 함수
