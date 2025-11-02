@@ -1,6 +1,6 @@
 // src/UnityCanvas.tsx
 import { useEffect } from 'react';
-import { generateHapticFeedback } from '@apps-in-toss/web-framework';
+import { generateHapticFeedback, submitGameCenterLeaderBoardScore, openGameCenterLeaderboard } from '@apps-in-toss/web-framework';
 
 
 const UnityCanvas = () => {
@@ -8,6 +8,10 @@ const UnityCanvas = () => {
     // Bind generateHapticFeedback to window for Unity to access
     // @ts-expect-error -- binding for Unity WebGL
     window.generateHapticFeedback = generateHapticFeedback;
+    // @ts-expect-error -- binding for Unity WebGL
+    window.submitGameCenterLeaderBoardScore = submitGameCenterLeaderBoardScore;
+    // @ts-expect-error -- binding for Unity WebGL
+    window.openGameCenterLeaderboard = openGameCenterLeaderboard;
 
     const script = document.createElement('script');
     script.src = '/unity/Build/v1.0.2.loader.js';
@@ -42,6 +46,10 @@ const UnityCanvas = () => {
       document.body.removeChild(script);
       // @ts-expect-error -- cleanup binding
       delete window.generateHapticFeedback;
+      // @ts-expect-error -- cleanup binding
+      delete window.submitGameCenterLeaderBoardScore;
+      // @ts-expect-error -- cleanup binding
+      delete window.openGameCenterLeaderboard;
     };
   }, []);
 
