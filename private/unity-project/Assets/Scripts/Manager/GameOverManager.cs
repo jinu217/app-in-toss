@@ -2,15 +2,10 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using System.Collections;
-using System.Runtime.InteropServices;
 
 public class GameOverManager : MonoBehaviour
 {
     public static GameOverManager Instance;
-
-#if UNITY_WEBGL && !UNITY_EDITOR
-    [DllImport("__Internal")] private static extern void Leaderboard_SubmitScore(string score);
-#endif
 
     [Header("UI Components")]
     public GameObject gameOverPanel;   // 전체 패널
@@ -19,6 +14,8 @@ public class GameOverManager : MonoBehaviour
     public TextMeshProUGUI goldText;
     public AudioSource audioSource;
     public AudioClip gameOverSound;
+    public AudioClip clickSound;
+    public Button RewardButton;
 
     private bool isGameOver = false;
 
@@ -35,12 +32,33 @@ public class GameOverManager : MonoBehaviour
 
     void Start()
     {
+        RewardButton.onClick.AddListener(() => PlayClickSoundAnd(GoldReward));
         if (gameOverPanel) gameOverPanel.SetActive(false);
         if (blackBackground) blackBackground.gameObject.SetActive(false);
         score = 0;
         gold  = 0;
     }
 
+    void PlayClickSoundAnd(System.Action action)
+    {
+        if (audioSource != null && clickSound != null)
+            audioSource.PlayOneShot(clickSound);
+
+        action?.Invoke();
+    }
+
+    public void GoldReward()
+    {
+        if (GoogleAdsManager.Instance != null)
+        {
+            GoogleAdsManager.Instance.ShowAds();
+        }
+        else
+        {
+            Debug.LogError("instance 에러");
+        }
+    }
+    
     public void TriggerGameOver()
     {
         TriggerGameOver(2f);
@@ -71,15 +89,6 @@ public class GameOverManager : MonoBehaviour
         //int finalGold  = (GameManager.Instance != null) ? GameManager.Instance.coin  : gold;
         int finalGold = (GameManager.Instance != null) ? GameManager.Instance.inGameCoin : gold;
 
-        // Submit score to leaderboard
-        if (GameManager.Instance != null)
-        {
-#if UNITY_WEBGL && !UNITY_EDITOR
-            Leaderboard_SubmitScore(finalScore.ToString());
-#else
-            Debug.Log($"[Leaderboard] Would submit score: {finalScore}");
-#endif
-        }
 
         if (scoreText) scoreText.text = $"{finalScore}";
         if (goldText)  goldText.text  = $"얻은코인 : {finalGold}";

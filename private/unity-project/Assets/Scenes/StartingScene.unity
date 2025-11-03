@@ -1215,7 +1215,6 @@ MonoBehaviour:
   vibrationIcon: {fileID: 8681743}
   vibrationOn: {fileID: 4859185861393582147, guid: ea89cf7120dd2d645a556d83bccf5d72, type: 3}
   vibrationOff: {fileID: -5455706778017021372, guid: e7dc5cb3fda4c8141976fa9bd5072b00, type: 3}
-  isvibrationOn: 1
 --- !u!1 &577065863
 GameObject:
   m_ObjectHideFlags: 0
@@ -1672,6 +1671,50 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 963711777}
   m_CullTransparentMesh: 1
+--- !u!1 &965218016
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 965218018}
+  - component: {fileID: 965218017}
+  m_Layer: 0
+  m_Name: GoogleAdsManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &965218017
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 965218016}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46788b5fbeeb02448b509ffb61e1163c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GoogleAdsManager
+--- !u!4 &965218018
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 965218016}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 202.91818, y: 282.32632, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &984705866
 GameObject:
   m_ObjectHideFlags: 0
@@ -2800,3 +2843,4 @@ SceneRoots:
   - {fileID: 1065680243116368844}
   - {fileID: 494372229}
   - {fileID: 1516132728}
+  - {fileID: 965218018}
