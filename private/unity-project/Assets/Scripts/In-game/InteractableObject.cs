@@ -49,7 +49,10 @@ public abstract class InteractableObject : MonoBehaviour
         {
             currentHealth = 0f;
             isAlive = false;
-            Haptics.Generate("tickWeak");
+            if (VibratorButton.isvibrationOn)
+            {
+                Haptics.Generate("tickWeak");
+            }
             OnFelled();
             BackgroundManager.Instance.UpdateBackgroundState(true);//tree가 쓰러질 때 다음 배경으로 전환
         }
