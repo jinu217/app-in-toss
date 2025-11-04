@@ -21,11 +21,10 @@ public class UIPanelSmoothPop : MonoBehaviour
     [Header("Render Options")]
     [SerializeField] private bool bringToFront = true;
 
-    private CanvasGroup canvasGroup;        // 로고 CanvasGroup
-    private CanvasGroup parentCanvasGroup;  // Panel CanvasGroup
+    private CanvasGroup canvasGroup;        
+    private CanvasGroup parentCanvasGroup;  
     private Coroutine flow;
 
-    // 🔥 전역 관리 (세션 내에서 단 한 번만 실행)
     private static HashSet<string> shownPanels = new();
 
     private void Awake()
@@ -33,12 +32,10 @@ public class UIPanelSmoothPop : MonoBehaviour
         if (target == null)
             target = transform as RectTransform;
 
-        // 로고 CanvasGroup 확보
         canvasGroup = GetComponent<CanvasGroup>();
         if (canvasGroup == null)
             canvasGroup = gameObject.AddComponent<CanvasGroup>();
 
-        // 부모 Panel에도 CanvasGroup이 없으면 자동 추가
         if (transform.parent != null)
         {
             parentCanvasGroup = transform.parent.GetComponent<CanvasGroup>();
@@ -51,7 +48,6 @@ public class UIPanelSmoothPop : MonoBehaviour
     {
         string panelName = transform.parent ? transform.parent.name : gameObject.name;
 
-        // ✅ 이미 표시된 Panel이면 다시 실행하지 않음
         if (shownPanels.Contains(panelName))
         {
             if (transform.parent != null)
@@ -82,28 +78,22 @@ public class UIPanelSmoothPop : MonoBehaviour
         if (bringToFront)
             transform.SetAsLastSibling();
 
-        // 시작 상태
         target.localScale = Vector3.one * fromScale;
         canvasGroup.alpha = 1f;
         if (parentCanvasGroup != null)
             parentCanvasGroup.alpha = 1f;
 
-        // 🔹 서서히 커지는 연출
         yield return PlaySmoothScaleUp();
 
-        // 일정 시간 유지
         yield return new WaitForSecondsRealtime(staySeconds);
 
-        // 🔹 Panel + 로고 둘 다 페이드아웃
         yield return FadeOutBoth();
 
-        // 🔹 모두 비활성화
         gameObject.SetActive(false);
         if (transform.parent != null)
             transform.parent.gameObject.SetActive(false);
     }
 
-    // ===== 부드러운 확대 (SmoothDamp) =====
     private IEnumerator PlaySmoothScaleUp()
     {
         float t = 0f;
@@ -124,7 +114,6 @@ public class UIPanelSmoothPop : MonoBehaviour
         target.localScale = Vector3.one * toScale;
     }
 
-    // ===== 부모 Panel + 로고 함께 FadeOut =====
     private IEnumerator FadeOutBoth()
     {
         float t = 0f;
@@ -136,7 +125,6 @@ public class UIPanelSmoothPop : MonoBehaviour
             t += unscaledTime ? Time.unscaledDeltaTime : Time.deltaTime;
             float p = Mathf.Clamp01(t / fadeOutDuration);
 
-            // EaseOutCubic
             float eased = 1f - Mathf.Pow(1f - p, 3f);
 
             float newAlpha = Mathf.Lerp(startAlpha, 0f, eased);

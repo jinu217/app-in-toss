@@ -90,16 +90,12 @@ public class Tree_ : InteractableObject
 
     protected override void OnFelled()
     {
-        // ✅ 트리 쓰러질 때 진동
         Vibration.Vibrate(vibrationDurationMs);
         Debug.Log($"[Tree] Vibrate {vibrationDurationMs}ms triggered");
 
         transform.DOKill();
         if (healthBar != null) healthBar.DOKill();
 
-        
-        // 즉시 반영하면 최적화 측면에서 불리할듯. 게임 종료시에 한꺼번에 전체 골드에 반영하고 playerprefs로 저장함.
-        // GameManager의 inGameCoin을 사용. 게임 로드시 coin에 더해지도록.
         if (GameManager.Instance != null)
         {
             GameManager.Instance.AddScore(1);
