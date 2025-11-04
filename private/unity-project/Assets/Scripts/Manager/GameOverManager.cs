@@ -23,6 +23,7 @@ public class GameOverManager : MonoBehaviour
     // 최종 표시는 GameManager 값을 사용한다.
     int score;
     int gold;
+    public static int rewardgold;
 
     void Awake()
     {
@@ -37,6 +38,7 @@ public class GameOverManager : MonoBehaviour
         if (blackBackground) blackBackground.gameObject.SetActive(false);
         score = 0;
         gold  = 0;
+        rewardgold = 0;
     }
 
     void PlayClickSoundAnd(System.Action action)
@@ -52,10 +54,6 @@ public class GameOverManager : MonoBehaviour
         if (GoogleAdsManager.Instance != null)
         {
             GoogleAdsManager.Instance.ShowAds();
-        }
-        else
-        {
-            Debug.LogError("instance 에러");
         }
     }
     
@@ -116,6 +114,7 @@ public class GameOverManager : MonoBehaviour
     public void GameOverGoldAdd(int amount)
     {
         gold += amount;
+        rewardgold += amount;
         // 여기서 GameManager에 다시 더하면 중복될 수 있으니 건드리지 않는다.
     }
 
