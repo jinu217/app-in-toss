@@ -39,7 +39,7 @@ public class BGMManager : MonoBehaviour
 
     private void Start()
     {
-        if (PlayerPrefs.GetInt("SoundOn", 1) == 0)
+        if (PlayerPrefs.GetInt("", 1) == 0)
         {
             //SetVolume(0f);
         }
