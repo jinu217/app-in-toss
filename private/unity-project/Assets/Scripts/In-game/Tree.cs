@@ -132,6 +132,11 @@ public class Tree_ : InteractableObject
 
         CounterManager.Instance.CounterAdd(1);
 
+        if (CoinPopupManager.Instance != null)
+        {
+            CoinPopupManager.Instance.ShowCoinPopup(gold, transform.position);
+        }
+
         base.OnFelled();
 
         // ✅ 언스케일드 비활성 처리 (게임 멈춰도 확실히 사라짐)
