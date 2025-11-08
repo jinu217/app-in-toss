@@ -7,6 +7,8 @@ using UnityEngine.SceneManagement;
 
 public class ChainSaw_Move : MonoBehaviour
 {
+    public static ChainSaw_Move Instance;
+
     [Header("이동 목표 위치")]
     public Vector3 left = new Vector3(-5f, -1f, 0f);
     public Vector3 right = new Vector3(4f, -1f, 0f);

@@ -3,7 +3,7 @@ using TMPro;
 
 public class Timer : MonoBehaviour
 {
-    public float time = 2f;
+    public float time = 0.1f;
     public bool timerIsRun = false;
     public TextMeshProUGUI timerText;
 
