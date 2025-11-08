@@ -79,7 +79,9 @@ public class GameOverManager : MonoBehaviour
     {
         // 언스케일드 지연 (게임 멈춰도 기다림)
         if (delaySeconds > 0f)
+        {
             yield return new WaitForSecondsRealtime(delaySeconds);
+        }
 
         // 패널/배경 표시
         if (blackBackground) blackBackground.gameObject.SetActive(true);
