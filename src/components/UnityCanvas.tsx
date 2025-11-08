@@ -14,7 +14,7 @@ const UnityCanvas = () => {
     window.openGameCenterLeaderboard = openGameCenterLeaderboard;
 
     const script = document.createElement('script');
-    script.src = '/unity/Build/v1.2.loader.js';
+    script.src = '/unity/Build/v1.2.1-dev.loader.js';
 
     script.onload = () => {
       const canvas = document.createElement('canvas');
@@ -27,13 +27,13 @@ const UnityCanvas = () => {
       container.appendChild(canvas);
       // @ts-expect-error -- UnityLoader is loaded from the script
       window.createUnityInstance(canvas, {
-          dataUrl: '/unity/Build/v1.2.data',
-          frameworkUrl: '/unity/Build/v1.2.framework.js',
-          codeUrl: '/unity/Build/v1.2.wasm',
+          dataUrl: '/unity/Build/v1.2.1-dev.data',
+          frameworkUrl: '/unity/Build/v1.2.1-dev.framework.js',
+          codeUrl: '/unity/Build/v1.2.1-dev.wasm',
           streamingAssetsUrl: '/unity/StreamingAssets',
           companyName: '잘못온치킨',
           productName: '전기톱키우기',
-          productVersion: '1.2',
+          productVersion: '1.2.1-dev',
       })
       .catch((err: unknown) => {
         console.error('Unity 인스턴스 생성 실패:', err);
