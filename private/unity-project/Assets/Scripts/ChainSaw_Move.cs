@@ -186,12 +186,14 @@ public class ChainSaw_Move : MonoBehaviour
 
         if (isOverhited)
         {
+            OverHeatPanelManager.Instance.StartLoop();
             if (currentSmoke == null) ShowSmoke();
             transform.position = Vector3.MoveTowards(transform.position, originPos, moveSpeed * Time.deltaTime);
             SetClicked(false);
             coolTimer += Time.deltaTime;
             if (coolTimer >= coolTime)
             {
+                OverHeatPanelManager.Instance.StopLoop();
                 isOverhited = false;
                 coolTimer = 0f;
                 overhit = 0f;
