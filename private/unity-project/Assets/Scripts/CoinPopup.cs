@@ -11,6 +11,8 @@ public class CoinPopup : MonoBehaviour
     [Header("Animation Settings")]
     public float moveUpDistance = 200f;
     public float duration = 0.7f;
+    [Tooltip("시작할 때 좌우로 퍼지는 범위(px)")]
+    public float horizontalSpread = 100f;
 
     private CanvasGroup canvasGroup;
     private Vector3 startPos;
@@ -30,15 +32,19 @@ public class CoinPopup : MonoBehaviour
 
     public void Show(int goldAmount)
     {
-        // 텍스트 표시
         goldText.text = $"+{goldAmount}";
 
-        // 위치 초기화
+        // 부모(캔버스 기준)에서 랜덤 좌우로 시작 위치 살짝 흩뿌리기
+        Vector3 basePos = transform.localPosition;
+        float randomX = Random.Range(-horizontalSpread, horizontalSpread);
+        transform.localPosition = basePos + new Vector3(randomX, 0f, 0f);
+
+        // 새로 지정된 위치 기준으로 위로 올라가기
         startPos = transform.localPosition;
         targetPos = startPos + Vector3.up * moveUpDistance;
+
         timer = 0f;
         canvasGroup.alpha = 1f;
-
         isAnimating = true;
     }
 
@@ -57,7 +63,7 @@ public class CoinPopup : MonoBehaviour
         // 페이드 아웃
         canvasGroup.alpha = Mathf.Lerp(1f, 0f, t);
 
-        // 애니메이션 종료
+        // 끝나면 제거
         if (t >= 1f)
         {
             isAnimating = false;

@@ -18,7 +18,7 @@ public class GameOverManager : MonoBehaviour
     public Button RewardButton;
 
     private bool isGameOver = false;
-
+    private Coroutine rewardPulseCoroutine;
     // (선택) 트리에서 개별적으로 더해주는 임시 누적치.
     // 최종 표시는 GameManager 값을 사용한다.
     int score;
@@ -64,6 +64,10 @@ public class GameOverManager : MonoBehaviour
 
     public void TriggerGameOver(float delaySeconds)
     {
+        if (RewardButton != null)
+        {
+            rewardPulseCoroutine = StartCoroutine(PulseButton(RewardButton.transform, 1.1f, 1f, 1f));
+        }
         if (isGameOver) return;
         isGameOver = true;
 
@@ -122,5 +126,33 @@ public class GameOverManager : MonoBehaviour
     {
         score += amount;
         // 여기서 GameManager에 다시 더하면 중복될 수 있으니 건드리지 않는다.
+    }
+
+    private IEnumerator PulseButton(Transform target, float maxScale, float minScale, float speed)
+    {
+        Vector3 originalScale = target.localScale;
+
+        while (true)
+        {
+            // 커지기
+            float t = 0f;
+            while (t < 1f)
+            {
+                t += Time.unscaledDeltaTime * speed;
+                float scale = Mathf.Lerp(minScale, maxScale, t);
+                target.localScale = originalScale * scale;
+                yield return null;
+            }
+
+            // 작아지기
+            t = 0f;
+            while (t < 1f)
+            {
+                t += Time.unscaledDeltaTime * speed;
+                float scale = Mathf.Lerp(maxScale, minScale, t);
+                target.localScale = originalScale * scale;
+                yield return null;
+            }
+        }
     }
 }

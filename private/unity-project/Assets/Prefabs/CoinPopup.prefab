@@ -76,6 +76,7 @@ MonoBehaviour:
   goldText: {fileID: 2989030928338272086}
   moveUpDistance: 200
   duration: 0.7
+  horizontalSpread: 100
 --- !u!1 &5300088708665558546
 GameObject:
   m_ObjectHideFlags: 0
@@ -277,7 +278,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 7675826601332790545, guid: 4380e730625dedd4ab816ee8ae6c0c0c, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
