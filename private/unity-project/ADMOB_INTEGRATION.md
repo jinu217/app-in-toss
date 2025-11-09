@@ -1,220 +1,244 @@
-# AdMob Integration Guide
+# AdMob 통합 가이드
 
-## Overview
-This implementation integrates Google AdMob rewarded ads using the apps-in-toss SDK for WebGL builds, while maintaining compatibility with the existing Android GoogleMobileAds implementation.
+## 개요
+이 구현은 WebGL 빌드를 위한 apps-in-toss SDK를 사용하여 Google AdMob 리워드 광고를 통합하면서, 기존 Android GoogleMobileAds 구현과의 호환성을 유지합니다.
 
-## Architecture
+## 아키텍처
 
-### Platform Support
-- **Android**: Uses Google Mobile Ads SDK (GoogleMobileAds.Api)
-- **WebGL**: Uses apps-in-toss GoogleAdMob SDK via JavaScript plugin
-- **Unity Editor**: Fallback implementation for testing (auto-grants rewards)
+### 플랫폼 지원
+- **Android**: Google Mobile Ads SDK (GoogleMobileAds.Api) 사용
+- **WebGL**: JavaScript 플러그인을 통한 apps-in-toss GoogleAdMob SDK 사용
+- **Unity 에디터**: 테스트용 폴백 구현 (자동으로 보상 지급)
 
-### Components
+### 구성 요소
 
 #### 1. UnityCanvas.tsx (React)
-**Location**: `src/components/UnityCanvas.tsx`
+**위치**: `src/components/UnityCanvas.tsx`
 
-**Purpose**: Binds the apps-in-toss SDK's GoogleAdMob object to the browser window for Unity WebGL to access.
+**목적**: apps-in-toss SDK의 GoogleAdMob 객체를 브라우저 window에 바인딩하여 Unity WebGL에서 접근할 수 있도록 합니다.
 
-**Key Code**:
+**핵심 코드**:
 ```typescript
 import { GoogleAdMob } from '@apps-in-toss/web-framework';
 window.GoogleAdMob = GoogleAdMob;
 ```
 
-#### 2. admob.jslib (Unity WebGL Plugin)
-**Location**: `private/unity-project/Assets/Scripts/Plugins/admob.jslib`
+#### 2. admob.jslib (Unity WebGL 플러그인)
+**위치**: `private/unity-project/Assets/Scripts/Plugins/admob.jslib`
 
-**Purpose**: JavaScript plugin that bridges Unity C# code with the browser's window.GoogleAdMob object.
+**목적**: Unity C# 코드와 브라우저의 window.GoogleAdMob 객체를 연결하는 JavaScript 플러그인입니다.
 
-**Exported Function**:
-- `AdMob_ShowAd(adGroupId, gameObjectName, callbackMethod)`: Shows an ad and sends events back to Unity
+**내보낸 함수**:
+- `AdMob_LoadAd(adGroupId, gameObjectName, callbackMethod)`: 광고를 미리 로드하고 로드 완료 이벤트를 Unity로 전송
+- `AdMob_ShowAd(adGroupId, gameObjectName, callbackMethod)`: 로드된 광고를 표시하고 이벤트를 Unity로 전송
 
-**Event Types Handled**:
-- `requested`: Ad request sent to server
-- `show`: Ad content displayed
-- `impression`: Ad impression recorded
-- `clicked`: User clicked the ad
-- `userEarnedReward`: User watched ad and earned reward
-- `dismissed`: Ad was closed
-- `failedToShow`: Ad failed to display
-- `error`: Error occurred
+**처리하는 이벤트 타입**:
+- **로드 이벤트**: `loaded`, `loadError`
+- **표시 이벤트**: `requested`, `show`, `impression`, `clicked`, `userEarnedReward`, `dismissed`, `failedToShow`, `error`
 
 #### 3. GoogleAdsManager.cs (Unity)
-**Location**: `private/unity-project/Assets/Scripts/GoogleAdsManager.cs`
+**위치**: `private/unity-project/Assets/Scripts/GoogleAdsManager.cs`
 
-**Purpose**: Manages ad loading and display across different platforms.
+**목적**: 여러 플랫폼에서 광고 로딩 및 표시를 관리합니다.
 
-**Platform-Specific Code**:
+**플랫폼별 코드**:
 ```csharp
 #if UNITY_ANDROID && !UNITY_EDITOR
-    // Android implementation using GoogleMobileAds
+    // GoogleMobileAds를 사용한 Android 구현
 #elif UNITY_WEBGL && !UNITY_EDITOR
-    // WebGL implementation using JavaScript plugin
+    // JavaScript 플러그인을 사용한 WebGL 구현
 #else
-    // Editor fallback
+    // 에디터 폴백
 #endif
 ```
 
-**WebGL-Specific Fields**:
-- `webGLAdGroupId`: Ad group ID from apps-in-toss console (needs configuration)
-- `isLoadingAd`: Prevents duplicate ad requests
-- `hasEarnedReward`: Tracks if user earned the reward
+**WebGL 전용 필드**:
+- `webGLAdGroupId`: apps-in-toss 콘솔에서 가져온 광고 그룹 ID (설정 필요)
+- `isAdLoaded`: 광고 로드 완료 여부
+- `isLoadingAd`: 광고 로딩 중 여부
+- `isShowingAd`: 광고 표시 중 여부
+- `hasEarnedReward`: 사용자가 보상을 획득했는지 추적
 
-**Key Methods**:
-- `ShowAds()`: Called by game to display ad
-- `OnAdEvent(string eventData)`: Callback from JavaScript plugin
+**주요 메서드**:
+- `LoadRewardedAd()`: 광고를 미리 로드 (Start 시 자동 호출)
+- `ShowAds()`: 게임에서 광고 표시를 위해 호출
+- `OnAdLoadEvent(string eventData)`: JavaScript 플러그인의 로드 이벤트 콜백
+- `OnAdShowEvent(string eventData)`: JavaScript 플러그인의 표시 이벤트 콜백
 
-## Usage Flow
+## 사용 흐름
 
-### 1. User Interaction
+### 1. 사용자 상호작용
 ```
-User clicks reward button in GameOver screen
+사용자가 게임오버 화면에서 보상 버튼 클릭
     ↓
 GameOverManager.GoldReward()
     ↓
 GoogleAdsManager.Instance.ShowAds()
 ```
 
-### 2. Platform-Specific Execution
+### 2. 플랫폼별 실행
 
 #### Android:
 ```
-ShowAds() → Check if ad loaded → Show rewarded ad → Grant reward
+ShowAds() → 광고 로드 확인 → 리워드 광고 표시 → 보상 지급
 ```
 
 #### WebGL:
 ```
-ShowAds() 
+Start()
     ↓
-AdMob_ShowAd(adGroupId, gameObject.name, "OnAdEvent")
+LoadRewardedAd() - 광고 미리 로드
     ↓
-JavaScript plugin calls window.GoogleAdMob.showAppsInTossAdMob()
+AdMob_LoadAd(adGroupId, gameObject.name, "OnAdLoadEvent")
     ↓
-Events flow back to OnAdEvent() callback
+JavaScript 플러그인이 window.GoogleAdMob.loadAppsInTossAdMob() 호출
     ↓
-On "userEarnedReward": Set hasEarnedReward = true
+OnAdLoadEvent() 콜백으로 이벤트 전달
     ↓
-On "dismissed": If hasEarnedReward, grant reward and load scene
+"loaded" 이벤트 시: isAdLoaded = true
+
+사용자가 버튼 클릭:
+ShowAds()
+    ↓
+isAdLoaded 확인
+    ↓
+AdMob_ShowAd(adGroupId, gameObject.name, "OnAdShowEvent")
+    ↓
+JavaScript 플러그인이 window.GoogleAdMob.showAppsInTossAdMob() 호출
+    ↓
+OnAdShowEvent() 콜백으로 이벤트 전달
+    ↓
+"userEarnedReward" 이벤트 시: hasEarnedReward = true 설정
+    ↓
+"dismissed" 이벤트 시: hasEarnedReward가 true면 보상 지급 및 씬 로드
+    ↓
+새 광고 로드 (다음 사용을 위해)
 ```
 
-### 3. Event Handling
+### 3. 이벤트 처리
 
-**Critical Events**:
-1. `userEarnedReward` - Sets the flag that user watched the ad
-2. `dismissed` - Only grants reward if `hasEarnedReward` is true
+**중요 이벤트**:
+1. `loaded` - 광고가 성공적으로 로드됨
+2. `userEarnedReward` - 사용자가 광고를 시청했음을 나타내는 플래그 설정
+3. `dismissed` - `hasEarnedReward`가 true인 경우에만 보상 지급
 
-**Error Handling**:
-- If ad fails or environment doesn't support ads, reward is still granted to avoid blocking player progress
-- All errors are logged for debugging
+**오류 처리**:
+- 광고 실패 또는 환경이 광고를 지원하지 않는 경우, 플레이어가 차단되지 않도록 보상을 지급합니다
+- 모든 오류는 디버깅을 위해 로그에 기록됩니다
 
-## Configuration
+## 설정
 
-### Required Setup
+### 필수 설정
 
-1. **Get Ad Group ID from apps-in-toss Console**
-   - Log in to apps-in-toss developer console
-   - Navigate to AdMob settings
-   - Copy your Ad Group ID
+1. **apps-in-toss 콘솔에서 광고 그룹 ID 가져오기**
+   - apps-in-toss 개발자 콘솔에 로그인
+   - AdMob 설정으로 이동
+   - 광고 그룹 ID 복사
 
-2. **Update GoogleAdsManager.cs**
+2. **GoogleAdsManager.cs 업데이트**
    ```csharp
    #if UNITY_WEBGL && !UNITY_EDITOR
-   private string webGLAdGroupId = "YOUR_ACTUAL_AD_GROUP_ID"; // Replace this!
+   private string webGLAdGroupId = "실제_광고_그룹_ID"; // 이 부분을 변경하세요!
    #endif
    ```
 
-3. **Android Ad Unit ID** (Already configured)
+3. **Android 광고 단위 ID** (이미 설정됨)
    ```csharp
    #if UNITY_ANDROID && !UNITY_EDITOR
-   private string adUnitId = "ca-app-pub-3940256099942544/5224354917"; // Test ID
+   private string adUnitId = "ca-app-pub-3940256099942544/5224354917"; // 테스트 ID
    #endif
    ```
-   Replace with your production Ad Unit ID before release.
+   릴리스 전에 프로덕션 광고 단위 ID로 교체하세요.
 
-## Testing
+## 테스트
 
-### In Unity Editor
-- Ads will automatically grant rewards without showing
-- Check console for log messages
+### Unity 에디터에서
+- 광고 없이 자동으로 보상을 지급합니다
+- 콘솔에서 로그 메시지를 확인하세요
 
-### In WebGL Build (apps-in-toss Sandbox)
-1. Build WebGL from Unity
-2. Place build output in `public/unity/`
-3. Run `yarn dev`
-4. Open in apps-in-toss sandbox
-5. Trigger game over and click reward button
-6. Check browser console for ad events
+### WebGL 빌드에서 (apps-in-toss 샌드박스)
+1. Unity에서 WebGL 빌드
+2. 빌드 결과물을 `public/unity/`에 배치
+3. `yarn dev` 실행
+4. apps-in-toss 샌드박스에서 열기
+5. 게임오버를 트리거하고 보상 버튼 클릭
+6. 브라우저 콘솔에서 광고 이벤트 확인
 
-### In Android Build
-- Build APK from Unity
-- Test on physical device
-- Google test ads should display
+### Android 빌드에서
+- Unity에서 APK 빌드
+- 실제 기기에서 테스트
+- Google 테스트 광고가 표시되어야 합니다
 
-## Debugging
+## 디버깅
 
-### Console Messages
+### 콘솔 메시지
 
 **WebGL**:
 ```
-[AdMob] Requesting ad for WebGL
-[AdMob] OnAdEvent received: requested
-[AdMob] OnAdEvent received: show
-[AdMob] OnAdEvent received: impression
+[AdMob] Loading ad for WebGL
+[AdMob Load] Event: loaded
+[AdMob] Ad loaded successfully
+[AdMob] Showing ad for WebGL
+[AdMob Show] Event: requested
+[AdMob Show] Event: show
+[AdMob Show] Event: impression
 [AdMob] User earned reward: 1 coin
-[AdMob] OnAdEvent received: dismissed
+[AdMob Show] Event: dismissed
 [AdMob] Giving reward to player
+[AdMob] Loading ad for WebGL (다음 사용을 위해)
 ```
 
-**Common Errors**:
+**일반적인 오류**:
 ```
 [AdMob] GoogleAdMob is not available on window
-→ Check that UnityCanvas.tsx properly binds GoogleAdMob
+→ UnityCanvas.tsx가 GoogleAdMob을 제대로 바인딩하는지 확인
 
-[AdMob] showAppsInTossAdMob is not supported in this environment
-→ Running outside apps-in-toss environment (e.g., regular browser)
+[AdMob] loadAppsInTossAdMob is not supported in this environment
+→ apps-in-toss 환경 외부에서 실행 중 (예: 일반 브라우저)
 
-[AdMob] Ad error: ...
-→ Network issue or invalid ad group ID
+[AdMob] Ad load error: ...
+→ 네트워크 문제 또는 잘못된 광고 그룹 ID
+
+[AdMob] Ad is not loaded yet
+→ 광고가 아직 로드되지 않음, 로드 완료 대기 필요
 ```
 
-## Security Considerations
+## 보안 고려사항
 
-1. **Input Validation**: 
-   - Ad group ID is passed as-is from C# to JavaScript
-   - Should be a constant, not user input
+1. **입력 검증**: 
+   - 광고 그룹 ID는 C#에서 JavaScript로 그대로 전달됩니다
+   - 상수여야 하며 사용자 입력이 아니어야 합니다
 
-2. **Reward Validation**:
-   - Reward is only granted when `hasEarnedReward` flag is true
-   - Flag is only set on `userEarnedReward` event from SDK
+2. **보상 검증**:
+   - `hasEarnedReward` 플래그가 true일 때만 보상이 지급됩니다
+   - 플래그는 SDK의 `userEarnedReward` 이벤트에서만 설정됩니다
 
-3. **Error Handling**:
-   - Graceful fallback: If ads fail, reward is still granted
-   - This prevents blocking player progress but could be exploited
-   - Consider server-side validation for production
+3. **오류 처리**:
+   - 우아한 폴백: 광고가 실패하면 보상을 지급합니다
+   - 플레이어 진행을 차단하지 않지만 악용될 수 있습니다
+   - 프로덕션에서는 서버 측 검증을 고려하세요
 
-## Future Improvements
+## 향후 개선사항
 
-1. **Server-Side Validation**
-   - Validate ad completion on server before granting rewards
-   - Prevent client-side exploits
+1. **서버 측 검증**
+   - 보상을 지급하기 전에 서버에서 광고 완료를 검증
+   - 클라이언트 측 악용 방지
 
-2. **Retry Logic**
-   - Implement exponential backoff for failed ad loads
-   - Show user feedback during loading
+2. **재시도 로직**
+   - 실패한 광고 로드에 대한 지수 백오프 구현
+   - 로딩 중 사용자 피드백 표시
 
-3. **Analytics**
-   - Track ad performance (impressions, clicks, completion rate)
-   - Monitor errors and failures
+3. **분석**
+   - 광고 성능 추적 (노출, 클릭, 완료율)
+   - 오류 및 실패 모니터링
 
-4. **User Feedback**
-   - Show loading indicator while ad is loading
-   - Display error message if ad fails
-   - Currently only console logging
+4. **사용자 피드백**
+   - 광고 로딩 중 로딩 인디케이터 표시
+   - 광고 실패 시 오류 메시지 표시
+   - 현재는 콘솔 로깅만 사용
 
-## References
+## 참고 자료
 
-- [apps-in-toss AdMob Documentation](https://developers-apps-in-toss.toss.im/bedrock/reference/framework/%EA%B4%91%EA%B3%A0/showAppsInTossAdMob.html)
-- [Unity WebGL JavaScript Plugins](https://docs.unity3d.com/Manual/webgl-interactingwithbrowserscripting.html)
-- [Google Mobile Ads Unity Plugin](https://developers.google.com/admob/unity/start)
+- [apps-in-toss AdMob 문서](https://developers-apps-in-toss.toss.im/bedrock/reference/framework/%EA%B4%91%EA%B3%A0/showAppsInTossAdMob.html)
+- [Unity WebGL JavaScript 플러그인](https://docs.unity3d.com/Manual/webgl-interactingwithbrowserscripting.html)
+- [Google Mobile Ads Unity 플러그인](https://developers.google.com/admob/unity/start)

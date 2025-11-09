@@ -17,10 +17,15 @@ public class GoogleAdsManager : MonoBehaviour
     
     #if UNITY_WEBGL && !UNITY_EDITOR
     [DllImport("__Internal")]
+    private static extern void AdMob_LoadAd(string adGroupId, string gameObjectName, string callbackMethod);
+    
+    [DllImport("__Internal")]
     private static extern void AdMob_ShowAd(string adGroupId, string gameObjectName, string callbackMethod);
     
     private string webGLAdGroupId = "YOUR_AD_GROUP_ID"; // TODO: Replace with actual ad group ID from apps-in-toss
+    private bool isAdLoaded = false;
     private bool isLoadingAd = false;
+    private bool isShowingAd = false;
     private bool hasEarnedReward = false;
     #endif
 
@@ -47,6 +52,7 @@ public class GoogleAdsManager : MonoBehaviour
         });
         #elif UNITY_WEBGL && !UNITY_EDITOR
         Debug.Log("GoogleAdsManager initialized for WebGL");
+        LoadRewardedAd();
         #endif
     }
 
@@ -74,6 +80,43 @@ public class GoogleAdsManager : MonoBehaviour
             };
         });
     }
+    #elif UNITY_WEBGL && !UNITY_EDITOR
+    private void LoadRewardedAd()
+    {
+        if (isLoadingAd || isAdLoaded)
+        {
+            Debug.Log("[AdMob] Ad is already loading or loaded");
+            return;
+        }
+
+        isLoadingAd = true;
+        isAdLoaded = false;
+        Debug.Log("[AdMob] Loading ad for WebGL");
+        
+        // Call the JavaScript plugin to load ad
+        AdMob_LoadAd(webGLAdGroupId, gameObject.name, "OnAdLoadEvent");
+    }
+    
+    // Callback method called from JavaScript for load events
+    public void OnAdLoadEvent(string eventData)
+    {
+        Debug.Log("[AdMob] OnAdLoadEvent received: " + eventData);
+
+        if (eventData.StartsWith("loadError:"))
+        {
+            isLoadingAd = false;
+            isAdLoaded = false;
+            Debug.LogError("[AdMob] Ad load error: " + eventData);
+            return;
+        }
+
+        if (eventData == "loaded")
+        {
+            Debug.Log("[AdMob] Ad loaded successfully");
+            isLoadingAd = false;
+            isAdLoaded = true;
+        }
+    }
     #endif
 
     public void ShowAds()
@@ -95,18 +138,29 @@ public class GoogleAdsManager : MonoBehaviour
             HandleUserEarnedReward();
         });
         #elif UNITY_WEBGL && !UNITY_EDITOR
-        if (isLoadingAd)
+        if (!isAdLoaded)
         {
-            Debug.Log("[AdMob] Ad is already loading");
+            Debug.LogWarning("[AdMob] Ad is not loaded yet. Please wait for ad to load.");
+            // Try to load if not already loading
+            if (!isLoadingAd)
+            {
+                LoadRewardedAd();
+            }
             return;
         }
 
-        isLoadingAd = true;
+        if (isShowingAd)
+        {
+            Debug.Log("[AdMob] Ad is already showing");
+            return;
+        }
+
+        isShowingAd = true;
         hasEarnedReward = false;
-        Debug.Log("[AdMob] Requesting ad for WebGL");
+        Debug.Log("[AdMob] Showing ad for WebGL");
         
         // Call the JavaScript plugin to show ad
-        AdMob_ShowAd(webGLAdGroupId, gameObject.name, "OnAdEvent");
+        AdMob_ShowAd(webGLAdGroupId, gameObject.name, "OnAdShowEvent");
         #else
         // Editor or other platforms
         Debug.Log("[AdMob] Ad system not available in editor mode");
@@ -116,15 +170,18 @@ public class GoogleAdsManager : MonoBehaviour
     }
 
     #if UNITY_WEBGL && !UNITY_EDITOR
-    // Callback method called from JavaScript
-    public void OnAdEvent(string eventData)
+    // Callback method called from JavaScript for show events
+    public void OnAdShowEvent(string eventData)
     {
-        Debug.Log("[AdMob] OnAdEvent received: " + eventData);
+        Debug.Log("[AdMob] OnAdShowEvent received: " + eventData);
 
         if (eventData.StartsWith("error:"))
         {
-            isLoadingAd = false;
-            Debug.LogError("[AdMob] Ad error: " + eventData);
+            isShowingAd = false;
+            isAdLoaded = false; // Mark ad as used/invalid
+            Debug.LogError("[AdMob] Ad show error: " + eventData);
+            // Reload ad for next time
+            LoadRewardedAd();
             // Still give reward and proceed to avoid blocking player
             HandleUserEarnedReward();
             return;
@@ -150,7 +207,11 @@ public class GoogleAdsManager : MonoBehaviour
             
             case "dismissed":
                 Debug.Log("[AdMob] Ad was dismissed");
-                isLoadingAd = false;
+                isShowingAd = false;
+                isAdLoaded = false; // Mark ad as used
+                
+                // Reload ad for next time
+                LoadRewardedAd();
                 
                 // Only give reward if user earned it
                 if (hasEarnedReward)
@@ -161,7 +222,10 @@ public class GoogleAdsManager : MonoBehaviour
             
             case "failedToShow":
                 Debug.LogError("[AdMob] Ad failed to show");
-                isLoadingAd = false;
+                isShowingAd = false;
+                isAdLoaded = false; // Mark ad as used/invalid
+                // Reload ad for next time
+                LoadRewardedAd();
                 break;
             
             default:
