@@ -162,8 +162,6 @@ public class GoogleAdsManager : MonoBehaviour
             case "failedToShow":
                 Debug.LogError("[AdMob] Ad failed to show");
                 isLoadingAd = false;
-                // Still give reward to avoid blocking player
-                HandleUserEarnedReward();
                 break;
             
             default:
