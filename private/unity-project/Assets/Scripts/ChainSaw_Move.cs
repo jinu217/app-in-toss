@@ -62,9 +62,9 @@ public class ChainSaw_Move : MonoBehaviour
     [SerializeField] private Animator bgAnimator;
     [SerializeField] private Animator chainsawAnimator;
 
-    [Header("등급별 애니메이션 (0~9)")]
-    [SerializeField] private AnimationClip[] idleByGrade = new AnimationClip[10];
-    [SerializeField] private AnimationClip[] runByGrade  = new AnimationClip[10];
+    [Header("등급별 애니메이션 (0~14)")]
+    [SerializeField] private AnimationClip[] idleByGrade = new AnimationClip[15];
+    [SerializeField] private AnimationClip[] runByGrade  = new AnimationClip[15];
 
     private AnimatorOverrideController aoc;
     private int appliedGrade = -1;
@@ -408,26 +408,33 @@ public class ChainSaw_Move : MonoBehaviour
         }
     }
 
-    private static int ParseGradeFromName(string n)
+private static int ParseGradeFromName(string n)
+{
+    if (string.IsNullOrEmpty(n)) return 0;
+
+    // ex) "Chainsaw_Idle_G12_0" → G12
+    var matches = Regex.Matches(n, @"G(\d{1,2})");
+    int best = -1;
+    foreach (Match m in matches)
     {
-        if (string.IsNullOrEmpty(n)) return 0;
-
-        var m = Regex.Match(n, @"G(\d)");
-        if (m.Success && int.TryParse(m.Groups[1].Value, out int g1))
-            return Mathf.Clamp(g1, 0, 9);
-
-        m = Regex.Match(n, @"_(\d{1,2})(?:\D|$)");
-        if (m.Success && int.TryParse(m.Groups[1].Value, out int g2))
-            return Mathf.Clamp(g2, 0, 9);
-
-        return 0;
+        if (int.TryParse(m.Groups[1].Value, out int v))
+            best = Mathf.Max(best, v);
     }
+
+    // 보조 패턴: 맨 끝쪽 _숫자 도 허용 (예: _12)
+    var m2 = Regex.Match(n, @"_(\d{1,2})(?:\D|$)");
+    if (m2.Success && int.TryParse(m2.Groups[1].Value, out int tail))
+        best = Mathf.Max(best, tail);
+
+    return Mathf.Clamp(best < 0 ? 0 : best, 0, 14);
+}
+
 
     public void ApplyGrade(int grade)
     {
         if (!chainsawAnimator) return;
 
-        grade = Mathf.Clamp(grade, 0, 9);
+        grade = Mathf.Clamp(grade, 0, 14);
         if (grade == appliedGrade) return;
 
         var idleClip = (idleByGrade.Length > grade) ? idleByGrade[grade] : null;

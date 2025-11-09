@@ -3188,12 +3188,12 @@ SpriteRenderer:
   m_SortingLayerID: 1100507371
   m_SortingLayer: 2
   m_SortingOrder: 2
-  m_Sprite: {fileID: -8248180478031348725, guid: e273a7b8a5bc744b0a53c8022c50e539, type: 3}
+  m_Sprite: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 2.588, y: 3.2083464}
+  m_Size: {x: 25.649998, y: 22.820957}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 0
@@ -3259,6 +3259,11 @@ MonoBehaviour:
   - {fileID: 7400000, guid: 77429a8d85035cf4e87f20999bfd4088, type: 2}
   - {fileID: 7400000, guid: f25916c1e22141749b97d0115d50fdcb, type: 2}
   - {fileID: 7400000, guid: bc5608b06fde12d4db4cf1b807fc446b, type: 2}
+  - {fileID: 7400000, guid: 78c5df83590cc3c4ea3db9f40a2291bc, type: 2}
+  - {fileID: 7400000, guid: 9f29c6f1f4a964d4198f15270773de0c, type: 2}
+  - {fileID: 7400000, guid: 2d7631f40aff09a499440f8cc46e4ada, type: 2}
+  - {fileID: 7400000, guid: cdf0c04e8db8a164e9a03a3722a58343, type: 2}
+  - {fileID: 7400000, guid: c2664ea1a1d909547b84edfb4cc66b6d, type: 2}
   runByGrade:
   - {fileID: 7400000, guid: 4748f7efc46f2d44aa5d4833a80261b5, type: 2}
   - {fileID: 7400000, guid: 2c5a2d01241da404db914cc1394f085f, type: 2}
@@ -3270,6 +3275,11 @@ MonoBehaviour:
   - {fileID: 7400000, guid: ba134bbdcc9a12c4d8ae4401ffec8e27, type: 2}
   - {fileID: 7400000, guid: 445dfebc1ef7290479718cc67edb1d78, type: 2}
   - {fileID: 7400000, guid: 14f6088c23d46174c8f909ab61ca6c81, type: 2}
+  - {fileID: 7400000, guid: c76dd7fc9d703e94eb3cb634575740cc, type: 2}
+  - {fileID: 7400000, guid: 3bb4f042bd4f34449a28cbcd1329836b, type: 2}
+  - {fileID: 7400000, guid: 1c8f9654db15f634c8f2c6c608e6127c, type: 2}
+  - {fileID: 7400000, guid: 1a200b8c08f2f5e488d1744d2a962867, type: 2}
+  - {fileID: 7400000, guid: e6b1ad038bf46c04d8bbc49fbc59d607, type: 2}
   kickbackUI: {fileID: 894978980}
   smokePrefab: {fileID: 8448564597325837967, guid: 73c865267fcfd744fb355bbd72cae3b8, type: 3}
   smokeAnchor: {fileID: 1662527539}

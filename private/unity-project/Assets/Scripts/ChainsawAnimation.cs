@@ -34,11 +34,9 @@ public class ChainsawAnimator : MonoBehaviour, IPointerEnterHandler, IPointerExi
     {
         isHovering = true;
 
-        // 회전 애니메이션 시작
         if (animCo == null && frames != null && frames.Length > 0)
             animCo = StartCoroutine(AnimateChainsaw());
 
-        // 살짝 커지기
         if (scaleCo != null) StopCoroutine(scaleCo);
         scaleCo = StartCoroutine(ScaleTo(targetImage.rectTransform, originalScale * hoverScale, 0.15f));
     }
@@ -47,18 +45,15 @@ public class ChainsawAnimator : MonoBehaviour, IPointerEnterHandler, IPointerExi
     {
         isHovering = false;
 
-        // 회전 정지
         if (animCo != null)
         {
             StopCoroutine(animCo);
             animCo = null;
         }
 
-        // 첫 프레임으로 복귀
         if (frames != null && frames.Length > 0)
             targetImage.sprite = frames[0];
 
-        // 크기 원복
         if (scaleCo != null) StopCoroutine(scaleCo);
         scaleCo = StartCoroutine(ScaleTo(targetImage.rectTransform, originalScale, 0.15f));
     }
@@ -87,7 +82,6 @@ public class ChainsawAnimator : MonoBehaviour, IPointerEnterHandler, IPointerExi
         Vector3 targetDown = isHovering ? originalScale * hoverScale : originalScale;
         float time = 0f;
 
-        // 커지기
         while (time < scaleDuration)
         {
             time += Time.unscaledDeltaTime;
@@ -95,7 +89,6 @@ public class ChainsawAnimator : MonoBehaviour, IPointerEnterHandler, IPointerExi
             yield return null;
         }
 
-        // 돌아오기
         time = 0f;
         while (time < scaleDuration)
         {
