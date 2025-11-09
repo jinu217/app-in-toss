@@ -7,6 +7,8 @@ using UnityEngine.SceneManagement;
 
 public class ChainSaw_Move : MonoBehaviour
 {
+    public static ChainSaw_Move Instance;
+
     [Header("이동 목표 위치")]
     public Vector3 left = new Vector3(-5f, -1f, 0f);
     public Vector3 right = new Vector3(4f, -1f, 0f);
@@ -186,12 +188,14 @@ public class ChainSaw_Move : MonoBehaviour
 
         if (isOverhited)
         {
+            OverHeatPanelManager.Instance.StartLoop();
             if (currentSmoke == null) ShowSmoke();
             transform.position = Vector3.MoveTowards(transform.position, originPos, moveSpeed * Time.deltaTime);
             SetClicked(false);
             coolTimer += Time.deltaTime;
             if (coolTimer >= coolTime)
             {
+                OverHeatPanelManager.Instance.StopLoop();
                 isOverhited = false;
                 coolTimer = 0f;
                 overhit = 0f;
