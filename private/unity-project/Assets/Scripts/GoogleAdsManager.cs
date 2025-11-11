@@ -159,6 +159,7 @@ public class GoogleAdsManager : MonoBehaviour
         hasEarnedReward = false;
         Debug.Log("[AdMob] Showing ad for WebGL");
         
+        AudioListener.volume = 0f;
         // Call the JavaScript plugin to show ad
         AdMob_ShowAd(webGLAdGroupId, gameObject.name, "OnAdShowEvent");
         #else
@@ -206,6 +207,7 @@ public class GoogleAdsManager : MonoBehaviour
                 break;
             
             case "dismissed":
+                AudioListener.volume = 1f;
                 Debug.Log("[AdMob] Ad was dismissed");
                 isShowingAd = false;
                 isAdLoaded = false; // Mark ad as used
