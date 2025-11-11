@@ -93,6 +93,15 @@ public class GameOverManager : MonoBehaviour
         //int finalGold  = (GameManager.Instance != null) ? GameManager.Instance.coin  : gold;
         int finalGold = (GameManager.Instance != null) ? GameManager.Instance.inGameCoin : gold;
 
+        // Submit score to leaderboard
+        if (GameManager.Instance != null)
+        {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            Leaderboard_SubmitScore(finalScore.ToString());
+#else
+            Debug.Log($"[Leaderboard] Would submit score: {finalScore}");
+#endif
+        }
 
         if (scoreText) scoreText.text = $"{finalScore}";
         if (goldText)  goldText.text  = $"얻은코인 : {finalGold}";
