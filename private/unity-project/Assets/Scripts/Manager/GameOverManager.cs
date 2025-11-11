@@ -2,10 +2,14 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using System.Collections;
+using System.Runtime.InteropServices;
 
 public class GameOverManager : MonoBehaviour
 {
     public static GameOverManager Instance;
+#if UNITY_WEBGL && !UNITY_EDITOR
+    [DllImport("__Internal")] private static extern void Leaderboard_SubmitScore(string score);
+#endif
 
     [Header("UI Components")]
     public GameObject gameOverPanel;   // 전체 패널
