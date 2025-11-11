@@ -1534,7 +1534,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6eef5242daf8c5e459e80928074ab490, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Timer
-  time: 3
+  time: 60
   timerIsRun: 0
   timerText: {fileID: 1691085792}
 --- !u!1 &803952752
