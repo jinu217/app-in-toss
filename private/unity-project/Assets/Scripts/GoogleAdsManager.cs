@@ -22,7 +22,7 @@ public class GoogleAdsManager : MonoBehaviour
     [DllImport("__Internal")]
     private static extern void AdMob_ShowAd(string adGroupId, string gameObjectName, string callbackMethod);
     
-    private string webGLAdGroupId = "YOUR_AD_GROUP_ID"; // TODO: Replace with actual ad group ID from apps-in-toss
+    private string webGLAdGroupId = "ait.live.fe88487abe8240bb";
     private bool isAdLoaded = false;
     private bool isLoadingAd = false;
     private bool isShowingAd = false;
