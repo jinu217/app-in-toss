@@ -1,0 +1,598 @@
+fileFormatVersion: 2
+guid: 2cc0abfb04c3b6548a3377e26d832f7f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5451071120233208969
+    second: Chainsaw_Run_G13_5_0
+  - first:
+      213: 6144334518798186221
+    second: Chainsaw_Run_G13_5_1
+  - first:
+      213: 5638177510605733793
+    second: Chainsaw_Run_G13_5_2
+  - first:
+      213: 7137009856411797053
+    second: Chainsaw_Run_G13_5_3
+  - first:
+      213: 6061470669946362366
+    second: Chainsaw_Run_G13_5_4
+  - first:
+      213: 3460817606665222488
+    second: Chainsaw_Run_G13_5_5
+  - first:
+      213: 5302644696191509858
+    second: Chainsaw_Run_G13_5_6
+  - first:
+      213: 7229509863866319679
+    second: Chainsaw_Run_G13_5_7
+  - first:
+      213: 517659632828653218
+    second: Chainsaw_Run_G13_5_8
+  - first:
+      213: -1296462403436912297
+    second: Chainsaw_Run_G13_5_9
+  - first:
+      213: 3835410217100246334
+    second: Chainsaw_Run_G13_5_10
+  - first:
+      213: 3934194604351183190
+    second: Chainsaw_Run_G13_5_11
+  - first:
+      213: 6879935462529256070
+    second: Chainsaw_Run_G13_5_12
+  - first:
+      213: -5985792263951358945
+    second: Chainsaw_Run_G13_5_13
+  - first:
+      213: -6116139048089946147
+    second: Chainsaw_Run_G13_5_14
+  - first:
+      213: -3854073704313208442
+    second: Chainsaw_Run_G13_5_15
+  - first:
+      213: -8640827939355463092
+    second: Chainsaw_Run_G13_5_16
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 500
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Chainsaw_Run_G13_5_0
+      rect:
+        serializedVersion: 2
+        x: 1143
+        y: 3392
+        width: 21
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98c14e68d4816ab40800000000000000
+      internalID: 5451071120233208969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Chainsaw_Run_G13_5_1
+      rect:
+        serializedVersion: 2
+        x: 1727
+        y: 3360
+        width: 93
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de6f226d0bf054550800000000000000
+      internalID: 6144334518798186221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Chainsaw_Run_G13_5_2
+      rect:
+        serializedVersion: 2
+        x: 1854
+        y: 3318
+        width: 23
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1af3044d294de3e40800000000000000
+      internalID: 5638177510605733793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Chainsaw_Run_G13_5_3
+      rect:
+        serializedVersion: 2
+        x: 530
+        y: 3087
+        width: 173
+        height: 153
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3603e1a6a0cb0360800000000000000
+      internalID: 7137009856411797053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Chainsaw_Run_G13_5_4
+      rect:
+        serializedVersion: 2
+        x: 2157
+        y: 3069
+        width: 24
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef91a92957bae1450800000000000000
+      internalID: 6061470669946362366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Chainsaw_Run_G13_5_5
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 2915
+        width: 75
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 859b2bde64b470030800000000000000
+      internalID: 3460817606665222488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Chainsaw_Run_G13_5_6
+      rect:
+        serializedVersion: 2
+        x: 2524
+        y: 2416
+        width: 65
+        height: 141
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 265aa9ea147c69940800000000000000
+      internalID: 5302644696191509858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Chainsaw_Run_G13_5_7
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 2075
+        width: 27
+        height: 131
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f334fe7eae0645460800000000000000
+      internalID: 7229509863866319679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Chainsaw_Run_G13_5_8
+      rect:
+        serializedVersion: 2
+        x: 1213
+        y: 1928
+        width: 368
+        height: 384
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ae9f4181b81f2700800000000000000
+      internalID: 517659632828653218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Chainsaw_Run_G13_5_9
+      rect:
+        serializedVersion: 2
+        x: 522
+        y: 1383
+        width: 56
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7516e72205a020ee0800000000000000
+      internalID: -1296462403436912297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Chainsaw_Run_G13_5_10
+      rect:
+        serializedVersion: 2
+        x: 2369
+        y: 1404
+        width: 79
+        height: 127
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3df926854d1a3530800000000000000
+      internalID: 3835410217100246334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Chainsaw_Run_G13_5_11
+      rect:
+        serializedVersion: 2
+        x: 587
+        y: 1357
+        width: 23
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6595c9df521199630800000000000000
+      internalID: 3934194604351183190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Chainsaw_Run_G13_5_12
+      rect:
+        serializedVersion: 2
+        x: 2270
+        y: 1282
+        width: 24
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68a4ba90ad07a7f50800000000000000
+      internalID: 6879935462529256070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Chainsaw_Run_G13_5_13
+      rect:
+        serializedVersion: 2
+        x: 2094
+        y: 1132
+        width: 161
+        height: 131
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f14e5e766a13eeca0800000000000000
+      internalID: -5985792263951358945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Chainsaw_Run_G13_5_14
+      rect:
+        serializedVersion: 2
+        x: 2041
+        y: 1094
+        width: 21
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd7f3b1c0fb1f1ba0800000000000000
+      internalID: -6116139048089946147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Chainsaw_Run_G13_5_15
+      rect:
+        serializedVersion: 2
+        x: 1285
+        y: 963
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 681cc3cb264938ac0800000000000000
+      internalID: -3854073704313208442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Chainsaw_Run_G13_5_16
+      rect:
+        serializedVersion: 2
+        x: 1386
+        y: 947
+        width: 135
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c42727d25cc951880800000000000000
+      internalID: -8640827939355463092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Chainsaw_Run_G13_5_0: 5451071120233208969
+      Chainsaw_Run_G13_5_1: 6144334518798186221
+      Chainsaw_Run_G13_5_10: 3835410217100246334
+      Chainsaw_Run_G13_5_11: 3934194604351183190
+      Chainsaw_Run_G13_5_12: 6879935462529256070
+      Chainsaw_Run_G13_5_13: -5985792263951358945
+      Chainsaw_Run_G13_5_14: -6116139048089946147
+      Chainsaw_Run_G13_5_15: -3854073704313208442
+      Chainsaw_Run_G13_5_16: -8640827939355463092
+      Chainsaw_Run_G13_5_2: 5638177510605733793
+      Chainsaw_Run_G13_5_3: 7137009856411797053
+      Chainsaw_Run_G13_5_4: 6061470669946362366
+      Chainsaw_Run_G13_5_5: 3460817606665222488
+      Chainsaw_Run_G13_5_6: 5302644696191509858
+      Chainsaw_Run_G13_5_7: 7229509863866319679
+      Chainsaw_Run_G13_5_8: 517659632828653218
+      Chainsaw_Run_G13_5_9: -1296462403436912297
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

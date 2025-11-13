@@ -87,6 +87,11 @@ public class GameOverManager : MonoBehaviour
             yield return new WaitForSecondsRealtime(delaySeconds);
         }
 
+        if (ChainSaw_Move.Instance != null)
+        {
+            ChainSaw_Move.Instance.StopChainsawSounds();
+        }
+
         // 패널/배경 표시
         if (blackBackground) blackBackground.gameObject.SetActive(true);
         if (gameOverPanel) gameOverPanel.SetActive(true);

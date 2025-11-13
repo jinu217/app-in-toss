@@ -34,6 +34,8 @@ public class CoinPopup : MonoBehaviour
     {
         goldText.text = $"+{goldAmount}";
 
+        transform.SetAsFirstSibling();
+        
         // 부모(캔버스 기준)에서 랜덤 좌우로 시작 위치 살짝 흩뿌리기
         Vector3 basePos = transform.localPosition;
         float randomX = Random.Range(-horizontalSpread, horizontalSpread);

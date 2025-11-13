@@ -997,10 +997,10 @@ RectTransform:
   - {fileID: 423717140}
   - {fileID: 1288257496}
   - {fileID: 1532346051}
+  - {fileID: 1879418216}
   - {fileID: 894978977}
   - {fileID: 1273539956}
   - {fileID: 1166315868}
-  - {fileID: 1879418216}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -3676,15 +3676,15 @@ SpriteRenderer:
   m_SortingLayerID: 1100507371
   m_SortingLayer: 2
   m_SortingOrder: 2
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 2605092382260679865, guid: d1778254f7cf13a4eb3794a5e2940700, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 25.649998, y: 22.820957}
+  m_Size: {x: 2.996, y: 7.1142983}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
+  m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!4 &2133172747

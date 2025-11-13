@@ -9,6 +9,11 @@ public class ChainSaw_Move : MonoBehaviour
 {
     public static ChainSaw_Move Instance;
 
+    void Awake()
+    {
+        Instance = this;
+    }
+
     [Header("이동 목표 위치")]
     public Vector3 left = new Vector3(-5f, -1f, 0f);
     public Vector3 right = new Vector3(4f, -1f, 0f);
@@ -243,8 +248,6 @@ public class ChainSaw_Move : MonoBehaviour
             {
                 audioSource.Stop();
                 isPlayingChainsawSound = false;
-                if (ChainsawButtonUpSound != null)
-                    audioSource.PlayOneShot(ChainsawButtonUpSound);
             }
         }
 
@@ -634,6 +637,19 @@ private static int ParseGradeFromName(string n)
         secondSmokePS = secondSmoke.GetComponentInChildren<ParticleSystem>();
         if (secondSmokePS != null) secondSmokePS.Play();
     }
+
+    public void StopChainsawSounds()
+{
+    if (audioSource != null)
+    {
+        audioSource.Stop();
+        audioSource.loop = false;
+        audioSource.clip = null;
+    }
+
+    isPlayingChainsawSound = false;
+}
+
 
     private void HideSmoke()
     {

@@ -58,6 +58,9 @@ public class puaseManager : MonoBehaviour
 
     void PauseGame()
     {
+        if (ChainSaw_Move.Instance != null)
+        ChainSaw_Move.Instance.StopChainsawSounds();
+        
         Time.timeScale = 0f;
         pausePanel.SetActive(true);
         darkBackground.gameObject.SetActive(true);
