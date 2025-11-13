@@ -35,8 +35,29 @@ public class BackgroundManager : Singleton<BackgroundManager>
         }
     }
 
+    private bool isOverheated = false;
+
+    public void SetOverheat(bool value)
+    {
+        isOverheated = value;
+
+        if (isOverheated)
+        {
+            // 오버히트 시작 → 이펙트 모두 OFF
+            speedEffectRenderer.gameObject.SetActive(false);
+        }
+    }
+
+
     public void UpdateBackgroundState(bool isHolding)//tree가 쓰러질 때와 체인쏘가 홀딩이 아닐때 호출
     {
+
+        if (isOverheated) 
+        {
+            speedEffectRenderer.gameObject.SetActive(false);
+            return;
+        }
+
         BMisHolding = isHolding;//트리가 쓰러진 상태고, 체인쏘가 홀딩인 상태면 true, 홀딩이 아니면 false
         //=>즉 true이면 계속 speedEffect가 전환됨. true로 바뀔때만 길 배경화면이 움직이는거고.
 
@@ -67,6 +88,7 @@ public class BackgroundManager : Singleton<BackgroundManager>
 
     void FixedUpdate()
     {
+        if (isOverheated) return;
         if (!BMisHolding)//어짜피 비활성화 상태로 관리할 수 있지만, 효율을 위함
         {
             return;

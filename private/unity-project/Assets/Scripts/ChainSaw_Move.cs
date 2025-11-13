@@ -202,6 +202,7 @@ public class ChainSaw_Move : MonoBehaviour
             {
                 OverHeatPanelManager.Instance.StopLoop();
                 isOverhited = false;
+                BackgroundManager.Instance.SetOverheat(false); // 복귀
                 coolTimer = 0f;
                 overhit = 0f;
                 HideSmoke();
@@ -263,6 +264,7 @@ public class ChainSaw_Move : MonoBehaviour
             if (overhit >= maxOverhit)
             {
                 isOverhited = true;
+                BackgroundManager.Instance.SetOverheat(true);
                 SetClicked(false);
                 ShowSmoke();
                 if (currTreeHitParticle) currTreeHitParticle.SetActive(false);
