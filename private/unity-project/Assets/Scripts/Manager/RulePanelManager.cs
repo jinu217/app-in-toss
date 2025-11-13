@@ -9,10 +9,9 @@ public class PanelPanelManager : MonoBehaviour
     public Button closeButton;           // 닫기 버튼
     public RectTransform maskArea;       // MaskArea (보이는 영역)
     public RectTransform pagesParent;    // 페이지 부모 (Page들이 들어있는 오브젝트)
-    public GameObject dotPrefab;         // DOT 프리팹
+    public GameObject dotEmptyPrefab;    // 비활성 DOT 프리팹
+    public GameObject dotFilledPrefab;   // 활성 DOT 프리팹
     public Transform dotContainer;       // DOT들이 들어갈 부모
-    public Sprite dotEmptySprite;        // 비활성 DOT
-    public Sprite dotFilledSprite;       // 활성 DOT
 
     [Header("Settings")]
     public float slideSpeed = 10f;       // 자동 스냅 속도
@@ -27,7 +26,7 @@ public class PanelPanelManager : MonoBehaviour
     private Vector2 dragCurrentPos;
     private Vector2 startAnchoredPos;
 
-    private List<Image> dots = new List<Image>();
+    private List<GameObject> dots = new List<GameObject>();
 
     void Start()
     {
@@ -122,9 +121,8 @@ public class PanelPanelManager : MonoBehaviour
 
         for (int i = 0; i < totalPages; i++)
         {
-            GameObject dotObj = Instantiate(dotPrefab, dotContainer);
-            Image dotImg = dotObj.GetComponent<Image>();
-            dots.Add(dotImg);
+            GameObject dotObj = Instantiate(dotEmptyPrefab, dotContainer);
+            dots.Add(dotObj);
         }
 
         
@@ -135,7 +133,19 @@ public class PanelPanelManager : MonoBehaviour
         for (int i = 0; i < dots.Count; i++)
         {
             if (dots[i] == null) continue;
-            dots[i].sprite = (i == currentPage) ? dotFilledSprite : dotEmptySprite;
+
+            // 기존 DOT 오브젝트 삭제
+            Destroy(dots[i]);
+
+            // 현재 페이지면 활성 프리팹, 아니면 비활성 프리팹 생성
+            GameObject newDot = Instantiate(
+                (i == currentPage) ? dotFilledPrefab : dotEmptyPrefab,
+                dotContainer
+            );
+
+            // 리스트 갱신
+            dots[i] = newDot;
         }
     }
+
 }

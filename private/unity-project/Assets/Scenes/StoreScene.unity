@@ -3178,7 +3178,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 33669047}
   m_Direction: 2
   m_Value: 1
-  m_Size: 0.49527913
+  m_Size: 0.49527904
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -4603,7 +4603,7 @@ MonoBehaviour:
   - skinType: 7
     skinSprite: {fileID: -5455706778017021372, guid: e7dc5cb3fda4c8141976fa9bd5072b00, type: 3}
   - skinType: 8
-    skinSprite: {fileID: -8983436843074193352, guid: 4d2c17e8173b7004faf0766cb64dba44, type: 3}
+    skinSprite: {fileID: 21300000, guid: 4d2c17e8173b7004faf0766cb64dba44, type: 3}
   - skinType: 9
     skinSprite: {fileID: 7688723895352099700, guid: da23e68d0ccfccd4abbe2a4346afc7f2, type: 3}
   - skinType: 10
@@ -5868,7 +5868,7 @@ PrefabInstance:
     - target: {fileID: 5160721345712091372, guid: 1c1798a1a0290af4f9c1cb83242c9a4c, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: -8983436843074193352, guid: 4d2c17e8173b7004faf0766cb64dba44, type: 3}
+      objectReference: {fileID: 21300000, guid: 4d2c17e8173b7004faf0766cb64dba44, type: 3}
     - target: {fileID: 5911989176427224723, guid: 1c1798a1a0290af4f9c1cb83242c9a4c, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
