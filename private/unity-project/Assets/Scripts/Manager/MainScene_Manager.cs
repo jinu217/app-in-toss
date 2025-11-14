@@ -17,6 +17,8 @@ public class MainScene_Manager : MonoBehaviour
     public TextMeshProUGUI maxScoreText;
     public TextMeshProUGUI soundText;
 
+    private Coroutine ruleButtonPulseCoroutine;
+
     [Header("Sprites")]
     public Sprite soundOnSprite;
     public Sprite soundOffSprite;
@@ -43,6 +45,11 @@ public class MainScene_Manager : MonoBehaviour
         soundButton.onClick.AddListener(() => { PlaySound(ClickButton); ToggleSound(); });
         if (RulePanelButton != null)
             RulePanelButton.onClick.AddListener(opneRulePanel);
+
+        if (RulePanelButton != null)
+        {
+            ruleButtonPulseCoroutine = StartCoroutine(PulseButton(RulePanelButton.transform, 1.1f, 0.99f, 1f));
+        }
 
         if (RulePanel != null)
             RulePanel.SetActive(false);
@@ -115,5 +122,33 @@ public class MainScene_Manager : MonoBehaviour
 
         if (RulePanel != null)
             RulePanel.SetActive(true);
+    }
+
+    private IEnumerator PulseButton(Transform target, float maxScale, float minScale, float speed)
+    {
+        Vector3 originalScale = target.localScale;
+
+        while (true)
+        {
+            // 커지기
+            float t = 0f;
+            while (t < 1f)
+            {
+                t += Time.unscaledDeltaTime * speed;
+                float scale = Mathf.Lerp(minScale, maxScale, t);
+                target.localScale = originalScale * scale;
+                yield return null;
+            }
+
+            // 작아지기
+            t = 0f;
+            while (t < 1f)
+            {
+                t += Time.unscaledDeltaTime * speed;
+                float scale = Mathf.Lerp(maxScale, minScale, t);
+                target.localScale = originalScale * scale;
+                yield return null;
+            }
+        }
     }
 }
