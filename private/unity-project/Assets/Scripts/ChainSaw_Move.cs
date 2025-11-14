@@ -22,7 +22,7 @@ public class ChainSaw_Move : MonoBehaviour
     public float moveSpeed = 7f;
 
     [Header("공격 설정")]
-    public float damage = 120f;
+    public float damage = 100f;
     public float attackspeed = 0.5f;
     private float damageTimer = 0f;
 
@@ -137,7 +137,7 @@ public class ChainSaw_Move : MonoBehaviour
     void ApplyBonusesFromGameManager()
     {
         if (!gameManager) return;
-        damage += gameManager.damageBonus;
+        damage *= (gameManager.damageBonus+100)/100;
         attackspeed -= gameManager.attackSpeedBonus;
         maxOverhit += gameManager.overhitBonus;
         kickback -= gameManager.kickbackBonus;
