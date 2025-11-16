@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using System.Collections.Generic;
 
-public class PanelPanelManager : MonoBehaviour
+public class RulePanelManager : MonoBehaviour
 {
     [Header("References")]
     public GameObject panelRoot;         // 패널 전체 (X버튼으로 닫는 루트)

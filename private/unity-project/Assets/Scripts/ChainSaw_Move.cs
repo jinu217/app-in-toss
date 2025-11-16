@@ -328,6 +328,15 @@ public class ChainSaw_Move : MonoBehaviour
         {
             currentTarget = nearest;
 
+            if (currentTarget != null && holding)
+            {
+                TreeHPUIManager.Instance?.SetTarget(currentTarget);
+            }
+            else
+            {
+                TreeHPUIManager.Instance?.SetTarget(null);
+            }       
+
             if (firstHitCo != null) { StopCoroutine(firstHitCo); firstHitCo = null; }
 
             if (currentTarget != null)
@@ -345,6 +354,7 @@ public class ChainSaw_Move : MonoBehaviour
 
         if (holding && currentTarget != null)
         {
+            TreeHPUIManager.Instance?.SetTarget(currentTarget);
             damageTimer += Time.deltaTime;
             if (damageTimer >= attackspeed)
             {
@@ -358,6 +368,7 @@ public class ChainSaw_Move : MonoBehaviour
         }
         else
         {
+            TreeHPUIManager.Instance?.SetTarget(null);
             damageTimer = 0f;
         }
 

@@ -61,6 +61,12 @@ public abstract class InteractableObject : MonoBehaviour
 
     protected virtual void OnFelled()
     {
+        if (TreeHPUIManager.Instance != null)
+            TreeHPUIManager.Instance.HideImmediately();
+        
+        if (TreeHPUIManager.Instance != null)
+            TreeHPUIManager.Instance.ShowZeroThenFadeOut();
+
         if (releaseDelay > 0f)
         {
             StartCoroutine(ReleaseAfterDelay(releaseDelay));
