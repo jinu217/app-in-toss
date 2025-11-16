@@ -7,6 +7,22 @@
 - **웹 배포**: Node.js 기반 React 환경에서 WebGL 게임 호스팅
 - **협업 방식**: GitHub Flow 기반의 브랜치 전략
 
+## 🖼️ WebGL 로딩 랜딩 화면
+
+Unity WebGL 번들이 로드되는 동안 사용자에게 피드백을 제공하는 **랜딩 페이지(스플래시 화면)**가 기본 포함됩니다.
+
+- 다운로드 단계와 Unity 인스턴스 초기화 단계를 각각 안내하며 진행률을 시각화합니다.
+- 오류 발생 시 메시지와 재시도 버튼을 노출합니다.
+- 스플래시 이미지는 기본 제공 자산(`src/assets/splash-default.svg`)을 사용하거나, 아래와 같이 원하는 이미지로 간편 교체할 수 있습니다.
+
+```bash
+# .env 혹은 .env.local 에서 URL/경로 지정
+VITE_SPLASH_IMAGE_URL=/unity/splash/custom.png
+VITE_SPLASH_IMAGE_ALT="전기톱키우기 스플래시"
+```
+
+또는 `UnityCanvas` 컴포넌트에 `splashImageUrl` / `splashImageAlt` props를 전달하면 코드 레벨에서 개별 제어가 가능합니다.
+
 ---
 
 ## 🛠️ 개발 환경 구성
