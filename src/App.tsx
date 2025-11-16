@@ -1,9 +1,10 @@
 // src/App.tsx
 import UnityCanvas from './components/UnityCanvas';
+import './App.css';
 
 function App() {
   return (
-    <div style={{ width: '100vw', height: '100vh' }}>
+    <div className="app-shell">
       <UnityCanvas />
     </div>
   );
