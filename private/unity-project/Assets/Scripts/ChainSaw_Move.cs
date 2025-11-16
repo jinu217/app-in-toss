@@ -89,7 +89,7 @@ public class ChainSaw_Move : MonoBehaviour
     [Header("Overheat Smoke FX")]
     [SerializeField] private GameObject smokePrefab;
     [SerializeField] private Transform smokeAnchor;
-    [SerializeField] private Vector3 smokeLocalOffset = new Vector3(0.2f, 0.15f, 0f);
+    [SerializeField] private Vector3 smokeLocalOffset = new Vector3(0f, 0f, 0f);
     [SerializeField] private bool smokeFollow = true;
     private GameObject currentSmoke;
     private ParticleSystem currentSmokePS;
@@ -624,7 +624,7 @@ private static int ParseGradeFromName(string n)
         if (smokeFollow)
             currentSmoke.transform.SetParent(anchor, worldPositionStays: true);
 
-        Vector3 secondOffset = smokeLocalOffset + new Vector3(-0.9f, 1f, 0f);
+        Vector3 secondOffset = smokeLocalOffset + new Vector3(-1.3f, 1.5f, 0f);
         Vector3 secondPos = smokeFollow
             ? anchor.TransformPoint(secondOffset)
             : anchor.position + secondOffset;

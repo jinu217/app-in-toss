@@ -47,12 +47,6 @@ TextureImporter:
   - first:
       213: -6116139048089946147
     second: Chainsaw_Run_G13_5_14
-  - first:
-      213: -3854073704313208442
-    second: Chainsaw_Run_G13_5_15
-  - first:
-      213: -8640827939355463092
-    second: Chainsaw_Run_G13_5_16
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -99,7 +93,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 700
+  spritePixelsToUnits: 650
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -190,8 +184,8 @@ TextureImporter:
       name: Chainsaw_Run_G13_5_0
       rect:
         serializedVersion: 2
-        x: 1143
-        y: 3392
+        x: 1438
+        y: 5600
         width: 21
         height: 23
       alignment: 0
@@ -212,8 +206,8 @@ TextureImporter:
       name: Chainsaw_Run_G13_5_1
       rect:
         serializedVersion: 2
-        x: 1727
-        y: 3360
+        x: 2022
+        y: 5568
         width: 93
         height: 40
       alignment: 0
@@ -234,8 +228,8 @@ TextureImporter:
       name: Chainsaw_Run_G13_5_2
       rect:
         serializedVersion: 2
-        x: 1854
-        y: 3318
+        x: 2149
+        y: 5526
         width: 23
         height: 20
       alignment: 0
@@ -256,8 +250,8 @@ TextureImporter:
       name: Chainsaw_Run_G13_5_3
       rect:
         serializedVersion: 2
-        x: 530
-        y: 3087
+        x: 825
+        y: 5295
         width: 173
         height: 153
       alignment: 0
@@ -278,8 +272,8 @@ TextureImporter:
       name: Chainsaw_Run_G13_5_4
       rect:
         serializedVersion: 2
-        x: 2157
-        y: 3069
+        x: 2452
+        y: 5277
         width: 24
         height: 24
       alignment: 0
@@ -300,8 +294,8 @@ TextureImporter:
       name: Chainsaw_Run_G13_5_5
       rect:
         serializedVersion: 2
-        x: 403
-        y: 2915
+        x: 698
+        y: 5123
         width: 75
         height: 89
       alignment: 0
@@ -322,8 +316,8 @@ TextureImporter:
       name: Chainsaw_Run_G13_5_6
       rect:
         serializedVersion: 2
-        x: 2524
-        y: 2416
+        x: 2819
+        y: 4624
         width: 65
         height: 141
       alignment: 0
@@ -344,8 +338,8 @@ TextureImporter:
       name: Chainsaw_Run_G13_5_7
       rect:
         serializedVersion: 2
-        x: 210
-        y: 2075
+        x: 505
+        y: 4283
         width: 27
         height: 131
       alignment: 0
@@ -366,8 +360,8 @@ TextureImporter:
       name: Chainsaw_Run_G13_5_8
       rect:
         serializedVersion: 2
-        x: 1213
-        y: 1928
+        x: 1508
+        y: 4136
         width: 368
         height: 384
       alignment: 0
@@ -388,8 +382,8 @@ TextureImporter:
       name: Chainsaw_Run_G13_5_9
       rect:
         serializedVersion: 2
-        x: 522
-        y: 1383
+        x: 817
+        y: 3591
         width: 56
         height: 55
       alignment: 0
@@ -410,10 +404,10 @@ TextureImporter:
       name: Chainsaw_Run_G13_5_10
       rect:
         serializedVersion: 2
-        x: 2369
-        y: 1404
-        width: 79
-        height: 127
+        x: 964
+        y: 227
+        width: 1498
+        height: 3557
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -432,10 +426,10 @@ TextureImporter:
       name: Chainsaw_Run_G13_5_11
       rect:
         serializedVersion: 2
-        x: 587
-        y: 1357
-        width: 23
-        height: 21
+        x: 2664
+        y: 3612
+        width: 79
+        height: 127
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -454,10 +448,10 @@ TextureImporter:
       name: Chainsaw_Run_G13_5_12
       rect:
         serializedVersion: 2
-        x: 2270
-        y: 1282
-        width: 24
-        height: 23
+        x: 882
+        y: 3565
+        width: 23
+        height: 21
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -476,10 +470,10 @@ TextureImporter:
       name: Chainsaw_Run_G13_5_13
       rect:
         serializedVersion: 2
-        x: 2094
-        y: 1132
-        width: 161
-        height: 131
+        x: 2565
+        y: 3490
+        width: 24
+        height: 23
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -498,10 +492,10 @@ TextureImporter:
       name: Chainsaw_Run_G13_5_14
       rect:
         serializedVersion: 2
-        x: 2041
-        y: 1094
-        width: 21
-        height: 22
+        x: 2389
+        y: 3340
+        width: 161
+        height: 131
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -512,50 +506,6 @@ TextureImporter:
       bones: []
       spriteID: dd7f3b1c0fb1f1ba0800000000000000
       internalID: -6116139048089946147
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Chainsaw_Run_G13_5_15
-      rect:
-        serializedVersion: 2
-        x: 1285
-        y: 963
-        width: 20
-        height: 19
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 681cc3cb264938ac0800000000000000
-      internalID: -3854073704313208442
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Chainsaw_Run_G13_5_16
-      rect:
-        serializedVersion: 2
-        x: 1386
-        y: 947
-        width: 135
-        height: 32
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c42727d25cc951880800000000000000
-      internalID: -8640827939355463092
       vertices: []
       indices: 
       edges: []
@@ -581,8 +531,6 @@ TextureImporter:
       Chainsaw_Run_G13_5_12: 6879935462529256070
       Chainsaw_Run_G13_5_13: -5985792263951358945
       Chainsaw_Run_G13_5_14: -6116139048089946147
-      Chainsaw_Run_G13_5_15: -3854073704313208442
-      Chainsaw_Run_G13_5_16: -8640827939355463092
       Chainsaw_Run_G13_5_2: 5638177510605733793
       Chainsaw_Run_G13_5_3: 7137009856411797053
       Chainsaw_Run_G13_5_4: 6061470669946362366

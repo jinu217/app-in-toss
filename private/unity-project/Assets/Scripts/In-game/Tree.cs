@@ -8,20 +8,21 @@ public class Tree_ : InteractableObject
     [SerializeField] private float healthBarWidth = 30f;
 
     [Header("Launch Settings")]
-    [SerializeField] private float minLaunchDistance = 2f;
-    [SerializeField] private float maxLaunchDistance = 4f;
-    [SerializeField] private float launchDuration = 1f;
-    [SerializeField, Range(0f, 90f)] private float launchSpreadAngle = 30f;
-    [SerializeField] private float spinDegrees = 540f;
-    [SerializeField] private Ease launchEase = Ease.OutQuad;
-    [SerializeField] private Ease spinEase = Ease.OutCubic;
-    [SerializeField] private bool shrinkOnLaunch = true;
-    [SerializeField] private Ease shrinkEase = Ease.InBack;
+    [SerializeField] protected float minLaunchDistance = 2f;
+    [SerializeField] protected float maxLaunchDistance = 4f;
+    [SerializeField] protected float launchDuration = 1f;
+    [SerializeField, Range(0f, 90f)] protected float launchSpreadAngle = 30f;
+    [SerializeField] protected float spinDegrees = 540f;
+    [SerializeField] protected Ease launchEase = Ease.OutQuad;
+    [SerializeField] protected Ease spinEase = Ease.OutCubic;
+    [SerializeField] protected bool shrinkOnLaunch = true;
+    [SerializeField] protected Ease shrinkEase = Ease.InBack;
 
     [Header("Vibration Settings")]
     [Tooltip("트리가 쓰러질 때 진동 지속 시간 (ms 단위)")]
-    [SerializeField] private int vibrationDurationMs = 500;
+    [SerializeField] protected int vibrationDurationMs = 500;
 
+    private int treeScore; 
     private int gold;
     private float cachedReleaseDelay;
     private Vector2 healthBarInitialSize;
@@ -70,6 +71,7 @@ public class Tree_ : InteractableObject
             grade = treeSO.grade;
             GetComponent<SpriteRenderer>().sprite = treeSO.treeSprite;
             gold = treeSO.gold;
+            treeScore = treeSO.score;
         }
     }
 
@@ -98,7 +100,7 @@ public class Tree_ : InteractableObject
 
         if (GameManager.Instance != null)
         {
-            GameManager.Instance.AddScore(1);
+            GameManager.Instance.AddScore(treeScore);
             GameManager.Instance.AddInGameCoin(gold);
         }
 
@@ -126,11 +128,16 @@ public class Tree_ : InteractableObject
         // ✅ GameOverManager와 연동
         if (GameOverManager.Instance != null)
         {
-            GameOverManager.Instance.GameOverScoreAdd(1);
+            GameOverManager.Instance.GameOverScoreAdd(treeScore);
             GameOverManager.Instance.GameOverGoldAdd(gold);
         }
 
-        CounterManager.Instance.CounterAdd(1);
+        CounterManager.Instance.CounterAdd(treeScore);
+
+        if (BossTreeManager.Instance != null)
+        {
+            BossTreeManager.Instance.OnNormalTreeFelled();
+        }
 
         if (CoinPopupManager.Instance != null)
         {

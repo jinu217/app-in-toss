@@ -202,7 +202,6 @@ MonoBehaviour:
   - {fileID: -4153761269051166831, guid: 59564a959096449aea88ecce48fd26a5, type: 3}
   - {fileID: 7378170545640496700, guid: 9493889f3e2ed457493525769d607993, type: 3}
   - {fileID: -2552658769717031822, guid: b5fdb8e658ca74414ab3ab0004dd84a6, type: 3}
-  backgroundSwapInterval: 0.5
   backgroundSpriteIndex: 0
   backgroundSwapTimer: 0
   speedEffectRenderer: {fileID: 588906383}
@@ -703,15 +702,15 @@ MonoBehaviour:
 
 '
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: a667e88d095487641bc794f295c8246b, type: 2}
-  m_sharedMaterial: {fileID: 9129995494029891099, guid: a667e88d095487641bc794f295c8246b, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 6b7daf868b463b64fb745c1f0c2f9151, type: 2}
+  m_sharedMaterial: {fileID: 9129995494029891099, guid: 6b7daf868b463b64fb745c1f0c2f9151, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278190080
-  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1881,6 +1880,54 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!1 &1091790177
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1091790178}
+  - component: {fileID: 1091790179}
+  m_Layer: 0
+  m_Name: BossManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1091790178
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1091790177}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1530505238}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1091790179
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1091790177}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 918393b04ccf54c4f83110b3df773f8f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BossTreeManager
+  bossConfig: {fileID: 11400000, guid: b548676c0b86bbd449d4550c902bc882, type: 2}
+  bossTreePrefab: {fileID: -2798456449246621991, guid: f72bbb52a0ec83b4889121eb52cf4bcd, type: 3}
+  spawnThresholds: 1400000032000000460000006400000096000000
+  initialDepthFromFront: 4
 --- !u!1 &1166315867
 GameObject:
   m_ObjectHideFlags: 0
@@ -2609,8 +2656,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 800209566}
   - {fileID: 1227903561}
+  - {fileID: 800209566}
   - {fileID: 116589243}
   - {fileID: 5578159108302414333}
   - {fileID: 1677797758}
@@ -2620,6 +2667,7 @@ Transform:
   - {fileID: 1376378459}
   - {fileID: 1882237840}
   - {fileID: 245891012}
+  - {fileID: 1091790178}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1532346050
@@ -2888,7 +2936,7 @@ Transform:
   m_GameObject: {fileID: 1662527538}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.8, y: 0.5, z: 0}
+  m_LocalPosition: {x: 1.87, y: 0.9, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3231,7 +3279,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0.0015258789, y: 178.87112}
+  m_AnchoredPosition: {x: 0.0015869141, y: 178.8711}
   m_SizeDelta: {x: 0.003, y: -1560.219}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1882237839
@@ -3768,7 +3816,7 @@ MonoBehaviour:
   right: {x: 1.45, y: -1.8, z: 0}
   moveSpeed: 35
   damage: 120
-  attackspeed: 0.5
+  attackspeed: 0.3
   overhit: 0
   overhitRate: 3.1
   maxOverhit: 10

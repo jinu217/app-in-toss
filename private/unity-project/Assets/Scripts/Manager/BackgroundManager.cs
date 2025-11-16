@@ -12,7 +12,7 @@ public class BackgroundManager : Singleton<BackgroundManager>
     [Header("배경 전환")]
     [SerializeField] private SpriteRenderer backgroundRenderer;
     [SerializeField] private List<Sprite> backgroundSprites = new();
-    [SerializeField] private float backgroundSwapInterval = 0.5f;
+    //[SerializeField] private float backgroundSwapInterval = 0.5f;
     [SerializeField] private int backgroundSpriteIndex;
     [SerializeField] private float backgroundSwapTimer;
 

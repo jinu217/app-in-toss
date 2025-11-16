@@ -54,7 +54,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 280
+  spritePixelsToUnits: 550
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -145,10 +145,10 @@ TextureImporter:
       name: Chainsaw_Idle_G8_0
       rect:
         serializedVersion: 2
-        x: 170
+        x: 23
         y: 0
-        width: 1147
-        height: 1174
+        width: 1286
+        height: 2721
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -167,10 +167,10 @@ TextureImporter:
       name: Chainsaw_Idle_G8_1
       rect:
         serializedVersion: 2
-        x: 1564
+        x: 1556
         y: 0
-        width: 1140
-        height: 1151
+        width: 1287
+        height: 2698
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}

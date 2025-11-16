@@ -48,10 +48,15 @@ public class Singleton<T> : MonoBehaviour where T : MonoBehaviour
 
         instance = this as T;
 
-        Debug.Log($"[Singleton] {typeof(T).Name} Awake" + 
+        Debug.Log($"[Singleton] {typeof(T).Name} Awake" +
                   (useDontDestroyOnLoad ? " with DontDestroyOnLoad" : " without DontDestroyOnLoad"));
+
         if (useDontDestroyOnLoad)
         {
+            // 🔥 root 오브젝트가 아니면 먼저 루트로 올려 놓고
+            if (transform.parent != null)
+                transform.SetParent(null);
+
             DontDestroyOnLoad(gameObject);
         }
     }

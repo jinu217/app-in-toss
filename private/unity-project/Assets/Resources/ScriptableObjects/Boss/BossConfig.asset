@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c4f05bbf850fb94c863cbe1f408280e, type: 3}
+  m_Name: BossConfig
+  m_EditorClassIdentifier: Assembly-CSharp::BossTreeConfig
+  bosses:
+  - health: 200
+    score: 5
+    gold: 5
+    sprite: {fileID: 2368666671771540950, guid: 4a7d64c2de72747d29a5a38debef1d6c, type: 3}
+  - health: 500
+    score: 10
+    gold: 10
+    sprite: {fileID: -6812618706033238908, guid: ce4b8369042574e1f86e6ea9881f5ffc, type: 3}
+  - health: 200
+    score: 5
+    gold: 5
+    sprite: {fileID: 0}
+  - health: 200
+    score: 5
+    gold: 5
+    sprite: {fileID: 0}
+  - health: 200
+    score: 5
+    gold: 5
+    sprite: {fileID: 0}

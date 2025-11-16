@@ -26,12 +26,6 @@ TextureImporter:
   - first:
       213: 5137939825509793310
     second: Chainsaw_Run_G13_3_7
-  - first:
-      213: 6384994189581693657
-    second: Chainsaw_Run_G13_3_8
-  - first:
-      213: 3254772960101571709
-    second: Chainsaw_Run_G13_3_9
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -78,7 +72,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 700
+  spritePixelsToUnits: 650
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -169,8 +163,8 @@ TextureImporter:
       name: Chainsaw_Run_G13_3_0
       rect:
         serializedVersion: 2
-        x: 1083
-        y: 3160
+        x: 1378
+        y: 5368
         width: 122
         height: 44
       alignment: 0
@@ -191,8 +185,8 @@ TextureImporter:
       name: Chainsaw_Run_G13_3_1
       rect:
         serializedVersion: 2
-        x: 1297
-        y: 2888
+        x: 1592
+        y: 5096
         width: 827
         height: 334
       alignment: 0
@@ -213,8 +207,8 @@ TextureImporter:
       name: Chainsaw_Run_G13_3_2
       rect:
         serializedVersion: 2
-        x: 390
-        y: 2391
+        x: 685
+        y: 4599
         width: 546
         height: 722
       alignment: 0
@@ -235,10 +229,10 @@ TextureImporter:
       name: Chainsaw_Run_G13_3_3
       rect:
         serializedVersion: 2
-        x: 605
-        y: 1262
-        width: 1585
-        height: 1878
+        x: 900
+        y: 227
+        width: 1806
+        height: 5121
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -257,8 +251,8 @@ TextureImporter:
       name: Chainsaw_Run_G13_3_4
       rect:
         serializedVersion: 2
-        x: 2255
-        y: 2190
+        x: 2550
+        y: 4398
         width: 170
         height: 523
       alignment: 0
@@ -279,8 +273,8 @@ TextureImporter:
       name: Chainsaw_Run_G13_3_5
       rect:
         serializedVersion: 2
-        x: 368
-        y: 1866
+        x: 663
+        y: 4074
         width: 70
         height: 473
       alignment: 0
@@ -301,10 +295,10 @@ TextureImporter:
       name: Chainsaw_Run_G13_3_6
       rect:
         serializedVersion: 2
-        x: 1779
-        y: 1202
-        width: 632
-        height: 790
+        x: 733
+        y: 3987
+        width: 30
+        height: 46
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -323,30 +317,8 @@ TextureImporter:
       name: Chainsaw_Run_G13_3_7
       rect:
         serializedVersion: 2
-        x: 438
-        y: 1779
-        width: 30
-        height: 46
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: e1ef7d0ac01ad4740800000000000000
-      internalID: 5137939825509793310
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Chainsaw_Run_G13_3_8
-      rect:
-        serializedVersion: 2
-        x: 547
-        y: 1276
+        x: 842
+        y: 3484
         width: 355
         height: 339
       alignment: 0
@@ -357,30 +329,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 9d233f2e26e0c9850800000000000000
-      internalID: 6384994189581693657
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Chainsaw_Run_G13_3_9
-      rect:
-        serializedVersion: 2
-        x: 1115
-        y: 1128
-        width: 551
-        height: 64
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d7c966f33c64b2d20800000000000000
-      internalID: 3254772960101571709
+      spriteID: e1ef7d0ac01ad4740800000000000000
+      internalID: 5137939825509793310
       vertices: []
       indices: 
       edges: []
@@ -407,8 +357,6 @@ TextureImporter:
       Chainsaw_Run_G13_3_5: 6540736776533254755
       Chainsaw_Run_G13_3_6: 2161196082675354051
       Chainsaw_Run_G13_3_7: 5137939825509793310
-      Chainsaw_Run_G13_3_8: 6384994189581693657
-      Chainsaw_Run_G13_3_9: 3254772960101571709
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
