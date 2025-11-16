@@ -27,9 +27,7 @@ public class BossTreeManager : Singleton<BossTreeManager>
 
     public bool HasActiveBoss => activeBoss != null && activeBoss.IsAlive;
 
-    /// <summary>
     /// 일반 Tree_가 쓰러질 때마다 호출해줄 함수
-    /// </summary>
     public void OnNormalTreeFelled()
     {
         normalTreeFelledCount++;
@@ -44,9 +42,7 @@ public class BossTreeManager : Singleton<BossTreeManager>
         }
     }
 
-    /// <summary>
     /// BossTree가 쓰러질 때 알려주는 함수
-    /// </summary>
     public void OnBossFelled(BossTree boss)
     {
         if (activeBoss == boss)
