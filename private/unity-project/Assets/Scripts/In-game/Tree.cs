@@ -134,6 +134,11 @@ public class Tree_ : InteractableObject
 
         CounterManager.Instance.CounterAdd(treeScore);
 
+        if (TimerManager.Instance != null)
+        {
+            TimerManager.Instance.CountOnFelled();
+        }
+
         if (BossTreeManager.Instance != null)
         {
             BossTreeManager.Instance.OnNormalTreeFelled();
