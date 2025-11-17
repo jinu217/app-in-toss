@@ -78,16 +78,16 @@
   </script>
 
   <!-- Unity 로더 -->
-  <script src="Build/v1.3-dev.loader.js"></script>
+  <script src="Build/unity.loader.js"></script>
 </head>
 
 <body>
   <canvas id="unity-canvas"></canvas>
   <script>
     createUnityInstance(document.querySelector("#unity-canvas"), {
-      dataUrl: "Build/v1.3-dev.data",
-      frameworkUrl: "Build/v1.3-dev.framework.js",
-      codeUrl: "Build/v1.3-dev.wasm",
+      dataUrl: "Build/unity.data",
+      frameworkUrl: "Build/unity.framework.js",
+      codeUrl: "Build/unity.wasm",
       streamingAssetsUrl: "StreamingAssets",
       companyName: "잘못온치킨",
       productName: "전기톱 키우기",
