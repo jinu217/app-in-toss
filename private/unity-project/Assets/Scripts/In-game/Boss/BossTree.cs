@@ -9,7 +9,17 @@ public class BossTree : Tree_
     [SerializeField] private int bossScoreReward = 5;
     [SerializeField] private int bossGoldReward = 5;
 
-    //private bool configuredByManager = false;
+    // 히트 플래시용 런타임 필드들
+    private SpriteRenderer spriteRenderer;
+    private Sprite normalSprite;
+    private Sprite hitSprite;
+    private Coroutine flashRoutine;
+
+    protected override void Awake()
+    {
+        base.Awake();
+        spriteRenderer = GetComponent<SpriteRenderer>();
+    }
 
     public void Configure(BossTreeConfig.BossEntry data, int index)
     {
@@ -17,27 +27,96 @@ public class BossTree : Tree_
 
         if (data != null)
         {
-            // HP / 보상 / 스프라이트 설정
+            // HP / 보상
             maxHealth       = Mathf.Max(1f, data.health);
             bossScoreReward = data.score;
             bossGoldReward  = data.gold;
 
-            var sr = GetComponent<SpriteRenderer>();
-            if (sr != null && data.sprite != null)
-                sr.sprite = data.sprite;
+            // 스프라이트 설정 (컨피그 기반)
+            if (spriteRenderer == null)
+                spriteRenderer = GetComponent<SpriteRenderer>();
+
+            normalSprite = data.sprite;
+            hitSprite    = data.hitSprite;
+
+            if (spriteRenderer != null && normalSprite != null)
+                spriteRenderer.sprite = normalSprite;
         }
 
         currentHealth = maxHealth;
         isAlive       = true;
 
+        // Tree_의 발사 연출용 딜레이와 충돌 안 나게
         releaseDelay = Mathf.Max(releaseDelay, launchDuration);
 
-        //configuredByManager = true;
+        // 혹시 이전에 남은 코루틴/상태 초기화
+        if (flashRoutine != null)
+        {
+            StopCoroutine(flashRoutine);
+            flashRoutine = null;
+        }
     }
 
+    // 데미지 받을 때마다 깜빡이는 로직
+    public override void ApplyDamage(float amount)
+    {
+        if (!IsAlive || amount <= 0f)
+            return;
+
+        // 체력 감소 + 죽으면 OnFelled 호출
+        base.ApplyDamage(amount);
+
+        // 죽지 않고 살아있으면 히트 플래시
+        if (IsAlive)
+        {
+            StartHitFlash();
+        }
+    }
+
+    private void StartHitFlash()
+    {
+        if (spriteRenderer == null || hitSprite == null || normalSprite == null)
+            return;
+
+        if (flashRoutine != null)
+            StopCoroutine(flashRoutine);
+
+        flashRoutine = StartCoroutine(HitFlashCoroutine());
+    }
+
+    private IEnumerator HitFlashCoroutine()
+    {
+        if (spriteRenderer == null)
+            yield break;
+
+        // 총 깜빡임 시간 = 체인소 공격속도
+        float attackSpeed = ChainSaw_Move.Instance.attackspeed;
+        
+        // 회수 = 1회이므로 hit ↔ normal 각각 절반
+        float half = attackSpeed * 0.5f;
+
+        // hit 상태
+        spriteRenderer.sprite = hitSprite;
+        yield return new WaitForSeconds(half);
+
+        // normal 상태 복귀
+        spriteRenderer.sprite = normalSprite;
+        yield return new WaitForSeconds(half);
+
+        flashRoutine = null;
+    }
     /// Boss가 체력 0 이하로 쓰러질 때 호출되는 로직 (보상/연출 전부 여기서 처리)
     protected override void OnFelled()
     {
+        // 히트 플래시 돌고 있으면 정리
+        if (flashRoutine != null)
+        {
+            StopCoroutine(flashRoutine);
+            flashRoutine = null;
+        }
+        if (spriteRenderer != null && normalSprite != null)
+            spriteRenderer.sprite = normalSprite;
+
         Vibration.Vibrate(vibrationDurationMs);
 
         transform.DOKill();
