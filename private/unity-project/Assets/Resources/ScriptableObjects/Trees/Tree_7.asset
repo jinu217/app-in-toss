@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b43caf44d83d4425a9f7e48b4107ae82, type: 3}
   m_Name: Tree_7
   m_EditorClassIdentifier: Assembly-CSharp::TreeSO
-  health: 750
+  health: 7000
   grade: 7
   gold: 55
   score: 8

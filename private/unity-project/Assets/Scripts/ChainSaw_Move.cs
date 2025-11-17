@@ -236,6 +236,7 @@ public class ChainSaw_Move : MonoBehaviour
             if (!isPlayingChainsawSound && ChainsawLoadingSound != null && audioSource != null)
             {
                 audioSource.clip = ChainsawLoadingSound;
+                audioSource.volume = 0.6f;
                 audioSource.loop = true;
                 audioSource.Play();
                 isPlayingChainsawSound = true;

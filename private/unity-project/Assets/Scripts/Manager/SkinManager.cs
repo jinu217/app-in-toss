@@ -175,7 +175,7 @@ public class SkinManager : Singleton<SkinManager>
         SmoothScale(btn.transform, (idx == currentSkin) ? selectedScale : normalScale, scaleDuration);
     }
 
-    bool IsUnlocked(int index) => GameManager.Instance.damageLevel / 5 >= index;
+    bool IsUnlocked(int index) => GameManager.Instance.damageLevel / 3 >= index;
     bool IsValidIndex(int idx) => idx >= 0 && idx < skinButtonList.Count;
 
     void SmoothScale(Transform t, float to, float duration)

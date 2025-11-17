@@ -13,28 +13,13 @@ MonoBehaviour:
   m_Name: BossConfig
   m_EditorClassIdentifier: Assembly-CSharp::BossTreeConfig
   bosses:
-  - health: 25000
-    score: 5
-    gold: 10
+  - health: 3000
+    score: 10
+    gold: 20
     sprite: {fileID: -1601062492988254583, guid: c73d9bc263e97234f8927dd9b469d1dc, type: 3}
     hitSprite: {fileID: 2728554566957368577, guid: 860165fa3d235bb4fbe0229a7b35fb85, type: 3}
-  - health: 500
-    score: 10
-    gold: 25
+  - health: 6000
+    score: 20
+    gold: 50
     sprite: {fileID: 2721105978573934762, guid: b82a0bc122f69af4898e372a7529aaf2, type: 3}
     hitSprite: {fileID: -8209217479218002191, guid: 1210b5ab367cf0f4796e148f4367c61a, type: 3}
-  - health: 1000
-    score: 15
-    gold: 50
-    sprite: {fileID: -1601062492988254583, guid: c73d9bc263e97234f8927dd9b469d1dc, type: 3}
-    hitSprite: {fileID: 0}
-  - health: 2000
-    score: 20
-    gold: 100
-    sprite: {fileID: 2721105978573934762, guid: b82a0bc122f69af4898e372a7529aaf2, type: 3}
-    hitSprite: {fileID: 0}
-  - health: 4000
-    score: 25
-    gold: 200
-    sprite: {fileID: -1601062492988254583, guid: c73d9bc263e97234f8927dd9b469d1dc, type: 3}
-    hitSprite: {fileID: 0}

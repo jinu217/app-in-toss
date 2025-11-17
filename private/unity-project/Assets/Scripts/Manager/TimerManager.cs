@@ -51,35 +51,44 @@ public class TimerManager : MonoBehaviour
         Count++;
     }
 
-    void Update()
-    {
-        if (!timerIsRun) return;
+private int lastBonusCount = 0;
 
-        if (time > 0)
+void Update()
+{
+    if (!timerIsRun) return;
+
+    if (time > 0)
+    {
+        // ★ 80부터 20 단위로 5초 추가
+        if (Count >= 80)
         {
-            if (Count >= 20)
+            // Count가 20 단위 & lastBonusCount와 다르면 보너스 지급
+            if (Count % 20 == 0 && Count != lastBonusCount)
             {
-                time += 10;
+                time += 5f;
                 if (time > maxTime) time = maxTime;
 
-                Count = 0;
+                lastBonusCount = Count;
 
-                DisplayTimeAdd(10);
+                DisplayTimeAdd(5);
                 PlayFadeEffect();
             }
-
-            time -= Time.deltaTime;
-            UpdateGauge();
         }
-        else
-        {
-            time = 0;
-            timerIsRun = false;
 
-            if (GameOverManager.Instance != null)
-                GameOverManager.Instance.TriggerGameOver();
-        }
+        // 시간 감소
+        time -= Time.deltaTime;
+        UpdateGauge();
     }
+    else
+    {
+        time = 0;
+        timerIsRun = false;
+
+        if (GameOverManager.Instance != null)
+            GameOverManager.Instance.TriggerGameOver();
+    }
+}
+
 
     void UpdateGauge()
     {

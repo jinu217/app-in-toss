@@ -54,12 +54,13 @@ public class GameManager : Singleton<GameManager>
     private static readonly float[] damageLevelTable = new float[]
     {
         0f, 10f, 20f, 30f, 40f, 50f, 60f, 70f, 80f, 90f,
-        100f, 110f, 120f, 130f, 140f, 150f, 155f, 160f, 165f, 170f,
-        175f, 180f, 185f, 190f, 195f, 200f, 205f, 210f, 215f, 220f,
-        225f, 230f, 235f, 240f, 245f, 250f, 260f, 270f, 280f, 290f,
-        300f, 310f, 320f, 330f, 340f, 350f, 375f, 400f, 425f, 450f,
-        475f
+        100f, 110f, 120f, 130f, 150f, 270.8f, 300f, 316.7f, 400f, 483.3f,
+        691.7f, 733.3f, 775f, 816.7f, 858.3f, 941.7f, 1066.7f, 1233.3f, 1400f, 1483.3f,
+        1566.7f, 1816.7f, 2066.7f, 2316.7f, 2566.7f, 2816.7f, 3233.3f, 3483.3f, 3733.3f, 3900f,
+        4066.7f, 4233.3f, 4733.3f, 5316.7f, 5733.3f, 6150f, 6566.7f, 6983.3f, 7400f, 7816.7f,
+        8233.3f
     };
+
 
 
     public float getMappedDamageLevel()
