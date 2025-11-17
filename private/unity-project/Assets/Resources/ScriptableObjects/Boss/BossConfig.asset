@@ -16,11 +16,11 @@ MonoBehaviour:
   - health: 200
     score: 5
     gold: 5
-    sprite: {fileID: 2368666671771540950, guid: 4a7d64c2de72747d29a5a38debef1d6c, type: 3}
+    sprite: {fileID: -1601062492988254583, guid: c73d9bc263e97234f8927dd9b469d1dc, type: 3}
   - health: 500
     score: 10
     gold: 10
-    sprite: {fileID: -6812618706033238908, guid: ce4b8369042574e1f86e6ea9881f5ffc, type: 3}
+    sprite: {fileID: 2721105978573934762, guid: b82a0bc122f69af4898e372a7529aaf2, type: 3}
   - health: 200
     score: 5
     gold: 5
