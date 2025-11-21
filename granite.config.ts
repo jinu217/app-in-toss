@@ -19,6 +19,6 @@ export default defineConfig({
   permissions: [],
   outdir: 'dist',
   webViewProps: {
-    type: 'partner' | 'game' | 'extenral'  
+    type: 'game'  
   }
 });
