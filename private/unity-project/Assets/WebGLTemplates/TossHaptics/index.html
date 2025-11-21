@@ -104,12 +104,16 @@
     document.addEventListener('visibilitychange', () => {
       if (!unityInstance) return;
 
-      if (document.hidden) {
-        // Page is in background - mute audio
-        unityInstance.SendMessage('BGMManager', 'MuteAudio');
-      } else {
-        // Page is in foreground - unmute audio
-        unityInstance.SendMessage('BGMManager', 'UnmuteAudio');
+      try {
+        if (document.hidden) {
+          // Page is in background - mute audio
+          unityInstance.SendMessage('BGMManager', 'MuteAudio');
+        } else {
+          // Page is in foreground - unmute audio
+          unityInstance.SendMessage('BGMManager', 'UnmuteAudio');
+        }
+      } catch (error) {
+        console.warn('Failed to control background audio:', error);
       }
     });
   </script>
