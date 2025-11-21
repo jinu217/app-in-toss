@@ -43,16 +43,16 @@ declare global {
 }
 
 const unityConfig: UnityInstanceConfig = {
-  dataUrl: '/unity/Build/v1.3-dev.data',
-  frameworkUrl: '/unity/Build/v1.3-dev.framework.js',
-  codeUrl: '/unity/Build/v1.3-dev.wasm',
+  dataUrl: '/unity/Build/v1.3.1-dev.data',
+  frameworkUrl: '/unity/Build/v1.3.1-dev.framework.js',
+  codeUrl: '/unity/Build/v1.3.1-dev.wasm',
   streamingAssetsUrl: '/unity/StreamingAssets',
   companyName: '잘못온치킨',
   productName: '전기톱키우기',
-  productVersion: '1.3-dev',
+  productVersion: '1.3.1-dev',
 };
 
-const UNITY_LOADER_SRC = '/unity/Build/v1.3-dev.loader.js';
+const UNITY_LOADER_SRC = '/unity/Build/v1.3.1-dev.loader.js';
 
 const UnityCanvas = ({ splashImageUrl, splashImageAlt }: UnityCanvasProps) => {
   const [phase, setPhase] = useState<LoadingPhase>('idle');
