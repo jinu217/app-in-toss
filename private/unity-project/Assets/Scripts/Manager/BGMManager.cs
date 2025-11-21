@@ -13,7 +13,6 @@ public class BGMManager : MonoBehaviour
 
     private string currentScene = "";
     private AudioClip currentClip = null;
-    private float volumeBeforeMute = 0f;
     private bool isMuted = false;
 
     private void Awake()
@@ -144,7 +143,6 @@ public class BGMManager : MonoBehaviour
     {
         if (audioSource != null && !isMuted)
         {
-            volumeBeforeMute = audioSource.volume;
             audioSource.volume = 0f;
             isMuted = true;
         }
@@ -154,7 +152,6 @@ public class BGMManager : MonoBehaviour
     {
         if (audioSource != null && isMuted)
         {
-            // Restore to the volume field (which may have been updated while muted)
             audioSource.volume = volume;
             isMuted = false;
         }
