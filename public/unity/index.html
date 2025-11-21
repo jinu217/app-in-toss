@@ -9,18 +9,19 @@
     #unity-canvas { width:100%; height:100%; display:block; }
   </style>
 
-  <!-- 🔌 HAPTIC BRIDGE -->
+  <!-- 🔌 HAPTIC BRIDGE: 큐 기반 처리 (연속 클릭 시 누락 최소화) -->
   <script>
   (function(){
-    const MODE = 'queue';
-    const GAP_MS = 120;
-    const PULSE_MS = 50;
-    const MAX_QUEUE = 20;
+    // 🧩 조정 가능한 파라미터
+    const MODE       = 'queue';   // 'queue' = 모두 재생, 'coalesce' = 근접 이벤트 합치기
+    const GAP_MS     = 120;       // 최소 간격(ms)
+    const PULSE_MS   = 50;        // 웹 폴백 진동 길이(ms)
+    const MAX_QUEUE  = 20;        // 큐 상한
 
-    let q = 0;
-    let pumping = false;
-    let lastAt = 0;
-    let visible = true;
+    let q = 0;                   // 대기 작업 수
+    let pumping = false;         // 펌프 동작 중 여부
+    let lastAt = 0;              // 마지막 진동 시각
+    let visible = true;          // 페이지가 활성 상태인지
 
     document.addEventListener('visibilitychange', () => {
       visible = !document.hidden;
@@ -29,12 +30,12 @@
     async function playOnce(type){
       const sdk = window.generateHapticFeedback || window.AppsInToss?.generateHapticFeedback;
       if (typeof sdk === 'function') {
-        try { await sdk({ type: type || 'tickWeak' }); } catch(e){}
+        try { await sdk({ type: type || 'tickWeak' }); } catch(e){ /* 무시 */ }
         return;
       }
       if (navigator.vibrate) {
-        navigator.vibrate(0);
-        navigator.vibrate(PULSE_MS);
+        navigator.vibrate(0);          // 재시작 보장
+        navigator.vibrate(PULSE_MS);   // 한 번만 짧게
       }
     }
 
@@ -44,6 +45,7 @@
 
       const loop = () => {
         if (!visible) { pumping = false; return; }
+
         if (MODE === 'queue' && q <= 0) { pumping = false; return; }
 
         const now = Date.now();
@@ -52,6 +54,7 @@
 
         setTimeout(async () => {
           if (MODE === 'queue') { if (q <= 0) { pumping = false; return; } q--; }
+          if (MODE === 'coalesce' && (Date.now() - lastAt) < GAP_MS) { requestAnimationFrame(loop); return; }
 
           await playOnce(type);
           lastAt = Date.now();
@@ -62,8 +65,11 @@
       requestAnimationFrame(loop);
     }
 
+    // Unity(.jslib) → 여기로 호출됨
     window.AppsInToss_generateHaptic = function(type){
-      if (MODE === 'queue') {
+      if (MODE === 'coalesce') {
+        if (Date.now() - lastAt < GAP_MS) return; // 근접 이벤트는 무시
+      } else {
         if (q < MAX_QUEUE) q++;
       }
       pump(type);
@@ -71,41 +77,23 @@
   })();
   </script>
 
-  <!-- Unity Loader -->
+  <!-- Unity 로더 -->
   <script src="Build/unity.loader.js"></script>
-
-  <!-- 🔇 iOS BACKGROUND AUDIO FIX -->
-  <script>
-    document.addEventListener("visibilitychange", () => {
-      if (!window.unityInstance) return;
-
-      if (document.hidden) {
-        unityInstance.SendMessage("AudioManager", "OnAppPaused");
-      } else {
-        unityInstance.SendMessage("AudioManager", "OnAppResumed");
-      }
-    });
-  </script>
-
 </head>
 
 <body>
   <canvas id="unity-canvas"></canvas>
-
   <script>
-    document.addEventListener("visibilitychange", () => {
-    if (!window.unityInstance) return;
-
-    if (document.hidden) 
-    {
-      unityInstance.SendMessage("BGMManager", "OnAppPaused");
-    } 
-    else 
-    {
-      unityInstance.SendMessage("BGMManager", "OnAppResumed");
-    }
-  });
+    createUnityInstance(document.querySelector("#unity-canvas"), {
+      dataUrl: "Build/unity.data",
+      frameworkUrl: "Build/unity.framework.js",
+      codeUrl: "Build/unity.wasm",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: "잘못온치킨",
+      productName: "전기톱 키우기",
+      productVersion: "1.3-dev",
+      showBanner: (msg, type)=>console.log(msg)
+    });
   </script>
-
 </body>
 </html>
