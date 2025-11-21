@@ -133,8 +133,10 @@ public class BGMManager : MonoBehaviour
     public void SetVolume(float value)
     {
         volume = Mathf.Clamp01(value);
-        if (audioSource != null)
+        if (audioSource != null && !isMuted)
+        {
             audioSource.volume = volume;
+        }
     }
 
     // Methods for background audio control
@@ -152,7 +154,8 @@ public class BGMManager : MonoBehaviour
     {
         if (audioSource != null && isMuted)
         {
-            audioSource.volume = volumeBeforeMute;
+            // Restore to the volume field (which may have been updated while muted)
+            audioSource.volume = volume;
             isMuted = false;
         }
     }
