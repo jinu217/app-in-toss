@@ -13,9 +13,7 @@ public class BGMManager : MonoBehaviour
 
     private string currentScene = "";
     private AudioClip currentClip = null;
-
-    private float prevTimeScale = 1f;
-    private bool isPausedExternally = false;
+    private bool isMuted = false;
 
     private void Awake()
     {
@@ -31,7 +29,9 @@ public class BGMManager : MonoBehaviour
         }
 
         if (audioSource == null)
+        {
             audioSource = gameObject.AddComponent<AudioSource>();
+        }
 
         audioSource.playOnAwake = false;
         audioSource.loop = true;
@@ -40,11 +40,21 @@ public class BGMManager : MonoBehaviour
 
     private void Start()
     {
+        if (PlayerPrefs.GetInt("", 1) == 0)
+        {
+            //SetVolume(0f);
+        }
+        SceneManager.sceneLoaded += OnSceneLoaded;
+        StartCoroutine(DelayedInit());
+    }
+    
+    public void BGStart()
+    {
         SceneManager.sceneLoaded += OnSceneLoaded;
         StartCoroutine(DelayedInit());
     }
 
-    private IEnumerator DelayedInit()
+    public IEnumerator DelayedInit()
     {
         yield return null;
         PlayBGMForScene(SceneManager.GetActiveScene().name);
@@ -72,11 +82,14 @@ public class BGMManager : MonoBehaviour
         currentScene = sceneName;
 
         AudioClip nextClip = null;
-
         if (sceneName == "StartingScene" || sceneName == "StoreScene" || sceneName == "Store")
+        {
             nextClip = mainBGM;
+        }
         else if (sceneName == "Game")
+        {
             nextClip = gameBGM;
+        }
 
         if (nextClip == null)
         {
@@ -85,14 +98,12 @@ public class BGMManager : MonoBehaviour
         }
 
         if (currentClip == nextClip) return;
-
         StartCoroutine(FadeAndSwitchBGM(nextClip));
     }
 
     private IEnumerator FadeAndSwitchBGM(AudioClip newClip)
     {
         float startVolume = audioSource.volume;
-
         for (float t = 0; t < fadeTime; t += Time.deltaTime)
         {
             audioSource.volume = Mathf.Lerp(startVolume, 0f, t / fadeTime);
@@ -121,34 +132,28 @@ public class BGMManager : MonoBehaviour
     public void SetVolume(float value)
     {
         volume = Mathf.Clamp01(value);
-        if (audioSource != null)
+        if (audioSource != null && !isMuted)
+        {
             audioSource.volume = volume;
+        }
     }
 
-    // ================================================
-    //   ⭐ Android (AOS) + iOS + PC 공통 Pause/Resume
-    // ================================================
-    public void OnAppPaused()
+    // Methods for background audio control
+    public void MuteAudio()
     {
-        if (isPausedExternally) return;
-
-        isPausedExternally = true;
-        prevTimeScale = Time.timeScale;
-
-        Time.timeScale = 0f;
-
-        if (audioSource != null)
-            audioSource.Pause();
+        if (audioSource != null && !isMuted)
+        {
+            audioSource.volume = 0f;
+            isMuted = true;
+        }
     }
 
-    public void OnAppResumed()
+    public void UnmuteAudio()
     {
-        if (!isPausedExternally) return;
-
-        isPausedExternally = false;
-        Time.timeScale = prevTimeScale;
-
-        if (audioSource != null)
-            audioSource.UnPause();
+        if (audioSource != null && isMuted)
+        {
+            audioSource.volume = volume;
+            isMuted = false;
+        }
     }
 }

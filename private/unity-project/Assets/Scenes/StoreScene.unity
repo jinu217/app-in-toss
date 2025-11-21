@@ -3178,7 +3178,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 33669047}
   m_Direction: 2
   m_Value: 1
-  m_Size: 0.49527904
+  m_Size: 0.49527913
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -3770,7 +3770,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -103, y: -99}
+  m_AnchoredPosition: {x: -90, y: -320}
   m_SizeDelta: {x: 25, y: 25}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1429929970
@@ -4891,7 +4891,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2726910891203647086, guid: d6eedbc92b036fa40b4a4b7c69ac3348, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -85.05005
+      value: -200
       objectReference: {fileID: 0}
     - target: {fileID: 2726910891203647086, guid: d6eedbc92b036fa40b4a4b7c69ac3348, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x

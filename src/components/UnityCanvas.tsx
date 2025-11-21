@@ -28,13 +28,17 @@ type UnityInstanceConfig = {
   productVersion: string;
 };
 
+type UnityInstance = {
+  SendMessage: (objectName: string, methodName: string, value?: string | number) => void;
+};
+
 declare global {
   interface Window {
     createUnityInstance?: (
       canvas: HTMLCanvasElement,
       config: UnityInstanceConfig,
       onProgress?: (progress: number) => void,
-    ) => Promise<unknown>;
+    ) => Promise<UnityInstance>;
     generateHapticFeedback?: typeof generateHapticFeedback;
     submitGameCenterLeaderBoardScore?: typeof submitGameCenterLeaderBoardScore;
     openGameCenterLeaderboard?: typeof openGameCenterLeaderboard;
@@ -43,22 +47,23 @@ declare global {
 }
 
 const unityConfig: UnityInstanceConfig = {
-  dataUrl: '/unity/Build/v1.3-dev.data',
-  frameworkUrl: '/unity/Build/v1.3-dev.framework.js',
-  codeUrl: '/unity/Build/v1.3-dev.wasm',
+  dataUrl: '/unity/Build/v1.3.1-dev.data',
+  frameworkUrl: '/unity/Build/v1.3.1-dev.framework.js',
+  codeUrl: '/unity/Build/v1.3.1-dev.wasm',
   streamingAssetsUrl: '/unity/StreamingAssets',
   companyName: '잘못온치킨',
   productName: '전기톱키우기',
-  productVersion: '1.3-dev',
+  productVersion: '1.3.1-dev',
 };
 
-const UNITY_LOADER_SRC = '/unity/Build/v1.3-dev.loader.js';
+const UNITY_LOADER_SRC = '/unity/Build/v1.3.1-dev.loader.js';
 
 const UnityCanvas = ({ splashImageUrl, splashImageAlt }: UnityCanvasProps) => {
   const [phase, setPhase] = useState<LoadingPhase>('idle');
   const [progress, setProgress] = useState(0);
   const [retryToken, setRetryToken] = useState(0);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [unityInstance, setUnityInstance] = useState<UnityInstance | null>(null);
 
   const resolvedSplashImage = useMemo(() => {
     return splashImageUrl ?? import.meta.env.VITE_SPLASH_IMAGE_URL ?? defaultSplash;
@@ -73,6 +78,31 @@ const UnityCanvas = ({ splashImageUrl, splashImageAlt }: UnityCanvasProps) => {
     setErrorMessage(null);
     setRetryToken((value) => value + 1);
   }, []);
+
+  // Background audio control: Mute audio when page goes to background
+  useEffect(() => {
+    if (!unityInstance) return;
+
+    const handleVisibilityChange = () => {
+      try {
+        if (document.hidden) {
+          // Page is in background - mute audio
+          unityInstance.SendMessage('BGMManager', 'MuteAudio');
+        } else {
+          // Page is in foreground - unmute audio
+          unityInstance.SendMessage('BGMManager', 'UnmuteAudio');
+        }
+      } catch (error) {
+        console.warn('Failed to control background audio:', error);
+      }
+    };
+
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
+    return () => {
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+    };
+  }, [unityInstance]);
 
   useEffect(() => {
     window.generateHapticFeedback = generateHapticFeedback;
@@ -143,8 +173,9 @@ const UnityCanvas = ({ splashImageUrl, splashImageAlt }: UnityCanvasProps) => {
 
       window
         .createUnityInstance(canvas, unityConfig, handleUnityProgress)
-        .then(() => {
+        .then((instance) => {
           if (isCancelled) return;
+          setUnityInstance(instance);
           setProgress(1);
           setPhase('ready');
         })
