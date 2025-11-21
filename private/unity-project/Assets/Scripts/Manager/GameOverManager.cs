@@ -13,6 +13,7 @@ public class GameOverManager : MonoBehaviour
 
     [Header("UI Components")]
     public GameObject gameOverPanel;   // 전체 패널
+    //public GameObject RewardButtonGO;
     public Image blackBackground;      // 어두운 배경
     public TextMeshProUGUI scoreText;
     public TextMeshProUGUI goldText;
@@ -28,6 +29,7 @@ public class GameOverManager : MonoBehaviour
     int score;
     int gold;
     public static int rewardgold;
+    //bool isRewardOn = false;
 
     void Awake()
     {
@@ -43,8 +45,16 @@ public class GameOverManager : MonoBehaviour
         score = 0;
         gold  = 0;
         rewardgold = 0;
+        //isRewardOn = true;
     }
 
+    // void Update()
+    // {
+    //     if (isRewardOn == false)
+    //     {
+    //         RewardButtonGO.SetActive(false);
+    //     }
+    // }
     void PlayClickSoundAnd(System.Action action)
     {
         if (audioSource != null && clickSound != null)
@@ -59,6 +69,7 @@ public class GameOverManager : MonoBehaviour
         {
             GoogleAdsManager.Instance.ShowAds();
         }
+        //isRewardOn = false;
     }
     
     public void TriggerGameOver()

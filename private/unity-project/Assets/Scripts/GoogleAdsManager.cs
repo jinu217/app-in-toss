@@ -251,6 +251,7 @@ public class GoogleAdsManager : MonoBehaviour
     private void HandleUserEarnedReward()
     {
         Debug.Log("[AdMob] Giving reward to player");
+        Time.timeScale = 1f;
         GameManager.Instance.AddInGameCoin(GameOverManager.rewardgold);
         GameManager.Instance.LoadSceneAsyncWithDelay("StartingScene");
     }
