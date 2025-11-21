@@ -134,4 +134,17 @@ public class BGMManager : MonoBehaviour
         if (audioSource != null)
             audioSource.volume = volume;
     }
+
+    // Methods for background audio control
+    public void MuteAudio()
+    {
+        if (audioSource != null)
+            audioSource.volume = 0f;
+    }
+
+    public void UnmuteAudio()
+    {
+        if (audioSource != null)
+            audioSource.volume = volume;
+    }
 }

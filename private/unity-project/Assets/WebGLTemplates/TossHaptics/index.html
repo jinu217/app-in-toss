@@ -84,6 +84,9 @@
 <body>
   <canvas id="unity-canvas"></canvas>
   <script>
+    // Store Unity instance globally for background audio control
+    let unityInstance = null;
+
     createUnityInstance(document.querySelector("#unity-canvas"), {
       dataUrl: "Build/{{{ DATA_FILENAME }}}",
       frameworkUrl: "Build/{{{ FRAMEWORK_FILENAME }}}",
@@ -93,6 +96,21 @@
       productName: "{{{ PRODUCT_NAME }}}",
       productVersion: "{{{ PRODUCT_VERSION }}}",
       showBanner: (msg, type)=>console.log(msg)
+    }).then((instance) => {
+      unityInstance = instance;
+    });
+
+    // Background audio control: Mute audio when page goes to background
+    document.addEventListener('visibilitychange', () => {
+      if (!unityInstance) return;
+
+      if (document.hidden) {
+        // Page is in background - mute audio
+        unityInstance.SendMessage('BGMManager', 'MuteAudio');
+      } else {
+        // Page is in foreground - unmute audio
+        unityInstance.SendMessage('BGMManager', 'UnmuteAudio');
+      }
     });
   </script>
 </body>
