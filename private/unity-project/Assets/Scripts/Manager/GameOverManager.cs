@@ -113,7 +113,7 @@ public class GameOverManager : MonoBehaviour
         }
 
         if (scoreText) scoreText.text = $"{finalScore}";
-        if (goldText)  goldText.text  = $"얻은코인 : {finalGold}";
+        if (goldText)  goldText.text  = $"얻은골드 : {finalGold}";
 
         // 효과음
         if (audioSource != null && gameOverSound != null)
