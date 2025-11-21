@@ -13,6 +13,7 @@ public class BGMManager : MonoBehaviour
 
     private string currentScene = "";
     private AudioClip currentClip = null;
+    private bool isMuted = false;
 
     private void Awake()
     {
@@ -131,7 +132,28 @@ public class BGMManager : MonoBehaviour
     public void SetVolume(float value)
     {
         volume = Mathf.Clamp01(value);
-        if (audioSource != null)
+        if (audioSource != null && !isMuted)
+        {
             audioSource.volume = volume;
+        }
+    }
+
+    // Methods for background audio control
+    public void MuteAudio()
+    {
+        if (audioSource != null && !isMuted)
+        {
+            audioSource.volume = 0f;
+            isMuted = true;
+        }
+    }
+
+    public void UnmuteAudio()
+    {
+        if (audioSource != null && isMuted)
+        {
+            audioSource.volume = volume;
+            isMuted = false;
+        }
     }
 }
