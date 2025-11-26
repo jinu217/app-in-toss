@@ -6,7 +6,7 @@ import {
   openGameCenterLeaderboard,
   GoogleAdMob,
 } from '@apps-in-toss/web-framework';
-
+import { useUnityAudioVisibility } from './useUnityAudioVisiblity';
 import LoadingOverlay, { type LoadingPhase } from './LoadingOverlay';
 import defaultSplash from '../assets/splash-default.svg';
 import './UnityCanvas.css';
@@ -43,6 +43,9 @@ declare global {
     submitGameCenterLeaderBoardScore?: typeof submitGameCenterLeaderBoardScore;
     openGameCenterLeaderboard?: typeof openGameCenterLeaderboard;
     GoogleAdMob?: typeof GoogleAdMob;
+    WEBAudio?: {
+      audioContext?: AudioContext;
+    };
   }
 }
 
@@ -63,8 +66,7 @@ const UnityCanvas = ({ splashImageUrl, splashImageAlt }: UnityCanvasProps) => {
   const [progress, setProgress] = useState(0);
   const [retryToken, setRetryToken] = useState(0);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [unityInstance, setUnityInstance] = useState<UnityInstance | null>(null);
-
+  useUnityAudioVisibility();
   const resolvedSplashImage = useMemo(() => {
     return splashImageUrl ?? import.meta.env.VITE_SPLASH_IMAGE_URL ?? defaultSplash;
   }, [splashImageUrl]);
@@ -79,30 +81,6 @@ const UnityCanvas = ({ splashImageUrl, splashImageAlt }: UnityCanvasProps) => {
     setRetryToken((value) => value + 1);
   }, []);
 
-  // Background audio control: Mute audio when page goes to background
-  useEffect(() => {
-    if (!unityInstance) return;
-
-    const handleVisibilityChange = () => {
-      try {
-        if (document.hidden) {
-          // Page is in background - mute audio
-          unityInstance.SendMessage('BGMManager', 'MuteAudio');
-        } else {
-          // Page is in foreground - unmute audio
-          unityInstance.SendMessage('BGMManager', 'UnmuteAudio');
-        }
-      } catch (error) {
-        console.warn('Failed to control background audio:', error);
-      }
-    };
-
-    document.addEventListener('visibilitychange', handleVisibilityChange);
-
-    return () => {
-      document.removeEventListener('visibilitychange', handleVisibilityChange);
-    };
-  }, [unityInstance]);
 
   useEffect(() => {
     window.generateHapticFeedback = generateHapticFeedback;
@@ -173,9 +151,8 @@ const UnityCanvas = ({ splashImageUrl, splashImageAlt }: UnityCanvasProps) => {
 
       window
         .createUnityInstance(canvas, unityConfig, handleUnityProgress)
-        .then((instance) => {
+        .then(() => {
           if (isCancelled) return;
-          setUnityInstance(instance);
           setProgress(1);
           setPhase('ready');
         })
