@@ -3,9 +3,23 @@ using System;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SocialPlatforms;
+using System.Runtime.InteropServices;
 
 public class GameManager : Singleton<GameManager>
 {
+#if UNITY_WEBGL && !UNITY_EDITOR
+    [DllImport("__Internal")] private static extern void AIT_StartObserveVisibility(string goPtr, string methodPtr);
+
+    [Serializable]
+    private sealed class VisibilityPayload
+    {
+        public string state;
+        public string eventType;
+        public bool hidden;
+        public long ts;
+    }
+#endif
+
     protected override bool useDontDestroyOnLoad
     {
         get { return true; }
@@ -146,6 +160,7 @@ public class GameManager : Singleton<GameManager>
 
     int coinMultiplier = 1;
     int scoreMultiplier = 1;
+    private float _originTimeScale = 1f;
 
     override public void Awake()
     {
@@ -156,6 +171,74 @@ public class GameManager : Singleton<GameManager>
 
     }
 
+    private void Start()
+    {
+#if UNITY_WEBGL && !UNITY_EDITOR
+        try
+        {
+            AIT_StartObserveVisibility(gameObject.name, nameof(HandleVisibilityChange));
+            Debug.Log("[SystemManager] Visibility observer registered for WebGL background audio.");
+        }
+        catch (Exception ex)
+        {
+            Debug.LogWarning($"[SystemManager] Failed to start visibility observer: {ex.Message}");
+        }
+#endif
+    }
+    // C# 코드
+    public void OnFocus(bool isFocus)
+    {
+        Debug.Log($"[SystemManager] OnFocus({isFocus})");
+
+        if (isFocus) // Foreground
+        {
+            // 사운드 Resume
+            AudioListener.pause = false;
+
+            // 게임 Resume
+            Time.timeScale = _originTimeScale;
+
+        }
+        else // Background
+        {
+            // 사운드 Pause
+            AudioListener.pause = true;
+
+            // 게임 Pause
+            _originTimeScale = Time.timeScale;
+            Time.timeScale = 0;
+
+        }
+    }
+
+#if UNITY_WEBGL && !UNITY_EDITOR
+    public void HandleVisibilityChange(string payloadJson)
+    {
+        if (string.IsNullOrEmpty(payloadJson))
+        {
+            return;
+        }
+
+        try
+        {
+            var payload = JsonUtility.FromJson<VisibilityPayload>(payloadJson);
+            if (payload == null)
+            {
+                return;
+            }
+
+            Debug.Log($"[SystemManager] Visibility payload => state: {payload.state}, hidden: {payload.hidden}, eventType: {payload.eventType}, ts: {payload.ts}");
+
+            // true when tab is visible/foreground
+            var isFocus = !payload.hidden;
+            OnFocus(isFocus);
+        }
+        catch (Exception ex)
+        {
+            Debug.LogWarning($"[SystemManager] Failed to parse visibility payload: {ex.Message}\n{payloadJson}");
+        }
+    }
+#endif
     void Update()
     {
 #if UNITY_EDITOR
@@ -235,7 +318,7 @@ public class GameManager : Singleton<GameManager>
         //if (gameState == GameState.Playing && sceneName != "Game") 일단 주석처리. 큰 차이는 없을듯.
         // 게임 종료시에 한꺼번에 전체 골드에 반영하고 playerprefs로 저장함.
         AddCoin(inGameCoin);
-        
+
 
         if (sceneName == "StartingScene")
         {
@@ -266,7 +349,7 @@ public class GameManager : Singleton<GameManager>
         {
             timer += Time.deltaTime;
             Debug.Log("Loading... " + timer);
-            
+
             yield return null;
         }
         asyncOp.allowSceneActivation = true;
