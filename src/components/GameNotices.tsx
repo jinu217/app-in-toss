@@ -9,6 +9,16 @@ type Notice = {
   publishedAt: string;
 };
 
+type NoticeDetail = {
+  id: string;
+  title: string;
+  authorName: string;
+  content: string;
+  mediaUrls: string[];
+  createdAt: string;
+  publishedAt: string;
+};
+
 type NoticesResponse = {
   notices: Notice[];
   pagination: {
@@ -33,6 +43,10 @@ const GameNotices = memo<GameNoticesProps>(({ isOpen, onClose }) => {
   const [totalPages, setTotalPages] = useState(1);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [selectedNoticeId, setSelectedNoticeId] = useState<string | null>(null);
+  const [noticeDetail, setNoticeDetail] = useState<NoticeDetail | null>(null);
+  const [isDetailLoading, setIsDetailLoading] = useState(false);
+  const [detailError, setDetailError] = useState<string | null>(null);
 
   const fetchNotices = useCallback(async (pageNum: number) => {
     setIsLoading(true);
@@ -49,6 +63,23 @@ const GameNotices = memo<GameNoticesProps>(({ isOpen, onClose }) => {
       setError(err instanceof Error ? err.message : '알 수 없는 오류가 발생했어요.');
     } finally {
       setIsLoading(false);
+    }
+  }, []);
+
+  const fetchNoticeDetail = useCallback(async (noticeId: string) => {
+    setIsDetailLoading(true);
+    setDetailError(null);
+    try {
+      const response = await fetch(`${NOTICES_API_URL}/${noticeId}`);
+      if (!response.ok) {
+        throw new Error('공지사항 상세 내용을 불러오는데 실패했어요.');
+      }
+      const data: NoticeDetail = await response.json();
+      setNoticeDetail(data);
+    } catch (err) {
+      setDetailError(err instanceof Error ? err.message : '알 수 없는 오류가 발생했어요.');
+    } finally {
+      setIsDetailLoading(false);
     }
   }, []);
 
@@ -70,6 +101,17 @@ const GameNotices = memo<GameNoticesProps>(({ isOpen, onClose }) => {
     }
   }, [page, totalPages]);
 
+  const handleNoticeClick = useCallback((noticeId: string) => {
+    setSelectedNoticeId(noticeId);
+    fetchNoticeDetail(noticeId);
+  }, [fetchNoticeDetail]);
+
+  const handleBackToList = useCallback(() => {
+    setSelectedNoticeId(null);
+    setNoticeDetail(null);
+    setDetailError(null);
+  }, []);
+
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
     return date.toLocaleDateString('ko-KR', {
@@ -87,34 +129,67 @@ const GameNotices = memo<GameNoticesProps>(({ isOpen, onClose }) => {
     <div className="game-notices-overlay" onClick={onClose}>
       <div className="game-notices-modal" onClick={(e) => e.stopPropagation()}>
         <div className="game-notices-header">
-          <h2 className="game-notices-title">공지사항</h2>
+          {selectedNoticeId ? (
+            <button className="game-notices-back" onClick={handleBackToList} aria-label="뒤로">
+              ←
+            </button>
+          ) : null}
+          <h2 className="game-notices-title">
+            {selectedNoticeId && noticeDetail ? noticeDetail.title : '공지사항'}
+          </h2>
           <button className="game-notices-close" onClick={onClose} aria-label="닫기">
             ✕
           </button>
         </div>
 
         <div className="game-notices-content">
-          {isLoading && <p className="game-notices-loading">불러오는 중...</p>}
-          {error && <p className="game-notices-error">{error}</p>}
-          {!isLoading && !error && notices.length === 0 && (
-            <p className="game-notices-empty">공지사항이 없어요.</p>
-          )}
-          {!isLoading && !error && notices.length > 0 && (
-            <ul className="game-notices-list">
-              {notices.map((notice) => (
-                <li key={notice.id} className="game-notices-item">
-                  <p className="game-notices-item-title">{notice.title}</p>
-                  <div className="game-notices-item-meta">
-                    <span className="game-notices-item-author">{notice.authorName}</span>
-                    <span className="game-notices-item-date">{formatDate(notice.createdAt)}</span>
+          {selectedNoticeId ? (
+            <>
+              {isDetailLoading && <p className="game-notices-loading">불러오는 중...</p>}
+              {detailError && <p className="game-notices-error">{detailError}</p>}
+              {!isDetailLoading && !detailError && noticeDetail && (
+                <div className="game-notices-detail">
+                  <div className="game-notices-detail-meta">
+                    <span className="game-notices-item-author">{noticeDetail.authorName}</span>
+                    <span className="game-notices-item-date">{formatDate(noticeDetail.createdAt)}</span>
                   </div>
-                </li>
-              ))}
-            </ul>
+                  {/* Content is HTML from trusted internal API - sanitization handled server-side */}
+                  <div 
+                    className="game-notices-detail-content"
+                    dangerouslySetInnerHTML={{ __html: noticeDetail.content }}
+                  />
+                </div>
+              )}
+            </>
+          ) : (
+            <>
+              {isLoading && <p className="game-notices-loading">불러오는 중...</p>}
+              {error && <p className="game-notices-error">{error}</p>}
+              {!isLoading && !error && notices.length === 0 && (
+                <p className="game-notices-empty">공지사항이 없어요.</p>
+              )}
+              {!isLoading && !error && notices.length > 0 && (
+                <ul className="game-notices-list">
+                  {notices.map((notice) => (
+                    <li 
+                      key={notice.id} 
+                      className="game-notices-item"
+                      onClick={() => handleNoticeClick(notice.id)}
+                    >
+                      <p className="game-notices-item-title">{notice.title}</p>
+                      <div className="game-notices-item-meta">
+                        <span className="game-notices-item-author">{notice.authorName}</span>
+                        <span className="game-notices-item-date">{formatDate(notice.createdAt)}</span>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </>
           )}
         </div>
 
-        {totalPages > 1 && (
+        {!selectedNoticeId && totalPages > 1 && (
           <div className="game-notices-pagination">
             <button
               className="game-notices-page-btn"
