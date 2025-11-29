@@ -50,6 +50,13 @@ const GameNotices = memo<GameNoticesProps>(({ isOpen, onClose }) => {
   const [viewerImageUrl, setViewerImageUrl] = useState<string | null>(null);
   const contentRef = useRef<HTMLDivElement>(null);
 
+  // Reset state to list view (used when closing notice popup or image viewer by clicking empty space)
+  const resetToListView = useCallback(() => {
+    setSelectedNoticeId(null);
+    setNoticeDetail(null);
+    setDetailError(null);
+  }, []);
+
   const fetchNotices = useCallback(async (pageNum: number) => {
     setIsLoading(true);
     setError(null);
@@ -109,10 +116,8 @@ const GameNotices = memo<GameNoticesProps>(({ isOpen, onClose }) => {
   }, [fetchNoticeDetail]);
 
   const handleBackToList = useCallback(() => {
-    setSelectedNoticeId(null);
-    setNoticeDetail(null);
-    setDetailError(null);
-  }, []);
+    resetToListView();
+  }, [resetToListView]);
 
   const handleImageClick = useCallback((imageUrl: string) => {
     setViewerImageUrl(imageUrl);
@@ -121,11 +126,15 @@ const GameNotices = memo<GameNoticesProps>(({ isOpen, onClose }) => {
   const handleCloseImageViewer = useCallback(() => {
     setViewerImageUrl(null);
     // User requirement: Reset notice popup to list view when closing image viewer by clicking empty space
-    // This allows users to see a fresh list of notices after viewing an image
-    setSelectedNoticeId(null);
-    setNoticeDetail(null);
-    setDetailError(null);
-  }, []);
+    resetToListView();
+  }, [resetToListView]);
+
+  // Handle closing the notice popup by clicking empty space (overlay)
+  const handleOverlayClick = useCallback(() => {
+    // Reset to list view before closing so next open shows the list
+    resetToListView();
+    onClose();
+  }, [resetToListView, onClose]);
 
   useEffect(() => {
     if (!contentRef.current || !noticeDetail) return;
@@ -179,7 +188,7 @@ const GameNotices = memo<GameNoticesProps>(({ isOpen, onClose }) => {
   }
 
   return (
-    <div className="game-notices-overlay" onClick={onClose}>
+    <div className="game-notices-overlay" onClick={handleOverlayClick}>
       <div className="game-notices-modal" onClick={(e) => e.stopPropagation()}>
         <div className="game-notices-header">
           {selectedNoticeId ? (

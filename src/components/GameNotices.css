@@ -218,6 +218,8 @@
   background: rgba(0, 0, 0, 0.95);
   z-index: 200;
   cursor: zoom-out;
+  /* Prevent browser zoom on touch devices - only allow image-specific zoom */
+  touch-action: none;
 }
 
 .game-notices-image-viewer-close {
@@ -250,4 +252,6 @@
   object-fit: contain;
   border-radius: 8px;
   cursor: default;
+  /* Allow pinch-to-zoom only on the image itself */
+  touch-action: pinch-zoom;
 }
