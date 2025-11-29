@@ -127,8 +127,8 @@ const GameNotices = memo<GameNoticesProps>(({ isOpen, onClose }) => {
 
     const images = contentRef.current.querySelectorAll('img');
     const handleClick = (e: Event) => {
-      const target = e.target as HTMLImageElement;
-      if (target.src) {
+      const target = e.target;
+      if (target instanceof HTMLImageElement && target.src) {
         handleImageClick(target.src);
       }
     };
@@ -144,6 +144,21 @@ const GameNotices = memo<GameNoticesProps>(({ isOpen, onClose }) => {
       });
     };
   }, [noticeDetail, handleImageClick]);
+
+  useEffect(() => {
+    if (!viewerImageUrl) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        handleCloseImageViewer();
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [viewerImageUrl, handleCloseImageViewer]);
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
