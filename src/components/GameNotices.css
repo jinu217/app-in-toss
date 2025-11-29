@@ -208,3 +208,45 @@
   color: #60a5fa;
   text-decoration: underline;
 }
+
+.game-notices-image-viewer {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.95);
+  z-index: 200;
+  cursor: zoom-out;
+}
+
+.game-notices-image-viewer-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(71, 85, 105, 0.6);
+  border: none;
+  border-radius: 50%;
+  color: #f8fafc;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: background 160ms ease;
+  z-index: 201;
+}
+
+.game-notices-image-viewer-close:hover {
+  background: rgba(71, 85, 105, 0.8);
+}
+
+.game-notices-image-viewer-img {
+  max-width: 90vw;
+  max-height: 90vh;
+  object-fit: contain;
+  border-radius: 8px;
+  cursor: default;
+}
