@@ -48,7 +48,10 @@ const GameNotices = memo<GameNoticesProps>(({ isOpen, onClose }) => {
   const [isDetailLoading, setIsDetailLoading] = useState(false);
   const [detailError, setDetailError] = useState<string | null>(null);
   const [viewerImageUrl, setViewerImageUrl] = useState<string | null>(null);
+  const [imageScale, setImageScale] = useState(1);
   const contentRef = useRef<HTMLDivElement>(null);
+  const imageRef = useRef<HTMLImageElement>(null);
+  const lastTouchDistanceRef = useRef<number | null>(null);
 
   const fetchNotices = useCallback(async (pageNum: number) => {
     setIsLoading(true);
@@ -120,6 +123,47 @@ const GameNotices = memo<GameNoticesProps>(({ isOpen, onClose }) => {
 
   const handleCloseImageViewer = useCallback(() => {
     setViewerImageUrl(null);
+    setImageScale(1);
+    lastTouchDistanceRef.current = null;
+    // Reset notice detail state when closing image viewer by clicking empty space
+    setSelectedNoticeId(null);
+    setNoticeDetail(null);
+    setDetailError(null);
+  }, []);
+
+  // Handle overlay close - reset notice detail state when closing by clicking empty space
+  const handleOverlayClose = useCallback(() => {
+    setSelectedNoticeId(null);
+    setNoticeDetail(null);
+    setDetailError(null);
+    onClose();
+  }, [onClose]);
+
+  // Handle pinch-to-zoom for image viewer
+  const handleImageTouchStart = useCallback((e: React.TouchEvent) => {
+    if (e.touches.length === 2) {
+      e.preventDefault();
+      const touch1 = e.touches[0];
+      const touch2 = e.touches[1];
+      const distance = Math.hypot(touch2.clientX - touch1.clientX, touch2.clientY - touch1.clientY);
+      lastTouchDistanceRef.current = distance;
+    }
+  }, []);
+
+  const handleImageTouchMove = useCallback((e: React.TouchEvent) => {
+    if (e.touches.length === 2 && lastTouchDistanceRef.current !== null) {
+      e.preventDefault();
+      const touch1 = e.touches[0];
+      const touch2 = e.touches[1];
+      const distance = Math.hypot(touch2.clientX - touch1.clientX, touch2.clientY - touch1.clientY);
+      const scaleChange = distance / lastTouchDistanceRef.current;
+      setImageScale((prevScale) => Math.min(Math.max(prevScale * scaleChange, 0.5), 5));
+      lastTouchDistanceRef.current = distance;
+    }
+  }, []);
+
+  const handleImageTouchEnd = useCallback(() => {
+    lastTouchDistanceRef.current = null;
   }, []);
 
   useEffect(() => {
@@ -174,7 +218,7 @@ const GameNotices = memo<GameNoticesProps>(({ isOpen, onClose }) => {
   }
 
   return (
-    <div className="game-notices-overlay" onClick={onClose}>
+    <div className="game-notices-overlay" onClick={handleOverlayClose}>
       <div className="game-notices-modal" onClick={(e) => e.stopPropagation()}>
         <div className="game-notices-header">
           {selectedNoticeId ? (
@@ -267,10 +311,15 @@ const GameNotices = memo<GameNoticesProps>(({ isOpen, onClose }) => {
             ✕
           </button>
           <img 
+            ref={imageRef}
             src={viewerImageUrl} 
             alt="확대된 이미지" 
             className="game-notices-image-viewer-img"
+            style={{ transform: `scale(${imageScale})` }}
             onClick={(e) => e.stopPropagation()}
+            onTouchStart={handleImageTouchStart}
+            onTouchMove={handleImageTouchMove}
+            onTouchEnd={handleImageTouchEnd}
           />
         </div>
       )}
