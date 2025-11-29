@@ -136,8 +136,8 @@ const GameNotices = memo<GameNoticesProps>(({ isOpen, onClose }) => {
     isPanningRef.current = false;
   }, []);
 
-  // Handle overlay close - reset to list and page 1
-  const handleOverlayClose = useCallback(() => {
+  // Common reset function for closing the modal
+  const resetAndClose = useCallback(() => {
     setSelectedNoticeId(null);
     setNoticeDetail(null);
     setDetailError(null);
@@ -145,14 +145,11 @@ const GameNotices = memo<GameNoticesProps>(({ isOpen, onClose }) => {
     onClose();
   }, [onClose]);
 
+  // Handle overlay close - reset to list and page 1
+  const handleOverlayClose = resetAndClose;
+
   // Handle close button click - reset to list and page 1
-  const handleCloseButtonClick = useCallback(() => {
-    setSelectedNoticeId(null);
-    setNoticeDetail(null);
-    setDetailError(null);
-    setPage(1);
-    onClose();
-  }, [onClose]);
+  const handleCloseButtonClick = resetAndClose;
 
   // Handle pinch-to-zoom and pan for image viewer
   const handleImageTouchStart = useCallback((e: React.TouchEvent) => {
@@ -164,14 +161,14 @@ const GameNotices = memo<GameNoticesProps>(({ isOpen, onClose }) => {
       const distance = Math.hypot(touch2.clientX - touch1.clientX, touch2.clientY - touch1.clientY);
       lastTouchDistanceRef.current = distance;
       isPanningRef.current = false;
-    } else if (e.touches.length === 1) {
-      // Single touch pan start
+    } else if (e.touches.length === 1 && imageScale > 1) {
+      // Single touch pan start - only when zoomed in
       e.preventDefault();
       const touch = e.touches[0];
       lastTouchPositionRef.current = { x: touch.clientX, y: touch.clientY };
       isPanningRef.current = true;
     }
-  }, []);
+  }, [imageScale]);
 
   const handleImageTouchMove = useCallback((e: React.TouchEvent) => {
     if (e.touches.length === 2 && lastTouchDistanceRef.current !== null) {
@@ -184,18 +181,22 @@ const GameNotices = memo<GameNoticesProps>(({ isOpen, onClose }) => {
       setImageScale((prevScale) => Math.min(Math.max(prevScale * scaleChange, 0.5), 5));
       lastTouchDistanceRef.current = distance;
     } else if (e.touches.length === 1 && isPanningRef.current && lastTouchPositionRef.current !== null) {
-      // Single touch pan
+      // Single touch pan with boundary constraints
       e.preventDefault();
       const touch = e.touches[0];
       const deltaX = touch.clientX - lastTouchPositionRef.current.x;
       const deltaY = touch.clientY - lastTouchPositionRef.current.y;
+      
+      // Calculate max pan distance based on scale (allow panning proportional to zoom level)
+      const maxPan = Math.max(0, (imageScale - 1) * 300);
+      
       setImagePosition((prev) => ({
-        x: prev.x + deltaX,
-        y: prev.y + deltaY,
+        x: Math.max(-maxPan, Math.min(maxPan, prev.x + deltaX)),
+        y: Math.max(-maxPan, Math.min(maxPan, prev.y + deltaY)),
       }));
       lastTouchPositionRef.current = { x: touch.clientX, y: touch.clientY };
     }
-  }, []);
+  }, [imageScale]);
 
   const handleImageTouchEnd = useCallback(() => {
     lastTouchDistanceRef.current = null;
