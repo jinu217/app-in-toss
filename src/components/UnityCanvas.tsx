@@ -1,8 +1,44 @@
 // src/UnityCanvas.tsx
-import { useEffect } from 'react';
+import { useEffect, useState, useCallback } from 'react';
+import GameNotices from './GameNotices';
 
+declare global {
+  interface Window {
+    createUnityInstance: (
+      canvas: HTMLCanvasElement,
+      config: {
+        dataUrl: string;
+        frameworkUrl: string;
+        codeUrl: string;
+        streamingAssetsUrl: string;
+        companyName: string;
+        productName: string;
+        productVersion: string;
+      }
+    ) => Promise<unknown>;
+    showGameNotices?: () => void;
+  }
+}
 
 const UnityCanvas = () => {
+  const [isNoticesOpen, setIsNoticesOpen] = useState(false);
+
+  const handleShowNotices = useCallback(() => {
+    setIsNoticesOpen(true);
+  }, []);
+
+  const handleCloseNotices = useCallback(() => {
+    setIsNoticesOpen(false);
+  }, []);
+
+  useEffect(() => {
+    window.showGameNotices = handleShowNotices;
+
+    return () => {
+      delete window.showGameNotices;
+    };
+  }, [handleShowNotices]);
+
   useEffect(() => {
     const script = document.createElement('script');
     script.src = '/unity/Build/test.loader.js';
@@ -27,7 +63,7 @@ const UnityCanvas = () => {
           productName: 'MyGame',
           productVersion: '1.0',
         })
-        .catch((err: any) => {
+        .catch((err: unknown) => {
           console.error('Unity 인스턴스 생성 실패:', err);
         });
     };
@@ -43,7 +79,9 @@ const UnityCanvas = () => {
     <div
       id="unity-container"
       style={{ width: '100vw', height: '100vh', background: '#000' }}
-    ></div>
+    >
+      <GameNotices isOpen={isNoticesOpen} onClose={handleCloseNotices} />
+    </div>
   );
 };
 
