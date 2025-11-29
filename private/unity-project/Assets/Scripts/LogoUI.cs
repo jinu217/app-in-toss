@@ -1,10 +1,15 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Runtime.InteropServices;
 using UnityEngine;
 
 [DisallowMultipleComponent]
 public class UIPanelSmoothPop : MonoBehaviour
 {
+#if UNITY_WEBGL && !UNITY_EDITOR
+    [DllImport("__Internal")] private static extern void GameNotice_Show();
+#endif
+
     [Header("Target (없으면 자기 RectTransform)")]
     [SerializeField] private RectTransform target;
 
@@ -71,6 +76,10 @@ public class UIPanelSmoothPop : MonoBehaviour
             StopCoroutine(flow);
             flow = null;
         }
+
+#if UNITY_WEBGL && !UNITY_EDITOR
+        GameNotice_Show();
+#endif
     }
 
     private IEnumerator MainFlow()

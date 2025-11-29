@@ -8,6 +8,7 @@ import {
 } from '@apps-in-toss/web-framework';
 import { useUnityAudioVisibility } from './useUnityAudioVisiblity';
 import LoadingOverlay, { type LoadingPhase } from './LoadingOverlay';
+import GameNotices from './GameNotices';
 import defaultSplash from '../assets/splash-default.svg';
 import './UnityCanvas.css';
 
@@ -43,6 +44,7 @@ declare global {
     submitGameCenterLeaderBoardScore?: typeof submitGameCenterLeaderBoardScore;
     openGameCenterLeaderboard?: typeof openGameCenterLeaderboard;
     GoogleAdMob?: typeof GoogleAdMob;
+    showGameNotices?: () => void;
     WEBAudio?: {
       audioContext?: AudioContext;
     };
@@ -66,6 +68,7 @@ const UnityCanvas = ({ splashImageUrl, splashImageAlt }: UnityCanvasProps) => {
   const [progress, setProgress] = useState(0);
   const [retryToken, setRetryToken] = useState(0);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [isNoticesOpen, setIsNoticesOpen] = useState(false);
   useUnityAudioVisibility();
   const resolvedSplashImage = useMemo(() => {
     return splashImageUrl ?? import.meta.env.VITE_SPLASH_IMAGE_URL ?? defaultSplash;
@@ -81,20 +84,29 @@ const UnityCanvas = ({ splashImageUrl, splashImageAlt }: UnityCanvasProps) => {
     setRetryToken((value) => value + 1);
   }, []);
 
+  const handleShowNotices = useCallback(() => {
+    setIsNoticesOpen(true);
+  }, []);
+
+  const handleCloseNotices = useCallback(() => {
+    setIsNoticesOpen(false);
+  }, []);
 
   useEffect(() => {
     window.generateHapticFeedback = generateHapticFeedback;
     window.submitGameCenterLeaderBoardScore = submitGameCenterLeaderBoardScore;
     window.openGameCenterLeaderboard = openGameCenterLeaderboard;
     window.GoogleAdMob = GoogleAdMob;
+    window.showGameNotices = handleShowNotices;
 
     return () => {
       delete window.generateHapticFeedback;
       delete window.submitGameCenterLeaderBoardScore;
       delete window.openGameCenterLeaderboard;
       delete window.GoogleAdMob;
+      delete window.showGameNotices;
     };
-  }, []);
+  }, [handleShowNotices]);
 
   useEffect(() => {
     let isCancelled = false;
@@ -187,6 +199,7 @@ const UnityCanvas = ({ splashImageUrl, splashImageAlt }: UnityCanvasProps) => {
         errorMessage={errorMessage}
         onRetry={handleRetry}
       />
+      <GameNotices isOpen={isNoticesOpen} onClose={handleCloseNotices} />
     </div>
   );
 };
