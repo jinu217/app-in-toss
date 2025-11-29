@@ -1,4 +1,4 @@
-import { memo, useState, useEffect, useCallback } from 'react';
+import { memo, useState, useEffect, useCallback, useRef } from 'react';
 import './GameNotices.css';
 
 type Notice = {
@@ -47,6 +47,8 @@ const GameNotices = memo<GameNoticesProps>(({ isOpen, onClose }) => {
   const [noticeDetail, setNoticeDetail] = useState<NoticeDetail | null>(null);
   const [isDetailLoading, setIsDetailLoading] = useState(false);
   const [detailError, setDetailError] = useState<string | null>(null);
+  const [viewerImageUrl, setViewerImageUrl] = useState<string | null>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
 
   const fetchNotices = useCallback(async (pageNum: number) => {
     setIsLoading(true);
@@ -112,6 +114,37 @@ const GameNotices = memo<GameNoticesProps>(({ isOpen, onClose }) => {
     setDetailError(null);
   }, []);
 
+  const handleImageClick = useCallback((imageUrl: string) => {
+    setViewerImageUrl(imageUrl);
+  }, []);
+
+  const handleCloseImageViewer = useCallback(() => {
+    setViewerImageUrl(null);
+  }, []);
+
+  useEffect(() => {
+    if (!contentRef.current || !noticeDetail) return;
+
+    const images = contentRef.current.querySelectorAll('img');
+    const handleClick = (e: Event) => {
+      const target = e.target as HTMLImageElement;
+      if (target.src) {
+        handleImageClick(target.src);
+      }
+    };
+
+    images.forEach((img) => {
+      img.style.cursor = 'zoom-in';
+      img.addEventListener('click', handleClick);
+    });
+
+    return () => {
+      images.forEach((img) => {
+        img.removeEventListener('click', handleClick);
+      });
+    };
+  }, [noticeDetail, handleImageClick]);
+
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
     return date.toLocaleDateString('ko-KR', {
@@ -155,6 +188,7 @@ const GameNotices = memo<GameNoticesProps>(({ isOpen, onClose }) => {
                   </div>
                   {/* Content is HTML from trusted internal API - sanitization handled server-side */}
                   <div 
+                    ref={contentRef}
                     className="game-notices-detail-content"
                     dangerouslySetInnerHTML={{ __html: noticeDetail.content }}
                   />
@@ -211,6 +245,20 @@ const GameNotices = memo<GameNoticesProps>(({ isOpen, onClose }) => {
           </div>
         )}
       </div>
+
+      {viewerImageUrl && (
+        <div className="game-notices-image-viewer" onClick={handleCloseImageViewer}>
+          <button className="game-notices-image-viewer-close" aria-label="닫기">
+            ✕
+          </button>
+          <img 
+            src={viewerImageUrl} 
+            alt="확대된 이미지" 
+            className="game-notices-image-viewer-img"
+            onClick={(e) => e.stopPropagation()}
+          />
+        </div>
+      )}
     </div>
   );
 });
