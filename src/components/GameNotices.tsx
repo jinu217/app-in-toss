@@ -120,7 +120,8 @@ const GameNotices = memo<GameNoticesProps>(({ isOpen, onClose }) => {
 
   const handleCloseImageViewer = useCallback(() => {
     setViewerImageUrl(null);
-    // Reset notice popup state when closing image viewer by clicking empty space
+    // User requirement: Reset notice popup to list view when closing image viewer by clicking empty space
+    // This allows users to see a fresh list of notices after viewing an image
     setSelectedNoticeId(null);
     setNoticeDetail(null);
     setDetailError(null);

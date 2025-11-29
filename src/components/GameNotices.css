@@ -222,8 +222,9 @@
 
 .game-notices-image-viewer-close {
   position: absolute;
-  top: 60px;
-  left: 20px;
+  /* Position lower and on the left for iPhone X+ fullscreen accessibility (avoids notch area) */
+  top: max(60px, calc(env(safe-area-inset-top, 20px) + 40px));
+  left: max(20px, env(safe-area-inset-left, 20px));
   width: 44px;
   height: 44px;
   display: flex;
