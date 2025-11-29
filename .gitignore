@@ -25,9 +25,6 @@ dist-ssr
 
 .granite
 
-# Build artifacts
-*.ait
-
 # Unity Project Directory
 # private/unity-project/ 폴더에 대한 Git 무시 규칙
 
