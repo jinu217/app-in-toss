@@ -49,9 +49,12 @@ const GameNotices = memo<GameNoticesProps>(({ isOpen, onClose }) => {
   const [detailError, setDetailError] = useState<string | null>(null);
   const [viewerImageUrl, setViewerImageUrl] = useState<string | null>(null);
   const [imageScale, setImageScale] = useState(1);
+  const [imagePosition, setImagePosition] = useState({ x: 0, y: 0 });
   const contentRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLImageElement>(null);
   const lastTouchDistanceRef = useRef<number | null>(null);
+  const lastTouchPositionRef = useRef<{ x: number; y: number } | null>(null);
+  const isPanningRef = useRef(false);
 
   const fetchNotices = useCallback(async (pageNum: number) => {
     setIsLoading(true);
@@ -119,39 +122,60 @@ const GameNotices = memo<GameNoticesProps>(({ isOpen, onClose }) => {
 
   const handleImageClick = useCallback((imageUrl: string) => {
     setViewerImageUrl(imageUrl);
+    setImageScale(1);
+    setImagePosition({ x: 0, y: 0 });
   }, []);
 
+  // Close image viewer and return to notice detail (not close entire modal)
   const handleCloseImageViewer = useCallback(() => {
     setViewerImageUrl(null);
     setImageScale(1);
+    setImagePosition({ x: 0, y: 0 });
     lastTouchDistanceRef.current = null;
-    // Reset notice detail state when closing image viewer by clicking empty space
-    setSelectedNoticeId(null);
-    setNoticeDetail(null);
-    setDetailError(null);
+    lastTouchPositionRef.current = null;
+    isPanningRef.current = false;
   }, []);
 
-  // Handle overlay close - reset notice detail state when closing by clicking empty space
+  // Handle overlay close - reset to list and page 1
   const handleOverlayClose = useCallback(() => {
     setSelectedNoticeId(null);
     setNoticeDetail(null);
     setDetailError(null);
+    setPage(1);
     onClose();
   }, [onClose]);
 
-  // Handle pinch-to-zoom for image viewer
+  // Handle close button click - reset to list and page 1
+  const handleCloseButtonClick = useCallback(() => {
+    setSelectedNoticeId(null);
+    setNoticeDetail(null);
+    setDetailError(null);
+    setPage(1);
+    onClose();
+  }, [onClose]);
+
+  // Handle pinch-to-zoom and pan for image viewer
   const handleImageTouchStart = useCallback((e: React.TouchEvent) => {
     if (e.touches.length === 2) {
+      // Pinch zoom start
       e.preventDefault();
       const touch1 = e.touches[0];
       const touch2 = e.touches[1];
       const distance = Math.hypot(touch2.clientX - touch1.clientX, touch2.clientY - touch1.clientY);
       lastTouchDistanceRef.current = distance;
+      isPanningRef.current = false;
+    } else if (e.touches.length === 1) {
+      // Single touch pan start
+      e.preventDefault();
+      const touch = e.touches[0];
+      lastTouchPositionRef.current = { x: touch.clientX, y: touch.clientY };
+      isPanningRef.current = true;
     }
   }, []);
 
   const handleImageTouchMove = useCallback((e: React.TouchEvent) => {
     if (e.touches.length === 2 && lastTouchDistanceRef.current !== null) {
+      // Pinch zoom
       e.preventDefault();
       const touch1 = e.touches[0];
       const touch2 = e.touches[1];
@@ -159,11 +183,24 @@ const GameNotices = memo<GameNoticesProps>(({ isOpen, onClose }) => {
       const scaleChange = distance / lastTouchDistanceRef.current;
       setImageScale((prevScale) => Math.min(Math.max(prevScale * scaleChange, 0.5), 5));
       lastTouchDistanceRef.current = distance;
+    } else if (e.touches.length === 1 && isPanningRef.current && lastTouchPositionRef.current !== null) {
+      // Single touch pan
+      e.preventDefault();
+      const touch = e.touches[0];
+      const deltaX = touch.clientX - lastTouchPositionRef.current.x;
+      const deltaY = touch.clientY - lastTouchPositionRef.current.y;
+      setImagePosition((prev) => ({
+        x: prev.x + deltaX,
+        y: prev.y + deltaY,
+      }));
+      lastTouchPositionRef.current = { x: touch.clientX, y: touch.clientY };
     }
   }, []);
 
   const handleImageTouchEnd = useCallback(() => {
     lastTouchDistanceRef.current = null;
+    lastTouchPositionRef.current = null;
+    isPanningRef.current = false;
   }, []);
 
   useEffect(() => {
@@ -229,7 +266,7 @@ const GameNotices = memo<GameNoticesProps>(({ isOpen, onClose }) => {
           <h2 className="game-notices-title">
             {selectedNoticeId && noticeDetail ? noticeDetail.title : '공지사항'}
           </h2>
-          <button className="game-notices-close" onClick={onClose} aria-label="닫기">
+          <button className="game-notices-close" onClick={handleCloseButtonClick} aria-label="닫기">
             ✕
           </button>
         </div>
@@ -315,7 +352,7 @@ const GameNotices = memo<GameNoticesProps>(({ isOpen, onClose }) => {
             src={viewerImageUrl} 
             alt="확대된 이미지" 
             className="game-notices-image-viewer-img"
-            style={{ transform: `scale(${imageScale})` }}
+            style={{ transform: `translate(${imagePosition.x}px, ${imagePosition.y}px) scale(${imageScale})` }}
             onClick={(e) => e.stopPropagation()}
             onTouchStart={handleImageTouchStart}
             onTouchMove={handleImageTouchMove}
