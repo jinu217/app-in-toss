@@ -1,244 +1,145 @@
-import { useState, useEffect } from 'react';
-import DOMPurify from 'dompurify';
+import { memo, useState, useEffect, useCallback } from 'react';
+import './GameNotices.css';
 
-interface Notice {
-  id: string;
-  title: string;
-  authorName: string;
-  content: string;
-  mediaUrls: string[];
-  createdAt: string;
-  publishedAt: string;
-}
-
-interface NoticeListItem {
+type Notice = {
   id: string;
   title: string;
   authorName: string;
   createdAt: string;
   publishedAt: string;
-}
+};
 
-interface GameNoticesProps {
-  apiBaseUrl: string;
-  notices: NoticeListItem[];
-}
+type NoticesResponse = {
+  notices: Notice[];
+  pagination: {
+    page: number;
+    limit: number;
+    total: number;
+    totalPages: number;
+  };
+};
 
-const GameNotices = ({ apiBaseUrl, notices }: GameNoticesProps) => {
-  const [selectedNotice, setSelectedNotice] = useState<Notice | null>(null);
+type GameNoticesProps = {
+  isOpen: boolean;
+  onClose: () => void;
+};
+
+const NOTICES_API_URL = 'https://live.chainsaw-grow-up.bonobo.kr/api/notices';
+const LIMIT = 10;
+
+const GameNotices = memo<GameNoticesProps>(({ isOpen, onClose }) => {
+  const [notices, setNotices] = useState<Notice[]>([]);
+  const [page, setPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const handleNoticeClick = async (noticeId: string) => {
+  const fetchNotices = useCallback(async (pageNum: number) => {
     setIsLoading(true);
     setError(null);
-
     try {
-      const response = await fetch(`${apiBaseUrl}/api/notices/${encodeURIComponent(noticeId)}`);
+      const response = await fetch(`${NOTICES_API_URL}?page=${pageNum}&limit=${LIMIT}`);
       if (!response.ok) {
-        throw new Error('Failed to fetch notice details');
+        throw new Error('공지사항을 불러오는데 실패했어요.');
       }
-      const data: Notice = await response.json();
-      setSelectedNotice(data);
+      const data: NoticesResponse = await response.json();
+      setNotices(data.notices);
+      setTotalPages(data.pagination.totalPages);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'An error occurred');
+      setError(err instanceof Error ? err.message : '알 수 없는 오류가 발생했어요.');
     } finally {
       setIsLoading(false);
     }
-  };
-
-  const handleCloseDetail = () => {
-    setSelectedNotice(null);
-  };
+  }, []);
 
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && selectedNotice) {
-        handleCloseDetail();
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [selectedNotice]);
+    if (isOpen) {
+      fetchNotices(page);
+    }
+  }, [isOpen, page, fetchNotices]);
+
+  const handlePrevPage = useCallback(() => {
+    if (page > 1) {
+      setPage(page - 1);
+    }
+  }, [page]);
+
+  const handleNextPage = useCallback(() => {
+    if (page < totalPages) {
+      setPage(page + 1);
+    }
+  }, [page, totalPages]);
+
+  const formatDate = (dateString: string) => {
+    const date = new Date(dateString);
+    return date.toLocaleDateString('ko-KR', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+    });
+  };
+
+  if (!isOpen) {
+    return null;
+  }
 
   return (
-    <div style={styles.container}>
-      <h2 style={styles.title}>공지사항</h2>
+    <div className="game-notices-overlay" onClick={onClose}>
+      <div className="game-notices-modal" onClick={(e) => e.stopPropagation()}>
+        <div className="game-notices-header">
+          <h2 className="game-notices-title">공지사항</h2>
+          <button className="game-notices-close" onClick={onClose} aria-label="닫기">
+            ✕
+          </button>
+        </div>
 
-      {/* Notice List */}
-      <div style={styles.noticeList}>
-        {notices.map((notice) => (
-          <div
-            key={notice.id}
-            style={styles.noticeItem}
-            onClick={() => handleNoticeClick(notice.id)}
-            role="button"
-            tabIndex={0}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                handleNoticeClick(notice.id);
-              }
-            }}
-          >
-            <h3 style={styles.noticeTitle}>{notice.title}</h3>
-            <div style={styles.noticeMeta}>
-              <span>{notice.authorName}</span>
-              <span>{new Date(notice.publishedAt).toLocaleDateString()}</span>
-            </div>
-          </div>
-        ))}
-      </div>
+        <div className="game-notices-content">
+          {isLoading && <p className="game-notices-loading">불러오는 중...</p>}
+          {error && <p className="game-notices-error">{error}</p>}
+          {!isLoading && !error && notices.length === 0 && (
+            <p className="game-notices-empty">공지사항이 없어요.</p>
+          )}
+          {!isLoading && !error && notices.length > 0 && (
+            <ul className="game-notices-list">
+              {notices.map((notice) => (
+                <li key={notice.id} className="game-notices-item">
+                  <p className="game-notices-item-title">{notice.title}</p>
+                  <div className="game-notices-item-meta">
+                    <span className="game-notices-item-author">{notice.authorName}</span>
+                    <span className="game-notices-item-date">{formatDate(notice.createdAt)}</span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
 
-      {/* Notice Detail Modal */}
-      {selectedNotice && (
-        <div style={styles.modalOverlay} onClick={handleCloseDetail}>
-          <div
-            style={styles.modalContent}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button style={styles.closeButton} onClick={handleCloseDetail}>
-              ×
+        {totalPages > 1 && (
+          <div className="game-notices-pagination">
+            <button
+              className="game-notices-page-btn"
+              onClick={handlePrevPage}
+              disabled={page <= 1}
+            >
+              이전
             </button>
-            <h2 style={styles.detailTitle}>{selectedNotice.title}</h2>
-            <div style={styles.detailMeta}>
-              <span>{selectedNotice.authorName}</span>
-              <span>
-                {new Date(selectedNotice.publishedAt).toLocaleDateString()}
-              </span>
-            </div>
-            <div
-              style={styles.detailContent}
-              dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(selectedNotice.content) }}
-            />
+            <span className="game-notices-page-info">
+              {page} / {totalPages}
+            </span>
+            <button
+              className="game-notices-page-btn"
+              onClick={handleNextPage}
+              disabled={page >= totalPages}
+            >
+              다음
+            </button>
           </div>
-        </div>
-      )}
-
-      {/* Loading State */}
-      {isLoading && (
-        <div style={styles.modalOverlay}>
-          <div style={styles.loadingSpinner}>로딩 중...</div>
-        </div>
-      )}
-
-      {/* Error State */}
-      {error && (
-        <div style={styles.errorMessage}>
-          {error}
-          <button onClick={() => setError(null)}>닫기</button>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   );
-};
+});
 
-const styles: Record<string, React.CSSProperties> = {
-  container: {
-    padding: '20px',
-    maxWidth: '800px',
-    margin: '0 auto',
-  },
-  title: {
-    fontSize: '24px',
-    fontWeight: 'bold',
-    marginBottom: '20px',
-  },
-  noticeList: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '10px',
-  },
-  noticeItem: {
-    padding: '15px',
-    backgroundColor: '#f5f5f5',
-    borderRadius: '8px',
-    cursor: 'pointer',
-    transition: 'background-color 0.2s',
-  },
-  noticeTitle: {
-    fontSize: '16px',
-    fontWeight: '600',
-    marginBottom: '8px',
-    color: '#333',
-  },
-  noticeMeta: {
-    display: 'flex',
-    justifyContent: 'space-between',
-    fontSize: '12px',
-    color: '#666',
-  },
-  modalOverlay: {
-    position: 'fixed',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    zIndex: 1000,
-  },
-  modalContent: {
-    backgroundColor: '#fff',
-    borderRadius: '12px',
-    padding: '24px',
-    maxWidth: '600px',
-    maxHeight: '80vh',
-    overflowY: 'auto',
-    position: 'relative',
-    width: '90%',
-  },
-  closeButton: {
-    position: 'absolute',
-    top: '12px',
-    right: '12px',
-    background: 'none',
-    border: 'none',
-    fontSize: '24px',
-    cursor: 'pointer',
-    color: '#666',
-  },
-  detailTitle: {
-    fontSize: '20px',
-    fontWeight: 'bold',
-    marginBottom: '12px',
-    paddingRight: '30px',
-    color: '#333',
-  },
-  detailMeta: {
-    display: 'flex',
-    justifyContent: 'space-between',
-    fontSize: '14px',
-    color: '#666',
-    marginBottom: '20px',
-    paddingBottom: '15px',
-    borderBottom: '1px solid #eee',
-  },
-  detailContent: {
-    lineHeight: 1.6,
-    color: '#333',
-  },
-  loadingSpinner: {
-    backgroundColor: '#fff',
-    padding: '20px 40px',
-    borderRadius: '8px',
-    fontSize: '16px',
-  },
-  errorMessage: {
-    position: 'fixed',
-    bottom: '20px',
-    left: '50%',
-    transform: 'translateX(-50%)',
-    backgroundColor: '#ff4444',
-    color: '#fff',
-    padding: '12px 20px',
-    borderRadius: '8px',
-    display: 'flex',
-    gap: '10px',
-    alignItems: 'center',
-  },
-};
+GameNotices.displayName = 'GameNotices';
 
 export default GameNotices;
