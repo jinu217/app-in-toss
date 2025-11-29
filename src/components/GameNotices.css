@@ -218,12 +218,13 @@
   background: rgba(0, 0, 0, 0.95);
   z-index: 200;
   cursor: zoom-out;
+  touch-action: none;
 }
 
 .game-notices-image-viewer-close {
   position: absolute;
-  top: 20px;
-  right: 20px;
+  top: max(60px, calc(env(safe-area-inset-top, 20px) + 40px));
+  left: 20px;
   width: 44px;
   height: 44px;
   display: flex;
@@ -249,4 +250,6 @@
   object-fit: contain;
   border-radius: 8px;
   cursor: default;
+  touch-action: none;
+  transition: transform 0.1s ease-out;
 }
