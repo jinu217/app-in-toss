@@ -25,8 +25,8 @@ mergeInto(LibraryManager.library, {
     function onVisibility() { send(document.hidden ? 'hidden' : 'visible', 'visibilitychange'); }
     function onPageHide()   { send('hidden',  'pagehide'); }
     function onPageShow()   { send('visible', 'pageshow'); }
-    function onBlur()       { send(document.hidden ? 'hidden' : 'visible', 'blur'); }
-    function onFocus()      { send(document.hidden ? 'hidden' : 'visible', 'focus'); }
+    function onBlur()       { send('hidden',  'blur'); }
+    function onFocus()      { send('visible', 'focus'); }
     function onFreeze()     { send('hidden', 'freeze'); }
     
     // 이벤트 구독
