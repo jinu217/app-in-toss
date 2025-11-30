@@ -2506,7 +2506,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BossTreeManager
   bossConfig: {fileID: 11400000, guid: b548676c0b86bbd449d4550c902bc882, type: 2}
   bossTreePrefab: {fileID: -2798456449246621991, guid: f72bbb52a0ec83b4889121eb52cf4bcd, type: 3}
-  spawnThresholds: 1400000032000000
+  spawnThresholds: 14000000320000004b0000006400000096000000
   initialDepthFromFront: 4
 --- !u!1 &1166315867
 GameObject:
