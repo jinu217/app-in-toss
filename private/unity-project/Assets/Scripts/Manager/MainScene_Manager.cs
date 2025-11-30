@@ -11,6 +11,7 @@ public class MainScene_Manager : MonoBehaviour
     public Button storeButton;
     public Button soundButton;
     public Button RulePanelButton;
+    public Button noticeButton;
     public GameObject RulePanel;
     public Image soundIcon;
     public TextMeshProUGUI coinText;
@@ -39,7 +40,7 @@ public class MainScene_Manager : MonoBehaviour
         //coinAmount = GameManager.Instance.coin;
         //highScore = GameManager.Instance.maxScore;
         isSoundOn = PlayerPrefs.GetInt("SoundOn", 1) == 1;
-
+        noticeButton.onClick.AddListener(() => GameManager.Instance.ShowGameNotice());
         startButton.onClick.AddListener(() => StartCoroutine(LoadSceneAfterSound("Game", ChainsawButtonSound)));
         storeButton.onClick.AddListener(() => StartCoroutine(LoadSceneAfterSound("StoreScene", ChainsawButtonSound)));
         soundButton.onClick.AddListener(() => { PlaySound(ClickButton); ToggleSound(); });
@@ -55,7 +56,7 @@ public class MainScene_Manager : MonoBehaviour
             RulePanel.SetActive(false);
         UpdateCoinUI();
         UpdateSoundUI();
-        
+
         EntireSoundToggle(isSoundOn);
         maxScoreText.text = GameManager.Instance.maxScore.ToString();
     }
@@ -84,7 +85,7 @@ public class MainScene_Manager : MonoBehaviour
         EntireSoundToggle(isSoundOn);
         UpdateSoundUI();
     }
-    
+
     void EntireSoundToggle(bool soundState)
     {
         if (!soundState)

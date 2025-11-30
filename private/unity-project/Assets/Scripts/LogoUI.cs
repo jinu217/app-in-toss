@@ -1,15 +1,10 @@
 using System.Collections;
 using System.Collections.Generic;
-using System.Runtime.InteropServices;
 using UnityEngine;
 
 [DisallowMultipleComponent]
 public class UIPanelSmoothPop : MonoBehaviour
 {
-#if UNITY_WEBGL && !UNITY_EDITOR
-    [DllImport("__Internal")] private static extern void GameNotice_Show();
-#endif
-
     [Header("Target (없으면 자기 RectTransform)")]
     [SerializeField] private RectTransform target;
 
@@ -26,11 +21,12 @@ public class UIPanelSmoothPop : MonoBehaviour
     [Header("Render Options")]
     [SerializeField] private bool bringToFront = true;
 
-    private CanvasGroup canvasGroup;        
-    private CanvasGroup parentCanvasGroup;  
+    private CanvasGroup canvasGroup;
+    private CanvasGroup parentCanvasGroup;
     private Coroutine flow;
 
     private static HashSet<string> shownPanels = new();
+
 
     private void Awake()
     {
@@ -76,10 +72,6 @@ public class UIPanelSmoothPop : MonoBehaviour
             StopCoroutine(flow);
             flow = null;
         }
-
-#if UNITY_WEBGL && !UNITY_EDITOR
-        GameNotice_Show();
-#endif
     }
 
     private IEnumerator MainFlow()
@@ -101,6 +93,7 @@ public class UIPanelSmoothPop : MonoBehaviour
         gameObject.SetActive(false);
         if (transform.parent != null)
             transform.parent.gameObject.SetActive(false);
+        GameManager.Instance.ShowGameNotice();
     }
 
     private IEnumerator PlaySmoothScaleUp()

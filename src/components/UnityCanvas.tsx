@@ -52,16 +52,16 @@ declare global {
 }
 
 const unityConfig: UnityInstanceConfig = {
-  dataUrl: '/unity/Build/v1.4.data',
-  frameworkUrl: '/unity/Build/v1.4.framework.js',
-  codeUrl: '/unity/Build/v1.4.wasm',
+  dataUrl: '/unity/Build/v1.4-dev.data',
+  frameworkUrl: '/unity/Build/v1.4-dev.framework.js',
+  codeUrl: '/unity/Build/v1.4-dev.wasm',
   streamingAssetsUrl: '/unity/StreamingAssets',
   companyName: '잘못온치킨',
   productName: '전기톱키우기',
   productVersion: '1.4.0',
 };
 
-const UNITY_LOADER_SRC = '/unity/Build/v1.4.loader.js';
+const UNITY_LOADER_SRC = '/unity/Build/v1.4-dev.loader.js';
 
 const UnityCanvas = ({ splashImageUrl, splashImageAlt }: UnityCanvasProps) => {
   const [phase, setPhase] = useState<LoadingPhase>('idle');
@@ -171,7 +171,7 @@ const UnityCanvas = ({ splashImageUrl, splashImageAlt }: UnityCanvasProps) => {
         .catch((err: unknown) => {
           console.error('Unity 인스턴스 생성 실패:', err);
           handleError(
-            err instanceof Error ? err.message : 'Unity 인스턴스를 생성하는 중 오류가 발생했어요.',
+            err instanceof Error ? err.message : `Unity 인스턴스를 생성하는 중 오류가 발생했어요. ${err}`,
           );
         });
     };

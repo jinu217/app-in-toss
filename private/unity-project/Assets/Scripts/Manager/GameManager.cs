@@ -19,7 +19,9 @@ public class GameManager : Singleton<GameManager>
         public long ts;
     }
 #endif
-
+#if UNITY_WEBGL && !UNITY_EDITOR
+    [DllImport("__Internal")] private static extern void GameNotice_Show();
+#endif
     protected override bool useDontDestroyOnLoad
     {
         get { return true; }
@@ -81,6 +83,13 @@ public class GameManager : Singleton<GameManager>
     {
         int idx = Mathf.Clamp(damageLevel, 0, damageLevelTable.Length - 1);
         return damageLevelTable[idx];
+    }
+
+    public void ShowGameNotice()
+    {
+#if UNITY_WEBGL && !UNITY_EDITOR
+        GameNotice_Show();
+#endif
     }
 
     public float damageBonus => getMappedDamageLevel();
@@ -196,6 +205,11 @@ public class GameManager : Singleton<GameManager>
             AudioListener.pause = false;
 
             // 게임 Resume
+            if (_originTimeScale <= 0f)
+            {
+                _originTimeScale = 1f;
+            }
+
             Time.timeScale = _originTimeScale;
 
         }
@@ -205,7 +219,10 @@ public class GameManager : Singleton<GameManager>
             AudioListener.pause = true;
 
             // 게임 Pause
-            _originTimeScale = Time.timeScale;
+            if (!Mathf.Approximately(Time.timeScale, 0f))
+            {
+                _originTimeScale = Time.timeScale;
+            }
             Time.timeScale = 0;
 
         }
