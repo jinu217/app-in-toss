@@ -344,7 +344,7 @@ const GameNotices = memo<GameNoticesProps>(({ isOpen, onClose }) => {
       </div>
 
       {viewerImageUrl && (
-        <div className="game-notices-image-viewer" onClick={handleCloseImageViewer}>
+        <div className="game-notices-image-viewer" onClick={(e) => { e.stopPropagation(); handleCloseImageViewer(); }}>
           <button className="game-notices-image-viewer-close" aria-label="닫기">
             ✕
           </button>
