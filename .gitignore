@@ -64,3 +64,6 @@ private/unity-project/*.sln.DotSettings.user
 # 🎯 Rider IDE 임시 파일
 private/unity-project/Assets/Plugins/
 private/unity-project/.idea_modules/
+
+# Build artifacts
+*.ait
