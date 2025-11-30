@@ -136,15 +136,17 @@ public class ChainSaw_Move : MonoBehaviour
 
     void ApplyBonusesFromGameManager()
     {
-        if (!gameManager) return;
-        damage *= (gameManager.damageBonus+100)/100;
-        attackspeed -= gameManager.attackSpeedBonus;
-        maxOverhit += gameManager.overhitBonus;
-        kickback -= gameManager.kickbackBonus;
+    damage *= (gameManager.damageBonus + 100) / 100f;
+    maxOverhit += gameManager.overhitBonus;
+    kickback   -= gameManager.kickbackBonus;
 
-        attackspeed = Mathf.Max(0.01f, attackspeed);
-        maxOverhit = Mathf.Max(0f, maxOverhit);
-        kickback = Mathf.Clamp(kickback, 0f, 100f);
+    float baseAttackSpeed = attackspeed;                          
+    float bonusSec        = gameManager.attackSpeedBonus / 100f; 
+    attackspeed = baseAttackSpeed - bonusSec;
+
+    attackspeed = Mathf.Max(0.01f, attackspeed);
+    maxOverhit  = Mathf.Max(0f, maxOverhit);
+    kickback    = Mathf.Clamp(kickback, 0f, 100f);
     }
 
     void ActivateTreeEffect(bool ISHOLDING, bool goRight)
