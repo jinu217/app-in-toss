@@ -239,6 +239,25 @@ public class GameManager : Singleton<GameManager>
         }
     }
 #endif
+
+    /// <summary>
+    /// Unity 내장 포커스 콜백 - JavaScript visibility 이벤트가 실패할 경우 대비 백업용
+    /// </summary>
+    private void OnApplicationFocus(bool hasFocus)
+    {
+        Debug.Log($"[SystemManager] OnApplicationFocus({hasFocus})");
+        OnFocus(hasFocus);
+    }
+
+    /// <summary>
+    /// Unity 내장 일시정지 콜백 - JavaScript visibility 이벤트가 실패할 경우 대비 백업용
+    /// </summary>
+    private void OnApplicationPause(bool pauseStatus)
+    {
+        Debug.Log($"[SystemManager] OnApplicationPause({pauseStatus})");
+        // pauseStatus가 true면 백그라운드(일시정지), false면 포그라운드(재개)
+        OnFocus(!pauseStatus);
+    }
     void Update()
     {
 #if UNITY_EDITOR
