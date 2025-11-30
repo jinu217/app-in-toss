@@ -137,8 +137,11 @@ public class ChainSaw_Move : MonoBehaviour
     void ApplyBonusesFromGameManager()
     {
     damage *= (gameManager.damageBonus + 100) / 100f;
-    maxOverhit += gameManager.overhitBonus;
     kickback   -= gameManager.kickbackBonus;
+
+    float baseOverhit = maxOverhit;
+    float bonusOH   =  baseOverhit * (gameManager.overhitBonus / 100f);
+    maxOverhit = baseOverhit + bonusOH;
 
     float baseAttackSpeed = attackspeed;                          
     float bonusSec        = gameManager.attackSpeedBonus / 100f; 

@@ -23,18 +23,18 @@ MonoBehaviour:
     gold: 50
     sprite: {fileID: 2721105978573934762, guid: b82a0bc122f69af4898e372a7529aaf2, type: 3}
     hitSprite: {fileID: -8209217479218002191, guid: 1210b5ab367cf0f4796e148f4367c61a, type: 3}
-  - health: 10000
-    score: 30
-    gold: 75
-    sprite: {fileID: 6356825103073713593, guid: d7a61b40c1515f94baf8c20d7692bab7, type: 3}
-    hitSprite: {fileID: 9179322003947387915, guid: 48d97b4d260aaf3428e250e05a6e3a0c, type: 3}
   - health: 15000
     score: 40
-    gold: 100
+    gold: 150
+    sprite: {fileID: 6356825103073713593, guid: d7a61b40c1515f94baf8c20d7692bab7, type: 3}
+    hitSprite: {fileID: 9179322003947387915, guid: 48d97b4d260aaf3428e250e05a6e3a0c, type: 3}
+  - health: 27000
+    score: 100
+    gold: 300
     sprite: {fileID: 3093341202588553823, guid: b18769814f3fb0d498089a8174d98f52, type: 3}
     hitSprite: {fileID: -8000237508698681101, guid: 79142433a85b10b42838b3551283327e, type: 3}
-  - health: 20000
-    score: 50
-    gold: 150
+  - health: 50000
+    score: 200
+    gold: 500
     sprite: {fileID: 1728689469855543285, guid: 2efa5fab8d4f89d43958bd420c07e5b6, type: 3}
     hitSprite: {fileID: 7568992676103345978, guid: 23ba7f1ffff19064fb4d3e335370cc06, type: 3}
