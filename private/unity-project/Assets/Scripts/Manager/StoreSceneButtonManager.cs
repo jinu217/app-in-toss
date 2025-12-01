@@ -190,7 +190,7 @@ public class StoreSceneButtonManager : MonoBehaviour
         {
             KickBackLevelText.text = "킥백 방지";
             KickBackLevelText.gameObject.transform.GetChild(0).GetComponent<TextMeshProUGUI>().text
-             = GameManager.Instance.kickbackLevel + "강 " + (GameManager.Instance.kickbackBonus + 100) + "%";
+             = GameManager.Instance.kickbackLevel + "강 " + (GameManager.Instance.kickbackBonus) + "%";
         }
         if (PowerLevelText != null)
         {
