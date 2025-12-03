@@ -1,0 +1,37 @@
+.memory-usage-overlay {
+  position: fixed;
+  top: 8px;
+  right: 8px;
+  z-index: 9999;
+  background-color: rgba(0, 0, 0, 0.75);
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-family: monospace;
+  pointer-events: none;
+  min-width: 120px;
+}
+
+.memory-usage-overlay__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.memory-usage-overlay__label {
+  color: #aaa;
+}
+
+.memory-usage-overlay__value {
+  color: #4ade80;
+  font-weight: bold;
+}
+
+.memory-usage-overlay__value--warning {
+  color: #facc15;
+}
+
+.memory-usage-overlay__value--danger {
+  color: #f87171;
+}
