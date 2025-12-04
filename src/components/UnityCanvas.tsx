@@ -48,6 +48,16 @@ declare global {
     WEBAudio?: {
       audioContext?: AudioContext;
     };
+    getUserKeyForGame?: () => Promise<{ userKey: string } | undefined>;
+    sendGameData?: (params: {
+      userKey: string;
+      dataType: string;
+      dataValue: string;
+    }) => Promise<void>;
+    sendBulkGameData?: (params: {
+      userKey: string;
+      data: Record<string, number>;
+    }) => Promise<void>;
   }
 }
 
@@ -99,12 +109,41 @@ const UnityCanvas = ({ splashImageUrl, splashImageAlt }: UnityCanvasProps) => {
     window.GoogleAdMob = GoogleAdMob;
     window.showGameNotices = handleShowNotices;
 
+    // Network functions for game data synchronization
+    // getUserKeyForGame: Retrieves a unique user identifier for the game
+    // This is a placeholder implementation - replace with actual framework import when available
+    window.getUserKeyForGame = async () => {
+      // TODO: Import and use getUserKeyForGame from @apps-in-toss/web-framework when available
+      // For now, return a generated key based on environment
+      console.log('[Network] getUserKeyForGame called');
+      return { userKey: 'placeholder_user_key' };
+    };
+
+    // sendGameData: Sends individual game data to the server
+    window.sendGameData = async (params) => {
+      console.log('[Network] sendGameData called:', params);
+      // TODO: Implement actual server API call
+      // This would typically use fetch or a framework-provided method
+      return Promise.resolve();
+    };
+
+    // sendBulkGameData: Sends multiple game data entries to the server
+    window.sendBulkGameData = async (params) => {
+      console.log('[Network] sendBulkGameData called:', params);
+      // TODO: Implement actual server API call
+      // This would typically use fetch or a framework-provided method
+      return Promise.resolve();
+    };
+
     return () => {
       delete window.generateHapticFeedback;
       delete window.submitGameCenterLeaderBoardScore;
       delete window.openGameCenterLeaderboard;
       delete window.GoogleAdMob;
       delete window.showGameNotices;
+      delete window.getUserKeyForGame;
+      delete window.sendGameData;
+      delete window.sendBulkGameData;
     };
   }, [handleShowNotices]);
 
