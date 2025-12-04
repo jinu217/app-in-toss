@@ -5,6 +5,7 @@ import {
   submitGameCenterLeaderBoardScore,
   openGameCenterLeaderboard,
   GoogleAdMob,
+  getUserKeyForGame,
 } from '@apps-in-toss/web-framework';
 import { useUnityAudioVisibility } from './useUnityAudioVisiblity';
 import LoadingOverlay, { type LoadingPhase } from './LoadingOverlay';
@@ -48,6 +49,16 @@ declare global {
     WEBAudio?: {
       audioContext?: AudioContext;
     };
+    getUserKeyForGame?: () => Promise<{ userKey: string } | undefined>;
+    sendGameData?: (params: {
+      userKey: string;
+      dataType: string;
+      dataValue: string;
+    }) => Promise<void>;
+    sendBulkGameData?: (params: {
+      userKey: string;
+      data: Record<string, number>;
+    }) => Promise<void>;
   }
 }
 
@@ -99,12 +110,89 @@ const UnityCanvas = ({ splashImageUrl, splashImageAlt }: UnityCanvasProps) => {
     window.GoogleAdMob = GoogleAdMob;
     window.showGameNotices = handleShowNotices;
 
+    // Network functions for game data synchronization
+    // getUserKeyForGame: Retrieves a unique user identifier for the game
+    // Uses the actual framework function to get the user key
+    window.getUserKeyForGame = async () => {
+      console.log('[Network] getUserKeyForGame called');
+
+      const result = await getUserKeyForGame();
+
+      if (!result) {
+        console.warn('[Network] 지원하지 않는 앱 버전이에요.');
+        return undefined;
+      }
+
+      if (result === 'INVALID_CATEGORY') {
+        console.error('[Network] 게임 카테고리가 아닌 미니앱이에요.');
+        return undefined;
+      }
+
+      if (result === 'ERROR') {
+        console.error('[Network] 사용자 키 조회 중 오류가 발생했어요.');
+        return undefined;
+      }
+
+      if (result.type === 'HASH') {
+        console.log('[Network] 사용자 키 조회 성공');
+        return { userKey: result.hash };
+      }
+
+      return undefined;
+    };
+
+    // API endpoint for game data
+    const API_ENDPOINT = 'https://live.chainsaw-grow-up.bonobo.kr/api/data/ingame';
+
+    // sendGameData: Sends individual game data to the server
+    // Note: Runs silently in background without blocking game or showing errors
+    window.sendGameData = async (params) => {
+      try {
+        await fetch(API_ENDPOINT, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            userKey: params.userKey,
+            dataType: params.dataType,
+            dataValue: params.dataValue,
+          }),
+        });
+      } catch {
+        // Silently ignore errors - no feedback to user
+      }
+    };
+
+    // sendBulkGameData: Sends multiple game data entries to the server
+    // Note: Runs silently in background without blocking game or showing errors
+    window.sendBulkGameData = async (params) => {
+      try {
+        await fetch(API_ENDPOINT, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            userKey: params.userKey,
+            data: params.data,
+            isBulk: true,
+          }),
+        });
+      } catch {
+        // Silently ignore errors - no feedback to user
+      }
+    };
+
     return () => {
       delete window.generateHapticFeedback;
       delete window.submitGameCenterLeaderBoardScore;
       delete window.openGameCenterLeaderboard;
       delete window.GoogleAdMob;
       delete window.showGameNotices;
+      delete window.getUserKeyForGame;
+      delete window.sendGameData;
+      delete window.sendBulkGameData;
     };
   }, [handleShowNotices]);
 

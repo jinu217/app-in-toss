@@ -43,6 +43,7 @@ public class GameManager : Singleton<GameManager>
     {
         overHeatLevel++;
         LocalDataManager.Instance.SaveData("overHeatLevel", overHeatLevel.ToString());
+        NetworkManager.Instance.SendLevelData("overHeatLevel", overHeatLevel);
     }
     private static readonly float[] overHeatLevelTable = new float[]
     {
@@ -66,6 +67,7 @@ public class GameManager : Singleton<GameManager>
     {
         damageLevel++;
         LocalDataManager.Instance.SaveData("damageLevel", damageLevel.ToString());
+        NetworkManager.Instance.SendLevelData("damageLevel", damageLevel);
     }
     private static readonly float[] damageLevelTable = new float[]
     {
@@ -99,6 +101,7 @@ public class GameManager : Singleton<GameManager>
     {
         kickbackLevel++;
         LocalDataManager.Instance.SaveData("kickbackLevel", kickbackLevel.ToString());
+        NetworkManager.Instance.SendLevelData("kickbackLevel", kickbackLevel);
     }
 
     private static readonly float[] kickbackLevelTable = new float[]
@@ -123,6 +126,7 @@ public class GameManager : Singleton<GameManager>
     {
         attackSpeedLevel++;
         LocalDataManager.Instance.SaveData("attackSpeedLevel", attackSpeedLevel.ToString());
+        NetworkManager.Instance.SendLevelData("attackSpeedLevel", attackSpeedLevel);
     }
 
     private static readonly float[] attackSpeedLevelTable = new float[]
@@ -193,6 +197,8 @@ public class GameManager : Singleton<GameManager>
             Debug.LogWarning($"[SystemManager] Failed to start visibility observer: {ex.Message}");
         }
 #endif
+        // Initialize NetworkManager for data synchronization
+        NetworkManager.Instance.Initialize();
     }
     // C# 코드
     public void OnFocus(bool isFocus)
@@ -298,6 +304,7 @@ public class GameManager : Singleton<GameManager>
         {
             maxScore = score;
             LocalDataManager.Instance.SaveData("maxScore", maxScore.ToString());
+            NetworkManager.Instance.SendMaxScoreData(maxScore);
         }
     }
 
@@ -305,6 +312,7 @@ public class GameManager : Singleton<GameManager>
     {
         coin += amount * coinMultiplier;
         LocalDataManager.Instance.SaveData("coin", coin.ToString());
+        NetworkManager.Instance.SendCoinData(coin);
         Debug.Log("Added Coins: " + amount + ", Total Coins: " + coin);
     }
     public bool MinusCoin(int amount)
@@ -316,6 +324,7 @@ public class GameManager : Singleton<GameManager>
         }
         coin -= amount * coinMultiplier;
         LocalDataManager.Instance.SaveData("coin", coin.ToString());
+        NetworkManager.Instance.SendCoinData(coin);
         return true;
     }
     public void AddInGameCoin(int amount)
