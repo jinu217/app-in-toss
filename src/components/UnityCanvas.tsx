@@ -59,6 +59,7 @@ declare global {
       userKey: string;
       data: Record<string, number>;
     }) => Promise<void>;
+    getGameData?: (userKey: string) => Promise<Record<string, number> | null>;
   }
 }
 
@@ -184,6 +185,27 @@ const UnityCanvas = ({ splashImageUrl, splashImageAlt }: UnityCanvasProps) => {
       }
     };
 
+    // getGameData: Retrieves game data from the server
+    // Returns the data object or null if request fails
+    window.getGameData = async (userKey: string) => {
+      try {
+        const response = await fetch(`${API_ENDPOINT}?userKey=${encodeURIComponent(userKey)}`, {
+          method: 'GET',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+        });
+        if (!response.ok) {
+          return null;
+        }
+        const data = await response.json();
+        return data;
+      } catch {
+        // Silently ignore errors
+        return null;
+      }
+    };
+
     return () => {
       delete window.generateHapticFeedback;
       delete window.submitGameCenterLeaderBoardScore;
@@ -193,6 +215,7 @@ const UnityCanvas = ({ splashImageUrl, splashImageAlt }: UnityCanvasProps) => {
       delete window.getUserKeyForGame;
       delete window.sendGameData;
       delete window.sendBulkGameData;
+      delete window.getGameData;
     };
   }, [handleShowNotices]);
 

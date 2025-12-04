@@ -75,5 +75,27 @@ mergeInto(LibraryManager.library, {
     if (gameObjectName && callbackMethod) {
       SendMessage(gameObjectName, callbackMethod, 'success:bulk');
     }
+  },
+
+  Network_GetData: function(userKeyPtr, gameObjectNamePtr, callbackMethodPtr) {
+    var userKey = UTF8ToString(userKeyPtr);
+    var gameObjectName = UTF8ToString(gameObjectNamePtr);
+    var callbackMethod = UTF8ToString(callbackMethodPtr);
+    
+    if (window.getGameData) {
+      window.getGameData(userKey)
+        .then(function(data) {
+          if (data) {
+            SendMessage(gameObjectName, callbackMethod, 'success:' + JSON.stringify(data));
+          } else {
+            SendMessage(gameObjectName, callbackMethod, 'error:data not found');
+          }
+        })
+        .catch(function(err) {
+          SendMessage(gameObjectName, callbackMethod, 'error:' + err.toString());
+        });
+    } else {
+      SendMessage(gameObjectName, callbackMethod, 'error:getGameData not available');
+    }
   }
 });
