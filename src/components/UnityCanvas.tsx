@@ -145,10 +145,10 @@ const UnityCanvas = ({ splashImageUrl, splashImageAlt }: UnityCanvasProps) => {
     const API_ENDPOINT = 'https://live.chainsaw-grow-up.bonobo.kr/api/data/ingame';
 
     // sendGameData: Sends individual game data to the server
+    // Note: Runs silently in background without blocking game or showing errors
     window.sendGameData = async (params) => {
-      console.log('[Network] sendGameData called:', params);
       try {
-        const response = await fetch(API_ENDPOINT, {
+        await fetch(API_ENDPOINT, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -159,23 +159,16 @@ const UnityCanvas = ({ splashImageUrl, splashImageAlt }: UnityCanvasProps) => {
             dataValue: params.dataValue,
           }),
         });
-
-        if (!response.ok) {
-          throw new Error(`HTTP error! status: ${response.status}`);
-        }
-
-        console.log('[Network] sendGameData success');
-      } catch (error) {
-        console.error('[Network] sendGameData error:', error);
-        throw error;
+      } catch {
+        // Silently ignore errors - no feedback to user
       }
     };
 
     // sendBulkGameData: Sends multiple game data entries to the server
+    // Note: Runs silently in background without blocking game or showing errors
     window.sendBulkGameData = async (params) => {
-      console.log('[Network] sendBulkGameData called:', params);
       try {
-        const response = await fetch(API_ENDPOINT, {
+        await fetch(API_ENDPOINT, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -186,15 +179,8 @@ const UnityCanvas = ({ splashImageUrl, splashImageAlt }: UnityCanvasProps) => {
             isBulk: true,
           }),
         });
-
-        if (!response.ok) {
-          throw new Error(`HTTP error! status: ${response.status}`);
-        }
-
-        console.log('[Network] sendBulkGameData success');
-      } catch (error) {
-        console.error('[Network] sendBulkGameData error:', error);
-        throw error;
+      } catch {
+        // Silently ignore errors - no feedback to user
       }
     };
 

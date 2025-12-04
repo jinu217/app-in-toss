@@ -6,6 +6,7 @@ using UnityEngine;
 /// <summary>
 /// NetworkManager handles server data transmission for user statistics and analytics.
 /// Manages user key retrieval and data synchronization with the backend server.
+/// All network operations run silently in the background without blocking the game.
 /// </summary>
 public class NetworkManager : Singleton<NetworkManager>
 {
@@ -44,7 +45,6 @@ public class NetworkManager : Singleton<NetworkManager>
     private void SetSyncCompleted()
     {
         LocalDataManager.Instance.SaveData(SYNC_FLAG_KEY, "true");
-        Debug.Log("[NetworkManager] Initial sync marked as completed");
     }
 
     /// <summary>
@@ -52,20 +52,14 @@ public class NetworkManager : Singleton<NetworkManager>
     /// </summary>
     public void Initialize()
     {
-        Debug.Log("[NetworkManager] Initializing...");
         GetUserKey((userKey) =>
         {
             if (!string.IsNullOrEmpty(userKey))
             {
-                Debug.Log("[NetworkManager] User key retrieved, checking sync status");
                 if (!IsSyncCompleted)
                 {
                     PerformInitialSync();
                 }
-            }
-            else
-            {
-                Debug.LogWarning("[NetworkManager] Failed to retrieve user key");
             }
         });
     }
@@ -113,24 +107,10 @@ public class NetworkManager : Singleton<NetworkManager>
 
         string userKeyResult = null;
 
-        if (string.IsNullOrEmpty(result))
-        {
-            Debug.LogError("[NetworkManager] Received empty user key result");
-        }
-        else if (result.StartsWith("success:"))
+        if (!string.IsNullOrEmpty(result) && result.StartsWith("success:"))
         {
             _userKey = result.Substring(8);
             userKeyResult = _userKey;
-            Debug.Log("[NetworkManager] User key received successfully");
-        }
-        else if (result.StartsWith("error:"))
-        {
-            string error = result.Substring(6);
-            Debug.LogError($"[NetworkManager] Error getting user key: {error}");
-        }
-        else
-        {
-            Debug.LogError($"[NetworkManager] Unknown user key response: {result}");
         }
 
         // Invoke all pending callbacks
@@ -146,11 +126,8 @@ public class NetworkManager : Singleton<NetworkManager>
     /// </summary>
     private void PerformInitialSync()
     {
-        Debug.Log("[NetworkManager] Performing initial sync...");
-
         if (string.IsNullOrEmpty(_userKey))
         {
-            Debug.LogError("[NetworkManager] Cannot perform initial sync without user key");
             return;
         }
 
@@ -158,7 +135,6 @@ public class NetworkManager : Singleton<NetworkManager>
         var gameManager = GameManager.Instance;
         if (gameManager == null)
         {
-            Debug.LogError("[NetworkManager] GameManager not found");
             return;
         }
 
@@ -176,7 +152,6 @@ public class NetworkManager : Singleton<NetworkManager>
             };
 
             string dataJson = JsonUtility.ToJson(initialData);
-            Debug.Log($"[NetworkManager] Initial sync data: {dataJson}");
 
 #if UNITY_WEBGL && !UNITY_EDITOR
             Network_SendBulkData(_userKey, dataJson, gameObject.name, nameof(OnInitialSyncComplete));
@@ -185,9 +160,9 @@ public class NetworkManager : Singleton<NetworkManager>
             OnInitialSyncComplete("success:bulk");
 #endif
         }
-        catch (Exception ex)
+        catch
         {
-            Debug.LogError($"[NetworkManager] Error during initial sync: {ex.Message}");
+            // Silently ignore errors
         }
     }
 
@@ -199,30 +174,16 @@ public class NetworkManager : Singleton<NetworkManager>
         if (result.StartsWith("success:"))
         {
             SetSyncCompleted();
-            Debug.Log("[NetworkManager] Initial sync completed successfully");
         }
-        else
-        {
-            Debug.LogError($"[NetworkManager] Initial sync failed: {result}");
-        }
+        // Silently ignore failures
     }
 
     /// <summary>
     /// Check if network operations can be performed
     /// </summary>
-    private bool CanSendData(string operation)
+    private bool CanSendData()
     {
-        if (!IsSyncCompleted)
-        {
-            Debug.LogWarning($"[NetworkManager] Cannot send {operation} - initial sync not completed");
-            return false;
-        }
-        if (string.IsNullOrEmpty(_userKey))
-        {
-            Debug.LogWarning($"[NetworkManager] Cannot send {operation} - no user key");
-            return false;
-        }
-        return true;
+        return IsSyncCompleted && !string.IsNullOrEmpty(_userKey);
     }
 
     /// <summary>
@@ -230,7 +191,7 @@ public class NetworkManager : Singleton<NetworkManager>
     /// </summary>
     public void SendCoinData(int coin)
     {
-        if (!CanSendData("coin data"))
+        if (!CanSendData())
         {
             return;
         }
@@ -238,7 +199,6 @@ public class NetworkManager : Singleton<NetworkManager>
 #if UNITY_WEBGL && !UNITY_EDITOR
         Network_SendData(_userKey, "coin", coin.ToString(), gameObject.name, nameof(OnDataSent));
 #else
-        Debug.Log($"[NetworkManager] (Editor) Sending coin data: {coin}");
         OnDataSent("success:coin");
 #endif
     }
@@ -248,7 +208,7 @@ public class NetworkManager : Singleton<NetworkManager>
     /// </summary>
     public void SendMaxScoreData(int maxScore)
     {
-        if (!CanSendData("max score data"))
+        if (!CanSendData())
         {
             return;
         }
@@ -256,7 +216,6 @@ public class NetworkManager : Singleton<NetworkManager>
 #if UNITY_WEBGL && !UNITY_EDITOR
         Network_SendData(_userKey, "maxScore", maxScore.ToString(), gameObject.name, nameof(OnDataSent));
 #else
-        Debug.Log($"[NetworkManager] (Editor) Sending max score data: {maxScore}");
         OnDataSent("success:maxScore");
 #endif
     }
@@ -266,7 +225,7 @@ public class NetworkManager : Singleton<NetworkManager>
     /// </summary>
     public void SendLevelData(string levelType, int level)
     {
-        if (!CanSendData("level data"))
+        if (!CanSendData())
         {
             return;
         }
@@ -274,25 +233,16 @@ public class NetworkManager : Singleton<NetworkManager>
 #if UNITY_WEBGL && !UNITY_EDITOR
         Network_SendData(_userKey, levelType, level.ToString(), gameObject.name, nameof(OnDataSent));
 #else
-        Debug.Log($"[NetworkManager] (Editor) Sending level data: {levelType}={level}");
         OnDataSent($"success:{levelType}");
 #endif
     }
 
     /// <summary>
-    /// Callback for data sending operations
+    /// Callback for data sending operations - silently handles all results
     /// </summary>
     public void OnDataSent(string result)
     {
-        if (result.StartsWith("success:"))
-        {
-            string dataType = result.Substring(8);
-            Debug.Log($"[NetworkManager] Data sent successfully: {dataType}");
-        }
-        else
-        {
-            Debug.LogError($"[NetworkManager] Error sending data: {result}");
-        }
+        // Silently ignore all results - no feedback to user
     }
 
     /// <summary>

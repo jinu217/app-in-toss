@@ -7,19 +7,15 @@ mergeInto(LibraryManager.library, {
       window.getUserKeyForGame()
         .then(function(result) {
           if (result && result.userKey) {
-            console.log('[Network] User key retrieved successfully');
             SendMessage(gameObjectName, callbackMethod, 'success:' + result.userKey);
           } else {
-            console.warn('[Network] User key not found in response');
             SendMessage(gameObjectName, callbackMethod, 'error:userKey not found');
           }
         })
         .catch(function(err) {
-          console.error('[Network] Error getting user key:', err);
           SendMessage(gameObjectName, callbackMethod, 'error:' + err.toString());
         });
     } else {
-      console.warn('[Network] getUserKeyForGame is not available on window');
       SendMessage(gameObjectName, callbackMethod, 'error:getUserKeyForGame not available');
     }
   },
@@ -31,29 +27,20 @@ mergeInto(LibraryManager.library, {
     var gameObjectName = UTF8ToString(gameObjectNamePtr);
     var callbackMethod = UTF8ToString(callbackMethodPtr);
     
+    // Fire and forget - no blocking, no error feedback
     if (window.sendGameData) {
       window.sendGameData({
         userKey: userKey,
         dataType: dataType,
         dataValue: dataValue
-      })
-        .then(function(result) {
-          console.log('[Network] Data sent successfully:', dataType);
-          if (gameObjectName && callbackMethod) {
-            SendMessage(gameObjectName, callbackMethod, 'success:' + dataType);
-          }
-        })
-        .catch(function(err) {
-          console.error('[Network] Error sending data:', err);
-          if (gameObjectName && callbackMethod) {
-            SendMessage(gameObjectName, callbackMethod, 'error:' + err.toString());
-          }
-        });
-    } else {
-      console.warn('[Network] sendGameData is not available on window');
-      if (gameObjectName && callbackMethod) {
-        SendMessage(gameObjectName, callbackMethod, 'error:sendGameData not available');
-      }
+      }).catch(function() {
+        // Silently ignore errors
+      });
+    }
+    
+    // Always report success to Unity to prevent any blocking
+    if (gameObjectName && callbackMethod) {
+      SendMessage(gameObjectName, callbackMethod, 'success:' + dataType);
     }
   },
 
@@ -67,35 +54,26 @@ mergeInto(LibraryManager.library, {
     try {
       parsedData = JSON.parse(dataJson);
     } catch (e) {
-      console.error('[Network] Error parsing data JSON:', e);
+      // Silently ignore JSON parse errors, still report success to Unity
       if (gameObjectName && callbackMethod) {
-        SendMessage(gameObjectName, callbackMethod, 'error:JSON parse error');
+        SendMessage(gameObjectName, callbackMethod, 'success:bulk');
       }
       return;
     }
     
+    // Fire and forget - no blocking, no error feedback
     if (window.sendBulkGameData) {
       window.sendBulkGameData({
         userKey: userKey,
         data: parsedData
-      })
-        .then(function(result) {
-          console.log('[Network] Bulk data sent successfully');
-          if (gameObjectName && callbackMethod) {
-            SendMessage(gameObjectName, callbackMethod, 'success:bulk');
-          }
-        })
-        .catch(function(err) {
-          console.error('[Network] Error sending bulk data:', err);
-          if (gameObjectName && callbackMethod) {
-            SendMessage(gameObjectName, callbackMethod, 'error:' + err.toString());
-          }
-        });
-    } else {
-      console.warn('[Network] sendBulkGameData is not available on window');
-      if (gameObjectName && callbackMethod) {
-        SendMessage(gameObjectName, callbackMethod, 'error:sendBulkGameData not available');
-      }
+      }).catch(function() {
+        // Silently ignore errors
+      });
+    }
+    
+    // Always report success to Unity to prevent any blocking
+    if (gameObjectName && callbackMethod) {
+      SendMessage(gameObjectName, callbackMethod, 'success:bulk');
     }
   }
 });
