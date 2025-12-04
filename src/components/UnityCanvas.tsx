@@ -5,6 +5,7 @@ import {
   submitGameCenterLeaderBoardScore,
   openGameCenterLeaderboard,
   GoogleAdMob,
+  getUserKeyForGame,
 } from '@apps-in-toss/web-framework';
 import { useUnityAudioVisibility } from './useUnityAudioVisiblity';
 import LoadingOverlay, { type LoadingPhase } from './LoadingOverlay';
@@ -111,12 +112,33 @@ const UnityCanvas = ({ splashImageUrl, splashImageAlt }: UnityCanvasProps) => {
 
     // Network functions for game data synchronization
     // getUserKeyForGame: Retrieves a unique user identifier for the game
-    // This is a placeholder implementation - replace with actual framework import when available
+    // Uses the actual framework function to get the user key
     window.getUserKeyForGame = async () => {
-      // TODO: Import and use getUserKeyForGame from @apps-in-toss/web-framework when available
-      // For now, return a generated key based on environment
       console.log('[Network] getUserKeyForGame called');
-      return { userKey: 'placeholder_user_key' };
+
+      const result = await getUserKeyForGame();
+
+      if (!result) {
+        console.warn('[Network] 지원하지 않는 앱 버전이에요.');
+        return undefined;
+      }
+
+      if (result === 'INVALID_CATEGORY') {
+        console.error('[Network] 게임 카테고리가 아닌 미니앱이에요.');
+        return undefined;
+      }
+
+      if (result === 'ERROR') {
+        console.error('[Network] 사용자 키 조회 중 오류가 발생했어요.');
+        return undefined;
+      }
+
+      if (result.type === 'HASH') {
+        console.log('[Network] 사용자 키 조회 성공');
+        return { userKey: result.hash };
+      }
+
+      return undefined;
     };
 
     // sendGameData: Sends individual game data to the server

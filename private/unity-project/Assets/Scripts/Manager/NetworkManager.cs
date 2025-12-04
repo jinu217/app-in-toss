@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using UnityEngine;
 
@@ -23,7 +24,7 @@ public class NetworkManager : Singleton<NetworkManager>
 
     private string _userKey = null;
     private bool _isUserKeyLoading = false;
-    private Action<string> _pendingUserKeyCallback = null;
+    private readonly List<Action<string>> _pendingCallbacks = new List<Action<string>>();
 
     /// <summary>
     /// Check if initial sync has been completed
@@ -82,12 +83,19 @@ public class NetworkManager : Singleton<NetworkManager>
 
         if (_isUserKeyLoading)
         {
-            _pendingUserKeyCallback += callback;
+            if (callback != null && !_pendingCallbacks.Contains(callback))
+            {
+                _pendingCallbacks.Add(callback);
+            }
             return;
         }
 
         _isUserKeyLoading = true;
-        _pendingUserKeyCallback = callback;
+        if (callback != null)
+        {
+            _pendingCallbacks.Clear();
+            _pendingCallbacks.Add(callback);
+        }
 
 #if UNITY_WEBGL && !UNITY_EDITOR
         Network_GetUserKey(gameObject.name, nameof(OnUserKeyReceived));
@@ -104,33 +112,34 @@ public class NetworkManager : Singleton<NetworkManager>
     {
         _isUserKeyLoading = false;
 
+        string userKeyResult = null;
+
         if (string.IsNullOrEmpty(result))
         {
             Debug.LogError("[NetworkManager] Received empty user key result");
-            _pendingUserKeyCallback?.Invoke(null);
-            _pendingUserKeyCallback = null;
-            return;
         }
-
-        if (result.StartsWith("success:"))
+        else if (result.StartsWith("success:"))
         {
             _userKey = result.Substring(8);
+            userKeyResult = _userKey;
             Debug.Log("[NetworkManager] User key received successfully");
-            _pendingUserKeyCallback?.Invoke(_userKey);
         }
         else if (result.StartsWith("error:"))
         {
             string error = result.Substring(6);
             Debug.LogError($"[NetworkManager] Error getting user key: {error}");
-            _pendingUserKeyCallback?.Invoke(null);
         }
         else
         {
             Debug.LogError($"[NetworkManager] Unknown user key response: {result}");
-            _pendingUserKeyCallback?.Invoke(null);
         }
 
-        _pendingUserKeyCallback = null;
+        // Invoke all pending callbacks
+        foreach (var callback in _pendingCallbacks)
+        {
+            callback?.Invoke(userKeyResult);
+        }
+        _pendingCallbacks.Clear();
     }
 
     /// <summary>

@@ -10,23 +10,23 @@
     "@jridgewell/gen-mapping" "^0.3.5"
     "@jridgewell/trace-mapping" "^0.3.24"
 
-"@apps-in-toss/analytics@1.2.1":
-  version "1.2.1"
-  resolved "https://registry.yarnpkg.com/@apps-in-toss/analytics/-/analytics-1.2.1.tgz#4b8096b4a71fc763ca8e7a44a8dab316afda76d1"
-  integrity sha512-f7DkecR+gM5qtD2zaQiTATgZw3zybJuKmI8ja29U5kO9lSE1DPzUdKUnClu9h+JI4veiQERFJSbPKSsgpxsG9Q==
+"@apps-in-toss/analytics@1.5.1":
+  version "1.5.1"
+  resolved "https://registry.yarnpkg.com/@apps-in-toss/analytics/-/analytics-1.5.1.tgz#e0ee3c40737ae995461dde7aeb77af3a13c58014"
+  integrity sha512-7NjQZR7o8uMMJMwxB/2vSf38ZJjhBfsg6dG/GDAHw6toHNfWSL/FK3M2G2Zw1eqJ2HsmjFVevfml0kKgI14CKw==
 
-"@apps-in-toss/bridge-core@1.2.1":
-  version "1.2.1"
-  resolved "https://registry.yarnpkg.com/@apps-in-toss/bridge-core/-/bridge-core-1.2.1.tgz#379e51e7a0b869e1ba03e6666fde64a14091753c"
-  integrity sha512-n4YGItDvAuO3Yu4AjmHLLf5raT8ob0iE+w8FXAMSOgpJq7NylAb73FxtQezoNXw7anNyzQMaL82iUpRkx6tfxg==
+"@apps-in-toss/bridge-core@1.5.1":
+  version "1.5.1"
+  resolved "https://registry.yarnpkg.com/@apps-in-toss/bridge-core/-/bridge-core-1.5.1.tgz#436531d0a64b9248e67bbafcd1b34b79faf7aa50"
+  integrity sha512-SLOXu1HViV5sbxhCppBtQtIMs9smo+55X9hP5hKv2hPFM0IZqloHEa8d7/Yn9546WRZrShtajgGMdK1+t7hV4A==
 
-"@apps-in-toss/cli@1.2.1":
-  version "1.2.1"
-  resolved "https://registry.yarnpkg.com/@apps-in-toss/cli/-/cli-1.2.1.tgz#75bdde3319ef414287819230663ce948913fb5a4"
-  integrity sha512-YYccuvsv83cBUVlJzcwrWQflNlx3vr+d5J1lmoCKHPS49ujYxnq7rp3FE0cA/COmYE9Mp30s7/wmmInbcMlIlw==
+"@apps-in-toss/cli@1.5.1":
+  version "1.5.1"
+  resolved "https://registry.yarnpkg.com/@apps-in-toss/cli/-/cli-1.5.1.tgz#0719b439f8aafa7b9645ceb3bc38c5c380d4a29d"
+  integrity sha512-94TIHMbHGUUXWnlnq/fL3n6ZX7489N1waTwz9VKegjApCeMWRxzH7EldLIip8O2RDfCAFvmTvze8uAwEPYEhwg==
   dependencies:
     "@clack/prompts" "^0.10.0"
-    "@granite-js/utils" "0.1.22"
+    "@granite-js/utils" "0.1.31"
     "@sentry/cli" "^2.46.0"
     clipanion "^4.0.0-rc.4"
     dedent "^1.6.0"
@@ -35,35 +35,35 @@
     source-map "^0.8.0-beta.0"
     unzipper "^0.12.3"
 
-"@apps-in-toss/framework@1.2.1":
-  version "1.2.1"
-  resolved "https://registry.yarnpkg.com/@apps-in-toss/framework/-/framework-1.2.1.tgz#f5dbff03ab0a281a387e029384b93f24cafbe91d"
-  integrity sha512-rLsxVhAAM/2CJQGZwtUsYg9XomhpCNGHQe1F62mjZXNlc+WhNJyivNh4Gnwtk+mvW8XcFPweancbJtjz0Fv+ww==
+"@apps-in-toss/framework@1.5.1":
+  version "1.5.1"
+  resolved "https://registry.yarnpkg.com/@apps-in-toss/framework/-/framework-1.5.1.tgz#3e0506f965c3d0fb55c8458aa7667ab3381408cc"
+  integrity sha512-pBUnXt58wbBlYOu4xfwgcUuqcdNjbq5sp8KTK92ckdM+RHiWiwiC3VsXu+oPlHiXcm4dRIuCgSHqxf6o5IvjeA==
   dependencies:
-    "@apps-in-toss/analytics" "1.2.1"
-    "@apps-in-toss/cli" "1.2.1"
-    "@apps-in-toss/native-modules" "1.2.1"
-    "@apps-in-toss/plugins" "1.2.1"
-    "@apps-in-toss/types" "1.2.1"
+    "@apps-in-toss/analytics" "1.5.1"
+    "@apps-in-toss/cli" "1.5.1"
+    "@apps-in-toss/native-modules" "1.5.1"
+    "@apps-in-toss/plugins" "1.5.1"
+    "@apps-in-toss/types" "1.5.1"
     es-hangul "^2.3.2"
 
-"@apps-in-toss/native-modules@1.2.1":
-  version "1.2.1"
-  resolved "https://registry.yarnpkg.com/@apps-in-toss/native-modules/-/native-modules-1.2.1.tgz#1430042c9323d453c6e5a7c9b000466404bd3856"
-  integrity sha512-In584DtLTjD6Xpue2RaepdHpydujmtal5O3933XX5pB48pqSTiZWglQO1RhcsgNSp3bm91ukZb2ewMJLSbFHnw==
+"@apps-in-toss/native-modules@1.5.1":
+  version "1.5.1"
+  resolved "https://registry.yarnpkg.com/@apps-in-toss/native-modules/-/native-modules-1.5.1.tgz#7cf52394a097b32444f088d5e5eb2430fdd69856"
+  integrity sha512-Q6d4dbDU0rhsjjmUDQ5SPfqEu0bcTGzfpDsPqY9ySPQrKsV77S92GNh/FBkw4iDAs0gl9wTYEn9VrzNpI2eoAQ==
   dependencies:
-    "@apps-in-toss/types" "^1.2.1"
+    "@apps-in-toss/types" "^1.5.1"
     es-toolkit "^1.39.3"
 
-"@apps-in-toss/plugins@1.2.1":
-  version "1.2.1"
-  resolved "https://registry.yarnpkg.com/@apps-in-toss/plugins/-/plugins-1.2.1.tgz#65be672733c8d5bc01b23bf27c0a036286d75111"
-  integrity sha512-AfM5nNVFFxXX5jUmg1Ng7ni5pd7zUIPM2etw/O9u0DMo1jP24okTTf4j60I6Cs1Cp2YQsqldFJbJrLvjXCdJJQ==
+"@apps-in-toss/plugins@1.5.1":
+  version "1.5.1"
+  resolved "https://registry.yarnpkg.com/@apps-in-toss/plugins/-/plugins-1.5.1.tgz#818fe251711cbd8b41497284bd5a3e1acc32651e"
+  integrity sha512-8oosi1L/W6p4yvidIrBCAegv/cP/XlSHg2x3B185l+dFaMLRsQuGXx/NMv12uyan5pH9Ksbt9TyEbM+LaUiQMQ==
   dependencies:
-    "@granite-js/plugin-core" "0.1.22"
-    "@granite-js/plugin-micro-frontend" "0.1.22"
-    "@granite-js/plugin-sentry" "0.1.22"
-    "@granite-js/utils" "0.1.22"
+    "@granite-js/plugin-core" "0.1.31"
+    "@granite-js/plugin-micro-frontend" "0.1.31"
+    "@granite-js/plugin-sentry" "0.1.31"
+    "@granite-js/utils" "0.1.31"
     archiver "^7.0.1"
     connect "^3.7.0"
     esbuild "0.25.5"
@@ -71,41 +71,41 @@
     picocolors "^1.1.1"
     uuidv7 "^1.0.2"
 
-"@apps-in-toss/types@1.2.1", "@apps-in-toss/types@^1.2.1":
-  version "1.2.1"
-  resolved "https://registry.yarnpkg.com/@apps-in-toss/types/-/types-1.2.1.tgz#6aaab1f446309cdad44da1594c65011a50840f07"
-  integrity sha512-tnVbEnSMPe7d8M1K91fc3LLtuHA/YufWRmbS2/kwvedxgLiwFIAmt25Z8GUv87ycwUbZwAweSbIlfSilX3lfYA==
+"@apps-in-toss/types@1.5.1", "@apps-in-toss/types@^1.5.1":
+  version "1.5.1"
+  resolved "https://registry.yarnpkg.com/@apps-in-toss/types/-/types-1.5.1.tgz#cc1de58291dffb6e56611fcf69ce6f8061b4cc8a"
+  integrity sha512-LEgH9TDMh8fhcIn7B/HllzbLURnhxAkXcwV3Ea/P1Li/Dk/9tqU9HFV0FxLDNF8g5t9xHSNIutzniiJJglzoTg==
 
-"@apps-in-toss/web-analytics@1.2.1":
-  version "1.2.1"
-  resolved "https://registry.yarnpkg.com/@apps-in-toss/web-analytics/-/web-analytics-1.2.1.tgz#a3ff55ec2517f1b36cf97626575a86a0fd45baf0"
-  integrity sha512-a5VB7Qttw0FpXvu2NCUey1WeHJ/Hchb3DcBtsYiYsWLrLEcUcWzapgvI64tW4d5axdJqaFSpYfKxQGlS+Kr3gg==
+"@apps-in-toss/web-analytics@1.5.1":
+  version "1.5.1"
+  resolved "https://registry.yarnpkg.com/@apps-in-toss/web-analytics/-/web-analytics-1.5.1.tgz#a268e99a610635fd3ea759e5e73f25bdcf417cac"
+  integrity sha512-nBo0czXHUV9x9+EHEgySfJdeR6nrEQZZ4VDBqVWnb55aMaTqGBjXwoDwynhvOrM6tX9WwIJ+j8PA3QL9DREUMg==
 
-"@apps-in-toss/web-bridge@1.2.1":
-  version "1.2.1"
-  resolved "https://registry.yarnpkg.com/@apps-in-toss/web-bridge/-/web-bridge-1.2.1.tgz#b50801f2771d48080fad78a9c9f77eced66de42b"
-  integrity sha512-0YKitOxZkWS30vhEg7KWeWnxIXGdhfsHUAxU0cbGTEEGLgcVbCafNtmG4uaFdvWIRa37soJ2anFieGfxuI7Lhw==
+"@apps-in-toss/web-bridge@1.5.1":
+  version "1.5.1"
+  resolved "https://registry.yarnpkg.com/@apps-in-toss/web-bridge/-/web-bridge-1.5.1.tgz#cc991e9dbee92e1ef3b59558a369ff1902613a8c"
+  integrity sha512-x1OkOln7Sm/NAwarSST6lVhoLSXSdVDeFoYvjvH8GwCKpuO4UX9KeYQALXIru6ATErrAjeXNOLmSxKOn+jWHkw==
   dependencies:
-    "@apps-in-toss/types" "1.2.1"
+    "@apps-in-toss/types" "1.5.1"
 
-"@apps-in-toss/web-framework@^1.2.1":
-  version "1.2.1"
-  resolved "https://registry.yarnpkg.com/@apps-in-toss/web-framework/-/web-framework-1.2.1.tgz#97b74e6b6a340bfaa3fc94e6939f6174c1d5338d"
-  integrity sha512-7RWbbPgUqLyD56rov0VM5YsvGIyjyVfBKyPsjPBUwoqHbGWKjKx1Bn3giJSGyKcyxZC/wvMQ+GpLWx+eM8k4OA==
+"@apps-in-toss/web-framework@^1.5.1":
+  version "1.5.1"
+  resolved "https://registry.yarnpkg.com/@apps-in-toss/web-framework/-/web-framework-1.5.1.tgz#7f42d9bfa4e0cdb20b79df1eea17df7a6d323cb8"
+  integrity sha512-0D/SpGO/LoQReM6PR+NH1yUVszHhHG4pf6Fp1qtTpsvCJe3sK/CuJm4yKTS+fbkTGEboFUuBsIfbANygQnN0vg==
   dependencies:
-    "@apps-in-toss/bridge-core" "1.2.1"
-    "@apps-in-toss/cli" "1.2.1"
-    "@apps-in-toss/framework" "1.2.1"
-    "@apps-in-toss/plugins" "1.2.1"
-    "@apps-in-toss/web-analytics" "1.2.1"
-    "@apps-in-toss/web-bridge" "1.2.1"
+    "@apps-in-toss/bridge-core" "1.5.1"
+    "@apps-in-toss/cli" "1.5.1"
+    "@apps-in-toss/framework" "1.5.1"
+    "@apps-in-toss/plugins" "1.5.1"
+    "@apps-in-toss/web-analytics" "1.5.1"
+    "@apps-in-toss/web-bridge" "1.5.1"
     "@babel/core" "7.23.9"
-    "@granite-js/cli" "0.1.22"
-    "@granite-js/mpack" "0.1.22"
-    "@granite-js/native" "0.1.22"
-    "@granite-js/plugin-core" "0.1.22"
-    "@granite-js/react-native" "0.1.22"
-    "@granite-js/utils" "0.1.22"
+    "@granite-js/cli" "0.1.31"
+    "@granite-js/mpack" "0.1.31"
+    "@granite-js/native" "0.1.31"
+    "@granite-js/plugin-core" "0.1.31"
+    "@granite-js/react-native" "0.1.31"
+    "@granite-js/utils" "0.1.31"
 
 "@babel/code-frame@7.24.7":
   version "7.24.7"
@@ -1279,7 +1279,20 @@
     "@babel/parser" "^7.27.2"
     "@babel/types" "^7.27.1"
 
-"@babel/traverse--for-generate-function-map@npm:@babel/traverse@^7.25.3", "@babel/traverse@^7.14.0", "@babel/traverse@^7.20.0", "@babel/traverse@^7.23.9", "@babel/traverse@^7.25.3", "@babel/traverse@^7.27.1", "@babel/traverse@^7.28.0", "@babel/traverse@^7.28.3", "@babel/traverse@^7.28.4":
+"@babel/traverse--for-generate-function-map@npm:@babel/traverse@^7.25.3":
+  version "7.28.4"
+  resolved "https://registry.yarnpkg.com/@babel/traverse/-/traverse-7.28.4.tgz#8d456101b96ab175d487249f60680221692b958b"
+  integrity sha512-YEzuboP2qvQavAcjgQNVgsvHIDv6ZpwXvcvjmyySP2DIMuByS/6ioU5G9pYrWHM6T2YDfc7xga9iNzYOs12CFQ==
+  dependencies:
+    "@babel/code-frame" "^7.27.1"
+    "@babel/generator" "^7.28.3"
+    "@babel/helper-globals" "^7.28.0"
+    "@babel/parser" "^7.28.4"
+    "@babel/template" "^7.27.2"
+    "@babel/types" "^7.28.4"
+    debug "^4.3.1"
+
+"@babel/traverse@^7.14.0", "@babel/traverse@^7.20.0", "@babel/traverse@^7.23.9", "@babel/traverse@^7.25.3", "@babel/traverse@^7.27.1", "@babel/traverse@^7.28.0", "@babel/traverse@^7.28.3", "@babel/traverse@^7.28.4":
   version "7.28.4"
   resolved "https://registry.yarnpkg.com/@babel/traverse/-/traverse-7.28.4.tgz#8d456101b96ab175d487249f60680221692b958b"
   integrity sha512-YEzuboP2qvQavAcjgQNVgsvHIDv6ZpwXvcvjmyySP2DIMuByS/6ioU5G9pYrWHM6T2YDfc7xga9iNzYOs12CFQ==
@@ -1838,14 +1851,14 @@
     fastq "^1.17.0"
     glob "^10.3.4"
 
-"@granite-js/cli@0.1.22":
-  version "0.1.22"
-  resolved "https://registry.yarnpkg.com/@granite-js/cli/-/cli-0.1.22.tgz#18b4c0f4543297d0df881c696eb8ee585e463dcd"
-  integrity sha512-cMrPQq/mRjd2+38r3B/RDnU8Bjij/13ngtv31qzCTSTeSrR2bR2OpQ5+jSzkzo5yqsbA7mSBu8VWdF0z2JtM3Q==
+"@granite-js/cli@0.1.31":
+  version "0.1.31"
+  resolved "https://registry.yarnpkg.com/@granite-js/cli/-/cli-0.1.31.tgz#78f41ab28b8be86fff9e6ce798bbd39e057e372b"
+  integrity sha512-3HDxr1Yfx+qKIrgMWZuN+F5iO0JNp8DV9/avu+6bxujotEX21qDQzyOlmcQMC7DLwZcIjBF5wnpJQ7DaJJVOvg==
   dependencies:
-    "@granite-js/mpack" "0.1.22"
-    "@granite-js/plugin-core" "0.1.22"
-    "@granite-js/utils" "0.1.22"
+    "@granite-js/mpack" "0.1.31"
+    "@granite-js/plugin-core" "0.1.31"
+    "@granite-js/utils" "0.1.31"
     "@inquirer/prompts" "^7.2.3"
     "@shopify/semaphore" "^3.1.0"
     chalk "^4"
@@ -1859,34 +1872,34 @@
     typanion "^3.14.0"
     zod "3.24.4"
 
-"@granite-js/devtools-frontend@0.1.22":
-  version "0.1.22"
-  resolved "https://registry.yarnpkg.com/@granite-js/devtools-frontend/-/devtools-frontend-0.1.22.tgz#b41d45e0b4ea6c50c39e93a79e1fd2f270198e77"
-  integrity sha512-9BG5Lc9gJcIP7cilOV2exJR8yfhGjdWZduhIIAXnn1YX94fBYxOtpaQlQdwJBaA3k3oaHEa8qoW70O9St54p3A==
+"@granite-js/devtools-frontend@0.1.31":
+  version "0.1.31"
+  resolved "https://registry.yarnpkg.com/@granite-js/devtools-frontend/-/devtools-frontend-0.1.31.tgz#ab5d97989b508c753fd6ac10d576f4d4cc678bde"
+  integrity sha512-QxQtq7LB62cScZZn4IGo3nU0cNMt1Tq3ey5nExHmPEnDD7MXCMok10yzlNPt10SwvOjC6VSRwW5b7PdVL5EAXQ==
 
-"@granite-js/image@0.1.22":
-  version "0.1.22"
-  resolved "https://registry.yarnpkg.com/@granite-js/image/-/image-0.1.22.tgz#d7a84c6edd42b46f2c803f4979c35239ce1adca0"
-  integrity sha512-en7dthY64DYZte0F2WuRnPJMThk4jo+alenxOka+RBkOtLnVQwGvbZQKDRk8Cm2xNiPB1IRWwDqZf/qnf875iQ==
+"@granite-js/image@0.1.31":
+  version "0.1.31"
+  resolved "https://registry.yarnpkg.com/@granite-js/image/-/image-0.1.31.tgz#5306a9b0a88f9ab539818560c239f8fb7f61a742"
+  integrity sha512-U9ezqrYpwIG7Gg6BsY1m69QUkOpizr3/v7Rn27fg2tkRYZ3D2kXM5oAj/POMglf5NpvM54ozT3tLNqHh7+t9vg==
   dependencies:
     react-simplikit "^0.0.40"
 
-"@granite-js/jest@0.1.22":
-  version "0.1.22"
-  resolved "https://registry.yarnpkg.com/@granite-js/jest/-/jest-0.1.22.tgz#ac7746e3385b99bdc807654b99aa67389a946e07"
-  integrity sha512-N6I+CIeOXPoBlxnmVwvDpwY7D8M8MpN4NGCIjTfBcaGPfqcGz7r1ZtwS9K8E/tEqSdW102jOTd24wY8D+r9jbQ==
+"@granite-js/jest@0.1.31":
+  version "0.1.31"
+  resolved "https://registry.yarnpkg.com/@granite-js/jest/-/jest-0.1.31.tgz#be98633a6396929d534b52e47bc81f8a90882802"
+  integrity sha512-yYUujI/uuoIWF/We7m8Ada2EPScKXiP8DIfMvurxTnYcpPbpEM68bb7B4G1gjynGzmcCFBG4l9ZAoBwuX44nSA==
   dependencies:
     jest "^29.7.0"
 
-"@granite-js/lottie@0.1.22":
-  version "0.1.22"
-  resolved "https://registry.yarnpkg.com/@granite-js/lottie/-/lottie-0.1.22.tgz#3d3cb2e58a2957348c9684f48a4f2319c59cca9f"
-  integrity sha512-QNYGwWSxeR4ShzMbwP1vPNcXuzBn9hu4LgI2wJ0z1lRLBGgYyM2G9j2r3yzQ4hQd2lE4Om9G2TESwpSQ5HuuEQ==
+"@granite-js/lottie@0.1.31":
+  version "0.1.31"
+  resolved "https://registry.yarnpkg.com/@granite-js/lottie/-/lottie-0.1.31.tgz#1ba609c67f138dcd68c41200b79f74fe31cd8a5b"
+  integrity sha512-Po66vjZw6PXovTnoDBqrZ2+KLWxj7PEE8uleMm5dSlLfuQ3XWIhY6wDZ5saMpToHgG35YqG8a5bYWNgrGz0tHQ==
 
-"@granite-js/mpack@0.1.22":
-  version "0.1.22"
-  resolved "https://registry.yarnpkg.com/@granite-js/mpack/-/mpack-0.1.22.tgz#2a804dedb61abdd2fd38b1442a58c101bddd51a4"
-  integrity sha512-ItFqOQ+m/e1IyTftoydcdNP8HxFyrKVnrZCPIZ7l9a0GsmtcwRneK9RCNjjEvNlUR2uceaMLlY23mMoLQpmZsg==
+"@granite-js/mpack@0.1.31":
+  version "0.1.31"
+  resolved "https://registry.yarnpkg.com/@granite-js/mpack/-/mpack-0.1.31.tgz#202d8efe5e5f9057ca243e313d805708e6f8ba25"
+  integrity sha512-p9i543ZyUEUGgWlhyDdY+o532cRH9W86XpN1PrlUM+468pvCuDj1Xf+YWZuyvEtdbpJCtzxg4J5zoIJ/sMiWyg==
   dependencies:
     "@babel/code-frame" "7.24.7"
     "@babel/core" "7.23.9"
@@ -1903,9 +1916,9 @@
     "@babel/traverse" "^7.14.0"
     "@babel/types" "^7.0.0"
     "@fastify/static" "7.0.1"
-    "@granite-js/devtools-frontend" "0.1.22"
-    "@granite-js/plugin-core" "0.1.22"
-    "@granite-js/utils" "0.1.22"
+    "@granite-js/devtools-frontend" "0.1.31"
+    "@granite-js/plugin-core" "0.1.31"
+    "@granite-js/utils" "0.1.31"
     "@inquirer/prompts" "^7.2.3"
     "@react-native-community/cli-plugin-metro" "11.3.7"
     "@react-native-community/cli-server-api" "11.3.7"
@@ -1981,10 +1994,10 @@
     yargs "^15.3.1"
     zod "3.24.4"
 
-"@granite-js/native@0.1.22":
-  version "0.1.22"
-  resolved "https://registry.yarnpkg.com/@granite-js/native/-/native-0.1.22.tgz#8df8e4022e18b128a27d71b2283af3acd4c0f3e3"
-  integrity sha512-k4ec2XVSKYK0D8oDKUIZDBi42Gxmy8UCaIc1WJ5VRBCNVFNTPLb/LiN6q66pE/fiGQKgawyDj05EJ5rJHK6VVA==
+"@granite-js/native@0.1.31":
+  version "0.1.31"
+  resolved "https://registry.yarnpkg.com/@granite-js/native/-/native-0.1.31.tgz#e29698857b0dcfb83812e6b2f78be089fc50d3fb"
+  integrity sha512-90fpfQwe/GicnxrD8+3NIbzA3sRagIAEx2y3Wzq6ePXgRJg8lQrW2bviyeLIEY3TOPP8MjlmXFKyJMf2O4jJ9g==
   dependencies:
     "@react-native-async-storage/async-storage" "1.18.2"
     "@react-native-community/blur" "4.3.2"
@@ -2003,15 +2016,16 @@
     react-native-video "6.0.0-alpha.6"
     react-native-webview "13.6.2"
 
-"@granite-js/plugin-core@0.1.22":
-  version "0.1.22"
-  resolved "https://registry.yarnpkg.com/@granite-js/plugin-core/-/plugin-core-0.1.22.tgz#6c02fe7473f3c22d032e12fca35a5c26331727ba"
-  integrity sha512-ONsca8/5LTCe1w9OA59du1Q4uADgEKljJMZd3f+69GQ1/ZaAwF5FVMi1UG57xbmSWy7+L0krSd5jOtV0AzYNQA==
+"@granite-js/plugin-core@0.1.31":
+  version "0.1.31"
+  resolved "https://registry.yarnpkg.com/@granite-js/plugin-core/-/plugin-core-0.1.31.tgz#2e283926a510df46189ed60b8f788d7b7ed8c0ad"
+  integrity sha512-A/9uBDyk9XchvL28PdKpaheI/ptoaGPssx+67WyP5sahg5UNG3DCdVPJk3g0WjQJnpld7t1fd8OaCVMh1fl9Rg==
   dependencies:
-    "@granite-js/utils" "0.1.22"
+    "@granite-js/utils" "0.1.31"
     "@swc/core" "1.5.24"
     "@types/babel__core" "^7"
     "@types/connect" "^3"
+    "@types/ws" "^8.18.0"
     cosmiconfig "^9.0.0"
     cosmiconfig-typescript-loader "^5.1.0"
     es-toolkit "^1.39.8"
@@ -2019,51 +2033,52 @@
     fastify "4.14.0"
     zod "^4.0.10"
 
-"@granite-js/plugin-micro-frontend@0.1.22":
-  version "0.1.22"
-  resolved "https://registry.yarnpkg.com/@granite-js/plugin-micro-frontend/-/plugin-micro-frontend-0.1.22.tgz#c9f1bef41a1752bcbccfa756ebb5e0a45ca397bf"
-  integrity sha512-8CN1FSPKWScfVbegezoNWznvSI8oVbr/HeieyLU/WW1+ugC5Pl2a3PULPQmY9b0yGUSpKKGBBuo6XSPOOAuyVA==
+"@granite-js/plugin-micro-frontend@0.1.31":
+  version "0.1.31"
+  resolved "https://registry.yarnpkg.com/@granite-js/plugin-micro-frontend/-/plugin-micro-frontend-0.1.31.tgz#23e660155e11cc4d4951fee780f5368eabcb97f7"
+  integrity sha512-9XARVueQ95DR5MwHtwKYic4cDMdq/oUvQYD5VM1mgfrSiTwV1oKbT9vHaeK7dEi2hYnXgio1Q0nAL8IyY0/0dg==
   dependencies:
-    "@granite-js/plugin-core" "0.1.22"
-    "@granite-js/utils" "0.1.22"
+    "@granite-js/plugin-core" "0.1.31"
+    "@granite-js/utils" "0.1.31"
     es-toolkit "^1.39.8"
     picocolors "^1.1.1"
 
-"@granite-js/plugin-sentry@0.1.22":
-  version "0.1.22"
-  resolved "https://registry.yarnpkg.com/@granite-js/plugin-sentry/-/plugin-sentry-0.1.22.tgz#889f8b6c095bfa24001a74456881358c3dab98bb"
-  integrity sha512-bCQGUWgqZtwUO+W8M1omJ20lVLgTTFPbV1nm3EVsvg0PnVKlsHg0P/FcUOfSYoaEabd49zSsvinvmAsg6W8L4w==
+"@granite-js/plugin-sentry@0.1.31":
+  version "0.1.31"
+  resolved "https://registry.yarnpkg.com/@granite-js/plugin-sentry/-/plugin-sentry-0.1.31.tgz#16a29cdcc5a90249fda75c558c00cc3be97b2e47"
+  integrity sha512-3Xa+w7j5rfd7TjprkTC/37XEuV6ARVWdSXFoCwzYnQL5ObHRr75gYLK7ShHHnVbhqz9ryy5VoPrJBJAcbtJaYA==
   dependencies:
-    "@granite-js/plugin-core" "0.1.22"
-    "@granite-js/utils" "0.1.22"
+    "@granite-js/plugin-core" "0.1.31"
+    "@granite-js/utils" "0.1.31"
     "@sentry/cli" "^2.45.0"
     es-toolkit "^1.39.8"
     execa "^5"
 
-"@granite-js/react-native@0.1.22":
-  version "0.1.22"
-  resolved "https://registry.yarnpkg.com/@granite-js/react-native/-/react-native-0.1.22.tgz#a70e7922cf9a4a32dedf37104d6c0531bc6deff9"
-  integrity sha512-Vd/NOLe9xmGSlO+Uu5HqX0UYKfN0NGTHLxyDECbfQjqnupRbOUH3g80Iq85bGQ5e6LFq+dubtmihM1f8pAfXbg==
+"@granite-js/react-native@0.1.31":
+  version "0.1.31"
+  resolved "https://registry.yarnpkg.com/@granite-js/react-native/-/react-native-0.1.31.tgz#7889f59be83144e9792043dabf15df540ec517f4"
+  integrity sha512-cS9NECl3vLLEu+1Yg73CX+vtWCdF/3HcSS5Yls/7ks3GGHIHQOf1lhTr0n5ah0rWZMdynqCRmHW0zEF8u2X78g==
   dependencies:
-    "@granite-js/cli" "0.1.22"
-    "@granite-js/image" "0.1.22"
-    "@granite-js/jest" "0.1.22"
-    "@granite-js/lottie" "0.1.22"
-    "@granite-js/mpack" "0.1.22"
-    "@granite-js/plugin-core" "0.1.22"
-    "@granite-js/style-utils" "0.1.22"
+    "@granite-js/cli" "0.1.31"
+    "@granite-js/image" "0.1.31"
+    "@granite-js/jest" "0.1.31"
+    "@granite-js/lottie" "0.1.31"
+    "@granite-js/mpack" "0.1.31"
+    "@granite-js/plugin-core" "0.1.31"
+    "@granite-js/style-utils" "0.1.31"
+    "@standard-schema/spec" "^1.0.0"
     es-toolkit "^1.39.8"
-    react-native-url-polyfill "1.3.0"
+    react-native-url-polyfill "3.0.0"
 
-"@granite-js/style-utils@0.1.22":
-  version "0.1.22"
-  resolved "https://registry.yarnpkg.com/@granite-js/style-utils/-/style-utils-0.1.22.tgz#0637ab98cf9d750e0ff674fd16a1ddcf9e978f1a"
-  integrity sha512-1nwMUFTx9fvhfB8iV5bKXYeHsSjGrfatpye6WmSNNjti3otG7NjmdKoOYp3dlMJSmKiJO/CM8hz4mzgecPbRDQ==
+"@granite-js/style-utils@0.1.31":
+  version "0.1.31"
+  resolved "https://registry.yarnpkg.com/@granite-js/style-utils/-/style-utils-0.1.31.tgz#f128374ae2f396170f8f0b7559ef1484c5893b47"
+  integrity sha512-h2Xqns85GK+XNeD/58jIqHT0Js2NIOUoQ6OyWNPeMos7d3AoQqCyoSPz89ffmFko3bHdxf2B3KtDbCax88TsBA==
 
-"@granite-js/utils@0.1.22":
-  version "0.1.22"
-  resolved "https://registry.yarnpkg.com/@granite-js/utils/-/utils-0.1.22.tgz#215e7971d2a9b61d6147554c298b4721b781ed24"
-  integrity sha512-RMV8Z9gmcC2kF6nR9FnNctnS/bVGFy1YZOV3Wl0/W+1ToLiXAZfL0iGtZKQypve9DgISuA4uoxqNVOCt4WtshA==
+"@granite-js/utils@0.1.31":
+  version "0.1.31"
+  resolved "https://registry.yarnpkg.com/@granite-js/utils/-/utils-0.1.31.tgz#a675d138e1c940c5d687c3bd1184f6da86c18f12"
+  integrity sha512-mLNlIf0g8Aeaj3ihyJmTSC5ZbJqPlDDnHCa1sw+oeuWzpqCJvx59pkzMqMFcK22VvFvHt244AnE6ACgspfIKOQ==
   dependencies:
     yauzl "^3.2.0"
 
@@ -3004,6 +3019,11 @@
   dependencies:
     "@sinonjs/commons" "^3.0.0"
 
+"@standard-schema/spec@^1.0.0":
+  version "1.0.0"
+  resolved "https://registry.yarnpkg.com/@standard-schema/spec/-/spec-1.0.0.tgz#f193b73dc316c4170f2e82a881da0f550d551b9c"
+  integrity sha512-m2bOd0f2RT9k8QJx1JN85cZYyH1RqFBdlwtkSlf4tBDYLCiiZnv1fIIwacK6cqwXavOydf0NPToMQgpKq+dVlA==
+
 "@swc/core-darwin-arm64@1.5.24":
   version "1.5.24"
   resolved "https://registry.yarnpkg.com/@swc/core-darwin-arm64/-/core-darwin-arm64-1.5.24.tgz#71875695bc617e57c2d93352f48317b4c41e0240"
@@ -3209,6 +3229,13 @@
   version "2.0.3"
   resolved "https://registry.yarnpkg.com/@types/stack-utils/-/stack-utils-2.0.3.tgz#6209321eb2c1712a7e7466422b8cb1fc0d9dd5d8"
   integrity sha512-9aEbYZ3TbYMznPdcdr3SmIrLXwC/AKZXQeCf9Pgao5CKb8CyHuEX5jzWPTkvregvhRJHcpRO6BFoGW9ycaOkYw==
+
+"@types/ws@^8.18.0":
+  version "8.18.1"
+  resolved "https://registry.yarnpkg.com/@types/ws/-/ws-8.18.1.tgz#48464e4bf2ddfd17db13d845467f6070ffea4aa9"
+  integrity sha512-ThVF6DCVhA8kUGy+aazFQ4kXQ7E1Ty7A3ypFOe0IcJV8O/M511G99AW24irKrW56Wt44yG9+ij8FaqoBGkuBXg==
+  dependencies:
+    "@types/node" "*"
 
 "@types/yargs-parser@*":
   version "21.0.3"
@@ -7971,10 +7998,10 @@ react-native-svg@13.14.0:
     css-select "^5.1.0"
     css-tree "^1.1.3"
 
-react-native-url-polyfill@1.3.0:
-  version "1.3.0"
-  resolved "https://registry.yarnpkg.com/react-native-url-polyfill/-/react-native-url-polyfill-1.3.0.tgz#c1763de0f2a8c22cc3e959b654c8790622b6ef6a"
-  integrity sha512-w9JfSkvpqqlix9UjDvJjm1EjSt652zVQ6iwCIj1cVVkwXf4jQhQgTNXY6EVTwuAmUjg6BC6k9RHCBynoLFo3IQ==
+react-native-url-polyfill@3.0.0:
+  version "3.0.0"
+  resolved "https://registry.yarnpkg.com/react-native-url-polyfill/-/react-native-url-polyfill-3.0.0.tgz#16b809c35d45f7d4cf968967bc35ab73b7542826"
+  integrity sha512-aA5CiuUCUb/lbrliVCJ6lZ17/RpNJzvTO/C7gC/YmDQhTUoRD5q5HlJfwLWcxz4VgAhHwXKzhxH+wUN24tAdqg==
   dependencies:
     whatwg-url-without-unicode "8.0.0-3"
 
@@ -8641,7 +8668,16 @@ string-length@^4.0.1:
     char-regex "^1.0.2"
     strip-ansi "^6.0.0"
 
-"string-width-cjs@npm:string-width@^4.2.0", string-width@^4.1.0, string-width@^4.2.0, string-width@^4.2.3:
+"string-width-cjs@npm:string-width@^4.2.0":
+  version "4.2.3"
+  resolved "https://registry.yarnpkg.com/string-width/-/string-width-4.2.3.tgz#269c7117d27b05ad2e536830a8ec895ef9c6d010"
+  integrity sha512-wKyQRQpjJ0sIp62ErSZdGsjMJWsap5oRNihHhu6G7JVO/9jIB6UyevL+tXuOqrng8j/cxKTWyWUwvSTriiZz/g==
+  dependencies:
+    emoji-regex "^8.0.0"
+    is-fullwidth-code-point "^3.0.0"
+    strip-ansi "^6.0.1"
+
+string-width@^4.1.0, string-width@^4.2.0, string-width@^4.2.3:
   version "4.2.3"
   resolved "https://registry.yarnpkg.com/string-width/-/string-width-4.2.3.tgz#269c7117d27b05ad2e536830a8ec895ef9c6d010"
   integrity sha512-wKyQRQpjJ0sIp62ErSZdGsjMJWsap5oRNihHhu6G7JVO/9jIB6UyevL+tXuOqrng8j/cxKTWyWUwvSTriiZz/g==
@@ -8673,7 +8709,14 @@ string_decoder@~1.1.1:
   dependencies:
     safe-buffer "~5.1.0"
 
-"strip-ansi-cjs@npm:strip-ansi@^6.0.1", strip-ansi@^6.0.0, strip-ansi@^6.0.1:
+"strip-ansi-cjs@npm:strip-ansi@^6.0.1":
+  version "6.0.1"
+  resolved "https://registry.yarnpkg.com/strip-ansi/-/strip-ansi-6.0.1.tgz#9e26c63d30f53443e9489495b2105d37b67a85d9"
+  integrity sha512-Y38VPSHcqkFrCpFnQ9vuSXmquuv5oXOKpGeT6aGrr3o3Gc9AlVa6JBfUSOCnbxGGZF+/0ooI7KrPuUSztUdU5A==
+  dependencies:
+    ansi-regex "^5.0.1"
+
+strip-ansi@^6.0.0, strip-ansi@^6.0.1:
   version "6.0.1"
   resolved "https://registry.yarnpkg.com/strip-ansi/-/strip-ansi-6.0.1.tgz#9e26c63d30f53443e9489495b2105d37b67a85d9"
   integrity sha512-Y38VPSHcqkFrCpFnQ9vuSXmquuv5oXOKpGeT6aGrr3o3Gc9AlVa6JBfUSOCnbxGGZF+/0ooI7KrPuUSztUdU5A==
@@ -9234,7 +9277,7 @@ word-wrap@^1.2.5:
   resolved "https://registry.yarnpkg.com/word-wrap/-/word-wrap-1.2.5.tgz#d2c45c6dd4fbce621a66f136cbe328afd0410b34"
   integrity sha512-BN22B5eaMMI9UMtjrGd5g5eCYPpCPDUy0FJXbYsaT5zYxjFOckS53SQDE3pWkVoWpHXVb3BrYcEN4Twa55B5cA==
 
-"wrap-ansi-cjs@npm:wrap-ansi@^7.0.0", wrap-ansi@^7.0.0:
+"wrap-ansi-cjs@npm:wrap-ansi@^7.0.0":
   version "7.0.0"
   resolved "https://registry.yarnpkg.com/wrap-ansi/-/wrap-ansi-7.0.0.tgz#67e145cff510a6a6984bdf1152911d69d2eb9e43"
   integrity sha512-YVGIj2kamLSTxw6NsZjoBxfSwsn0ycdesmc4p+Q21c5zPuZ1pl+NfxVdxPtdHvmNVOQ6XSYG4AUtyt/Fi7D16Q==
@@ -9247,6 +9290,15 @@ wrap-ansi@^6.2.0:
   version "6.2.0"
   resolved "https://registry.yarnpkg.com/wrap-ansi/-/wrap-ansi-6.2.0.tgz#e9393ba07102e6c91a3b221478f0257cd2856e53"
   integrity sha512-r6lPcBGxZXlIcymEu7InxDMhdW0KDxpLgoFLcguasxCaJ/SOIZwINatK9KY/tf+ZrlywOKU0UDj3ATXUBfxJXA==
+  dependencies:
+    ansi-styles "^4.0.0"
+    string-width "^4.1.0"
+    strip-ansi "^6.0.0"
+
+wrap-ansi@^7.0.0:
+  version "7.0.0"
+  resolved "https://registry.yarnpkg.com/wrap-ansi/-/wrap-ansi-7.0.0.tgz#67e145cff510a6a6984bdf1152911d69d2eb9e43"
+  integrity sha512-YVGIj2kamLSTxw6NsZjoBxfSwsn0ycdesmc4p+Q21c5zPuZ1pl+NfxVdxPtdHvmNVOQ6XSYG4AUtyt/Fi7D16Q==
   dependencies:
     ansi-styles "^4.0.0"
     string-width "^4.1.0"
