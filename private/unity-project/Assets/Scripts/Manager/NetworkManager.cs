@@ -162,26 +162,33 @@ public class NetworkManager : Singleton<NetworkManager>
             return;
         }
 
-        // Create bulk data for initial sync
-        var initialData = new InitialSyncData
+        try
         {
-            overHeatLevel = gameManager.overHeatLevel,
-            damageLevel = gameManager.damageLevel,
-            kickbackLevel = gameManager.kickbackLevel,
-            attackSpeedLevel = gameManager.attackSpeedLevel,
-            maxScore = gameManager.maxScore,
-            coin = gameManager.coin
-        };
+            // Create bulk data for initial sync
+            var initialData = new InitialSyncData
+            {
+                overHeatLevel = gameManager.overHeatLevel,
+                damageLevel = gameManager.damageLevel,
+                kickbackLevel = gameManager.kickbackLevel,
+                attackSpeedLevel = gameManager.attackSpeedLevel,
+                maxScore = gameManager.maxScore,
+                coin = gameManager.coin
+            };
 
-        string dataJson = JsonUtility.ToJson(initialData);
-        Debug.Log($"[NetworkManager] Initial sync data: {dataJson}");
+            string dataJson = JsonUtility.ToJson(initialData);
+            Debug.Log($"[NetworkManager] Initial sync data: {dataJson}");
 
 #if UNITY_WEBGL && !UNITY_EDITOR
-        Network_SendBulkData(_userKey, dataJson, gameObject.name, nameof(OnInitialSyncComplete));
+            Network_SendBulkData(_userKey, dataJson, gameObject.name, nameof(OnInitialSyncComplete));
 #else
-        // In editor, simulate success
-        OnInitialSyncComplete("success:bulk");
+            // In editor, simulate success
+            OnInitialSyncComplete("success:bulk");
 #endif
+        }
+        catch (Exception ex)
+        {
+            Debug.LogError($"[NetworkManager] Error during initial sync: {ex.Message}");
+        }
     }
 
     /// <summary>
@@ -201,13 +208,30 @@ public class NetworkManager : Singleton<NetworkManager>
     }
 
     /// <summary>
+    /// Check if network operations can be performed
+    /// </summary>
+    private bool CanSendData(string operation)
+    {
+        if (!IsSyncCompleted)
+        {
+            Debug.LogWarning($"[NetworkManager] Cannot send {operation} - initial sync not completed");
+            return false;
+        }
+        if (string.IsNullOrEmpty(_userKey))
+        {
+            Debug.LogWarning($"[NetworkManager] Cannot send {operation} - no user key");
+            return false;
+        }
+        return true;
+    }
+
+    /// <summary>
     /// Send coin data to server
     /// </summary>
     public void SendCoinData(int coin)
     {
-        if (!IsSyncCompleted || string.IsNullOrEmpty(_userKey))
+        if (!CanSendData("coin data"))
         {
-            Debug.LogWarning("[NetworkManager] Cannot send coin data - sync not completed or no user key");
             return;
         }
 
@@ -224,9 +248,8 @@ public class NetworkManager : Singleton<NetworkManager>
     /// </summary>
     public void SendMaxScoreData(int maxScore)
     {
-        if (!IsSyncCompleted || string.IsNullOrEmpty(_userKey))
+        if (!CanSendData("max score data"))
         {
-            Debug.LogWarning("[NetworkManager] Cannot send max score data - sync not completed or no user key");
             return;
         }
 
@@ -243,9 +266,8 @@ public class NetworkManager : Singleton<NetworkManager>
     /// </summary>
     public void SendLevelData(string levelType, int level)
     {
-        if (!IsSyncCompleted || string.IsNullOrEmpty(_userKey))
+        if (!CanSendData("level data"))
         {
-            Debug.LogWarning("[NetworkManager] Cannot send level data - sync not completed or no user key");
             return;
         }
 
