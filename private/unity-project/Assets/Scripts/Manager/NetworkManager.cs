@@ -14,6 +14,7 @@ public class NetworkManager : Singleton<NetworkManager>
     [DllImport("__Internal")] private static extern void Network_GetUserKey(string gameObjectName, string callbackMethod);
     [DllImport("__Internal")] private static extern void Network_SendData(string userKey, string dataType, string dataValue, string gameObjectName, string callbackMethod);
     [DllImport("__Internal")] private static extern void Network_SendBulkData(string userKey, string dataJson, string gameObjectName, string callbackMethod);
+    [DllImport("__Internal")] private static extern void Network_GetData(string userKey, string gameObjectName, string callbackMethod);
 #endif
 
     private const string SYNC_FLAG_KEY = "serverSyncCompleted";
@@ -122,9 +123,62 @@ public class NetworkManager : Singleton<NetworkManager>
     }
 
     /// <summary>
-    /// Perform initial synchronization - sends all game data to server
+    /// Perform initial synchronization - first loads data from server, then sends local data
     /// </summary>
     private void PerformInitialSync()
+    {
+        if (string.IsNullOrEmpty(_userKey))
+        {
+            return;
+        }
+
+        // First, try to load data from server
+#if UNITY_WEBGL && !UNITY_EDITOR
+        Network_GetData(_userKey, gameObject.name, nameof(OnGameDataReceived));
+#else
+        // In editor, simulate no server data found
+        OnGameDataReceived("error:no data");
+#endif
+    }
+
+    /// <summary>
+    /// Callback for receiving game data from server
+    /// </summary>
+    public void OnGameDataReceived(string result)
+    {
+        if (!string.IsNullOrEmpty(result) && result.StartsWith("success:"))
+        {
+            try
+            {
+                string jsonData = result.Substring(8);
+                var serverData = JsonUtility.FromJson<InitialSyncData>(jsonData);
+                
+                // Apply server data to GameManager if available
+                var gameManager = GameManager.Instance;
+                if (gameManager != null && serverData != null)
+                {
+                    gameManager.overHeatLevel = serverData.overHeatLevel;
+                    gameManager.damageLevel = serverData.damageLevel;
+                    gameManager.kickbackLevel = serverData.kickbackLevel;
+                    gameManager.attackSpeedLevel = serverData.attackSpeedLevel;
+                    gameManager.maxScore = serverData.maxScore;
+                    gameManager.coin = serverData.coin;
+                }
+            }
+            catch
+            {
+                // Silently ignore parse errors
+            }
+        }
+        
+        // After loading (or failing to load) server data, send current local data
+        SendLocalDataToServer();
+    }
+
+    /// <summary>
+    /// Send current local game data to server
+    /// </summary>
+    private void SendLocalDataToServer()
     {
         if (string.IsNullOrEmpty(_userKey))
         {
