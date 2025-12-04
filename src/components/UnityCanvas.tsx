@@ -63,9 +63,9 @@ declare global {
 }
 
 const unityConfig: UnityInstanceConfig = {
-  dataUrl: '/unity/Build/v1.4.data',
-  frameworkUrl: '/unity/Build/v1.4.framework.js',
-  codeUrl: '/unity/Build/v1.4.wasm',
+  dataUrl: '/unity/Build/v1.4.data.br',
+  frameworkUrl: '/unity/Build/v1.4.framework.js.br',
+  codeUrl: '/unity/Build/v1.4.wasm.br',
   streamingAssetsUrl: '/unity/StreamingAssets',
   companyName: '잘못온치킨',
   productName: '전기톱키우기',
