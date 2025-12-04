@@ -83,7 +83,7 @@ public class NetworkManager : Singleton<NetworkManager>
 
         if (_isUserKeyLoading)
         {
-            if (callback != null && !_pendingCallbacks.Contains(callback))
+            if (callback != null)
             {
                 _pendingCallbacks.Add(callback);
             }
@@ -93,7 +93,6 @@ public class NetworkManager : Singleton<NetworkManager>
         _isUserKeyLoading = true;
         if (callback != null)
         {
-            _pendingCallbacks.Clear();
             _pendingCallbacks.Add(callback);
         }
 

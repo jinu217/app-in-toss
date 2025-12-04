@@ -141,20 +141,61 @@ const UnityCanvas = ({ splashImageUrl, splashImageAlt }: UnityCanvasProps) => {
       return undefined;
     };
 
+    // API endpoint for game data
+    const API_ENDPOINT = 'https://live.chainsaw-grow-up.bonobo.kr/api/data/ingame';
+
     // sendGameData: Sends individual game data to the server
     window.sendGameData = async (params) => {
       console.log('[Network] sendGameData called:', params);
-      // TODO: Implement actual server API call
-      // This would typically use fetch or a framework-provided method
-      return Promise.resolve();
+      try {
+        const response = await fetch(API_ENDPOINT, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            userKey: params.userKey,
+            dataType: params.dataType,
+            dataValue: params.dataValue,
+          }),
+        });
+
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+
+        console.log('[Network] sendGameData success');
+      } catch (error) {
+        console.error('[Network] sendGameData error:', error);
+        throw error;
+      }
     };
 
     // sendBulkGameData: Sends multiple game data entries to the server
     window.sendBulkGameData = async (params) => {
       console.log('[Network] sendBulkGameData called:', params);
-      // TODO: Implement actual server API call
-      // This would typically use fetch or a framework-provided method
-      return Promise.resolve();
+      try {
+        const response = await fetch(API_ENDPOINT, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            userKey: params.userKey,
+            data: params.data,
+            isBulk: true,
+          }),
+        });
+
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+
+        console.log('[Network] sendBulkGameData success');
+      } catch (error) {
+        console.error('[Network] sendBulkGameData error:', error);
+        throw error;
+      }
     };
 
     return () => {
