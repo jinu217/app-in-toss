@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using UnityEngine;
+using UnityEngine.SocialPlatforms;
 
 /// <summary>
 /// NetworkManager handles server data transmission for user statistics and analytics.
@@ -18,7 +19,7 @@ public class NetworkManager : Singleton<NetworkManager>
 #endif
 
     private const string SYNC_FLAG_KEY = "serverSyncCompleted";
-    
+
     protected override bool useDontDestroyOnLoad
     {
         get { return true; }
@@ -152,17 +153,15 @@ public class NetworkManager : Singleton<NetworkManager>
             {
                 string jsonData = result.Substring(8);
                 var serverData = JsonUtility.FromJson<InitialSyncData>(jsonData);
-                
-                // Apply server data to GameManager if available
-                var gameManager = GameManager.Instance;
-                if (gameManager != null && serverData != null)
+
+                if (serverData != null)
                 {
-                    gameManager.overHeatLevel = serverData.overHeatLevel;
-                    gameManager.damageLevel = serverData.damageLevel;
-                    gameManager.kickbackLevel = serverData.kickbackLevel;
-                    gameManager.attackSpeedLevel = serverData.attackSpeedLevel;
-                    gameManager.maxScore = serverData.maxScore;
-                    gameManager.coin = serverData.coin;
+                    LocalDataManager.Instance.SaveData("overHeatLevel", serverData.overHeatLevel.ToString());
+                    LocalDataManager.Instance.SaveData("damageLevel", serverData.damageLevel.ToString());
+                    LocalDataManager.Instance.SaveData("kickbackLevel", serverData.kickbackLevel.ToString());
+                    LocalDataManager.Instance.SaveData("attackSpeedLevel", serverData.attackSpeedLevel.ToString());
+                    LocalDataManager.Instance.SaveData("maxScore", serverData.maxScore.ToString());
+                    LocalDataManager.Instance.SaveData("coin", serverData.coin.ToString());
                 }
             }
             catch
@@ -170,7 +169,7 @@ public class NetworkManager : Singleton<NetworkManager>
                 // Silently ignore parse errors
             }
         }
-        
+
         // After loading (or failing to load) server data, send current local data
         SendLocalDataToServer();
     }
