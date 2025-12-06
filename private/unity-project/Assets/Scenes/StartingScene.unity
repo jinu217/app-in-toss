@@ -885,10 +885,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 479097967}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 128, y: 133}
-  m_SizeDelta: {x: 136.29999, y: 132.53699}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -1666, y: -949}
+  m_SizeDelta: {x: 136.3, y: 132.537}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!224 &384339225 stripped
 RectTransform:
