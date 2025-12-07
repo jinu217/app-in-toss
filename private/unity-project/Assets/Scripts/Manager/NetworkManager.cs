@@ -93,7 +93,7 @@ public class NetworkManager : Singleton<NetworkManager>
         }
 
 #if UNITY_WEBGL && !UNITY_EDITOR
-        Network_GetUserKey(gameObject.name, nameof(OnUserKeyReceived));
+        // Network_GetUserKey(gameObject.name, nameof(OnUserKeyReceived));
 #else
         // In editor, use a mock user key for testing
         OnUserKeyReceived("success:editor_test_user_key");
@@ -135,7 +135,7 @@ public class NetworkManager : Singleton<NetworkManager>
 
         // First, try to load data from server
 #if UNITY_WEBGL && !UNITY_EDITOR
-        Network_GetData(_userKey, gameObject.name, nameof(OnGameDataReceived));
+        // Network_GetData(_userKey, gameObject.name, nameof(OnGameDataReceived));
 #else
         // In editor, simulate no server data found
         OnGameDataReceived("error:no data");
@@ -207,7 +207,7 @@ public class NetworkManager : Singleton<NetworkManager>
             string dataJson = JsonUtility.ToJson(initialData);
 
 #if UNITY_WEBGL && !UNITY_EDITOR
-            Network_SendBulkData(_userKey, dataJson, gameObject.name, nameof(OnInitialSyncComplete));
+            // Network_SendBulkData(_userKey, dataJson, gameObject.name, nameof(OnInitialSyncComplete));
 #else
             // In editor, simulate success
             OnInitialSyncComplete("success:bulk");
@@ -250,7 +250,7 @@ public class NetworkManager : Singleton<NetworkManager>
         }
 
 #if UNITY_WEBGL && !UNITY_EDITOR
-        Network_SendData(_userKey, "coin", coin.ToString(), gameObject.name, nameof(OnDataSent));
+        // Network_SendData(_userKey, "coin", coin.ToString(), gameObject.name, nameof(OnDataSent));
 #else
         OnDataSent("success:coin");
 #endif
@@ -267,7 +267,7 @@ public class NetworkManager : Singleton<NetworkManager>
         }
 
 #if UNITY_WEBGL && !UNITY_EDITOR
-        Network_SendData(_userKey, "maxScore", maxScore.ToString(), gameObject.name, nameof(OnDataSent));
+        // Network_SendData(_userKey, "maxScore", maxScore.ToString(), gameObject.name, nameof(OnDataSent));
 #else
         OnDataSent("success:maxScore");
 #endif
@@ -284,7 +284,7 @@ public class NetworkManager : Singleton<NetworkManager>
         }
 
 #if UNITY_WEBGL && !UNITY_EDITOR
-        Network_SendData(_userKey, levelType, level.ToString(), gameObject.name, nameof(OnDataSent));
+        // Network_SendData(_userKey, levelType, level.ToString(), gameObject.name, nameof(OnDataSent));
 #else
         OnDataSent($"success:{levelType}");
 #endif
